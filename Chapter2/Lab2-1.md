@@ -24,10 +24,10 @@ GCE では、新しい VPC を作成し、すべてのトラフィックを含�
 クラスタのセットアップを支援するために、シェルスクリプトとYAMLファイルのtarballをダウンロードしてください。k8scp.shとk8sWorker.shは、kubeadmを使用してKubernetesクラスタをデプロイし、ネットワークにProject Calicoを使用するスクリプトです。ファイルが見つからない場合は、ブラウザを使って親ディレクトリを調査することができます。
 
 ```
-$ wget https://training.linuxfoundation.org/cm/LFD459/LFD459 V1.26.1 SOLUTIONS.tar.xz  \
+$ wget https://training.linuxfoundation.org/cm/LFD459/LFD459_V1.26.1_SOLUTIONS.tar.xz \
 --user=LFtraining --password=Penguin2014
 
-$ tar -xvf LFD459 V1.26.1 SOLUTIONS.tar.xz
+$ tar -xvf LFD459_V1.26.1_SOLUTIONS.tar.xz
 
 ```
 
