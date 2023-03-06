@@ -4,13 +4,12 @@
 **Kubeadmを使用したControl Plane Nodeのデプロイメント**
 
 **1. PuTTYを使用するか、ターミナルウィンドウからSSHを使用してノードにログインします。講師の指示がない限り、使用するユーザー名はstudentになります。以下のコマンドに示すように、pem（Windowsの場合はppk）ファイルのパーミッションを変更する必要がある場合があります。ファイル名とノードのIPアドレスはおそらく異なるでしょう。**
-
+```
 PuTTYを使用する場合は、ppkキーを使用してインスタンスにアクセスする手順を検索してください。PuTTYで聞かれた場合は、ユーザー名:studentを使用します。
 
 localTerm:˜$ chmod 400 LF-Class.pem
 localTerm:˜$ ssh -i LF-Class.pem student@WW.XX.YY.ZZ
 
-```
 student@cp:˜$
 ```
 
