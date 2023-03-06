@@ -31,4 +31,4 @@ $ tar -xvf LFD459_V1.26.1_SOLUTIONS.tar.xz
 
 ```
 
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.21/-/blob/main/Chapter3/Lab3-2.md)
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter2/Lab2-2.md)
