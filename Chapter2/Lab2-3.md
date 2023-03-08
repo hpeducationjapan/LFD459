@@ -21,6 +21,8 @@ pods po v1 true Pod
 ![chap2-1](/uploads/c1500b110cdc15cfeaf470691415d30f/chap2-1.png)
 
 [basic.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter2/Labfiles/basic.yaml)
+<br>
+
 
 **3. 最近作成したYAMLファイルを使って、新しいポッドを作成します。**
 ```
@@ -28,6 +30,7 @@ student@cp:˜$ kubectl create -f basic.yaml
 
 pod/basicpod created
 ```
+<br>
 
 **4. Podが作成されたことを確認し、describeサブコマンドで詳細を確認します。出力される他の値の中に、イメージとコンテナ名を見つけることができるはずです。**
 ```
@@ -45,6 +48,7 @@ Priority: 0
 <output_omitted>
 
 ```
+<br>
 
 **5. ポッドをシャットダウンして、実行されなくなったことを確認します。**
 ```
@@ -57,6 +61,7 @@ student@cp:˜$ kubectl get pod
 No resources found in default namespace.
 
 ```
+<br>
 
 **6. ここで、ポート80を公開するようにPodを構成します。この構成では、どのポートを開くかを決定するためにコンテナと対話することはありません。コンテナ内のプロセスが使用しているポート、この場合はウェブサーバーとしてのポート80を知る必要があります。ファイルの末尾に2行追加します。インデントと画像宣言を並べます。**
 ```
@@ -66,6 +71,7 @@ student@cp:˜$ vim basic.yaml
 
 [basic.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter2/Labfiles/basic-2.yaml)
 
+<br>
 
 **7. Podを作成し、実行されていることを確認します。o wideオプションを使用すると、Podに割り当てられた内部IP、スケジューラが使用するNOMINATED NODE、実験的な機能が有効かどうかを示すREADINESS GATESを確認できます。curlとポッドのIPアドレスを使用すると、デフォルトのnginxのウェルカムWebページが表示されるはずです。**
 ```
@@ -93,6 +99,7 @@ student@cp:˜$ kubectl delete pod basicpod
 pod "basicpod" deleted
 
 ```
+<br>
 
 **8. ここで、クラスタ内の他のノードやポッドにポッドを公開するためのシンプルなサービスを作成することにします。サービスのYAMLはポッドと同じ4つのセクションを持ちますが、異なる仕様の設定とセレクタの追加を行います。ここでも、ファイルを手入力する代わりに、tarballから例をコピーしてください。**
 ```
@@ -102,6 +109,8 @@ student@cp:˜$ vim basicservice.yaml
 
 [basicservice.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter2/Labfiles/basicservice.yaml)
 
+<br>
+
 **9. また、ポッドにラベルを追加し、サービスにセレクタを追加して、どのオブジェクトと通信すればよいかを知ることができるようにする予定です。**
 ```
 student@cp:˜$ vim basic.yaml
@@ -110,6 +119,8 @@ student@cp:˜$ vim basic.yaml
 ![chap2-4](/uploads/c8fb42307ef72f2ffbd59e0c81754f42/chap2-4.png)
 
 [basic.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter2/Labfiles/basic-3.yaml)
+
+<br>
 
 **10. 新しいポッドとサービスを作成します。両方が作成されたことを確認します。出力の詳細については、後の章で学びます。**
 ```
@@ -131,8 +142,9 @@ student@cp:˜$ kubectl get svc
 NAME TYPE CLUSTER-IP EXTERNAL-IP PORT(S) AGE
 basicservice ClusterIP 10.96.112.50 <none> 80/TCP 14s
 kubernetes ClusterIP 10.96.0.1 <none> 443/TCP 4h
-
 ```
+<br>
+
 **11. basicsサービスのCLUSTER-IPを使用して、Webサーバーへのアクセスをテストします。**
 ```
 student@cp:˜$ curl http://10.96.112.50
@@ -144,6 +156,7 @@ student@cp:˜$ curl http://10.96.112.50
 <output_omitted>
 
 ```
+<br>
 
 **12. これから、このサービスをクラスタの外にも公開することにします。サービスを削除し、ファイルを編集して型宣言を追加します。**
 ```
@@ -158,6 +171,8 @@ student@cp:˜$ vim basicservice.yaml
 
 [basicservice.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter2/Labfiles/basicservice-2.yaml)
 
+<br>
+
 **13. サービスを再度作成します。TYPEとCLUSTER-IPが異なり、高番号のポートもあることに注意してください。**
 ```
 student@cp:˜$ kubectl create -f basicservice.yaml
@@ -170,6 +185,7 @@ NAME TYPE CLUSTER-IP EXTERNAL-IP PORT(S) AGE
 basicservice NodePort 10.100.139.155 <none> 80:31514/TCP 3s
 kubernetes ClusterIP 10.96.0.1 <none> 443/TCP 47h
 ```
+<br>
 
 **14. ノードのパブリックIPアドレスとハイポートを使用して、Webサーバーへのアクセスをテストすることができるはずです。以下の例では、パブリックIPは35.238.3.83であり、ifconfig.ioへのcurlによって報告されています。あなたのIPは異なるでしょう。また、ハイポートもおそらく異なるでしょう。GCEやAWSのノードからテストしてもうまくいかないことに注意してください。テストには、ローカルのターミナルやウェブブラウザを使用してください。**
 ```
