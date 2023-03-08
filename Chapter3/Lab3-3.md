@@ -240,6 +240,6 @@ ContainersReady True
 
 以上
 
-[Next]()
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter3/Lab3-4.md)
 
 
