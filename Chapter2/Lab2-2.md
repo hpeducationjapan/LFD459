@@ -217,7 +217,9 @@ cp Ready control-plane 6m1s v1.26.1
 worker Ready <none> 5m31s v1.26.1
 ```
 
-以上[]
+以上
+
+next[https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter2/Lab2-3.md]
 
 
 
