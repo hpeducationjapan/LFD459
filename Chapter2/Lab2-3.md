@@ -20,6 +20,120 @@ pods po v1 true Pod
 
 [basic.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter2/Labfiles/basic.yaml)
 
+**3. 最近作成したYAMLファイルを使って、新しいポッドを作成します。**
+```
+student@cp:˜$ kubectl create -f basic.yaml
+
+pod/basicpod created
+```
+
+**4. Podが作成されたことを確認し、describeサブコマンドで詳細を確認します。出力される他の値の中に、イメージとコンテナ名を見つけることができるはずです。**
+```
+student@cp:˜$ kubectl get pod
+
+NAME READY STATUS RESTARTS AGE
+basicpod 1/1 Running 0 23s
+
+
+student@cp:˜$ kubectl describe pod basicpod
+
+Name: basicpod
+Namespace: default
+Priority: 0
+<output_omitted>
+
+```
+
+**5. ポッドをシャットダウンして、実行されなくなったことを確認します。**
+```
+student@cp:˜$ kubectl delete pod basicpod
+
+pod "basicpod" deleted
+
+student@cp:˜$ kubectl get pod
+
+No resources found in default namespace.
+
+```
+
+**6. ここで、ポート80を公開するようにPodを構成します。この構成では、どのポートを開くかを決定するためにコンテナと対話することはありません。コンテナ内のプロセスが使用しているポート、この場合はウェブサーバーとしてのポート80を知る必要があります。ファイルの末尾に2行追加します。インデントと画像宣言を並べます。**
+```
+student@cp:˜$ vim basic.yaml
+```
+![chap2-2](/uploads/209089a3f305ef6b368291a5e5d73ade/chap2-2.png)
+
+[basic.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter2/Labfiles/basic-2.yaml)
+
+
+**7. Podを作成し、実行されていることを確認します。o wideオプションを使用すると、Podに割り当てられた内部IP、スケジューラが使用するNOMINATED NODE、実験的な機能が有効かどうかを示すREADINESS GATESを確認できます。curlとポッドのIPアドレスを使用すると、デフォルトのnginxのウェルカムWebページが表示されるはずです。**
+```
+student@cp:˜$ kubectl create -f basic.yaml
+
+pod/basicpod created
+
+student@cp:˜$ kubectl get pod -o wide
+
+NAME READY STATUS RESTARTS AGE IP NODE
+NOMINATED NODE READINESS GATES
+basicpod 1/1 Running 0 9s 192.168.1.3 cp
+<none> <none>
+
+student@cp:˜$ curl http://192.168.1.3
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome to nginx!</title>
+<output_omitted>
+
+student@cp:˜$ kubectl delete pod basicpod
+
+pod "basicpod" deleted
+
+```
+
+**8. ここで、クラスタ内の他のノードやポッドにポッドを公開するためのシンプルなサービスを作成することにします。サービスのYAMLはポッドと同じ4つのセクションを持ちますが、異なる仕様の設定とセレクタの追加を行います。ここでも、ファイルを手入力する代わりに、tarballから例をコピーしてください。**
+```
+student@cp:˜$ vim basicservice.yaml
+```
+![chap2-3](/uploads/924d5b5995cfc2dc4bafeda524015f98/chap2-3.png)
+
+[basicservice.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter2/Labfiles/basicservice.yaml)
+
+**9. また、ポッドにラベルを追加し、サービスにセレクタを追加して、どのオブジェクトと通信すればよいかを知ることができるようにする予定です。**
+```
+student@cp:˜$ vim basic.yaml
+
+```
+![chap2-4](/uploads/c8fb42307ef72f2ffbd59e0c81754f42/chap2-4.png)
+
+[basic.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter2/Labfiles/basic-3.yaml)
+
+**10. 新しいポッドとサービスを作成します。両方が作成されたことを確認します。出力の詳細については、後の章で学びます。**
+```
+student@cp:˜$ kubectl create -f basic.yaml
+
+pod/basicpod created
+
+student@cp:˜$ kubectl create -f basicservice.yaml
+
+service/basicservice created
+
+student@cp:˜$ kubectl get pod
+
+NAME READY STATUS RESTARTS AGE
+basicpod 1/1 Running 0 110s
+
+student@cp:˜$ kubectl get svc
+
+NAME TYPE CLUSTER-IP EXTERNAL-IP PORT(S) AGE
+basicservice ClusterIP 10.96.112.50 <none> 80/TCP 14s
+kubernetes ClusterIP 10.96.0.1 <none> 443/TCP 4h
+
+```
+
+
+
 
 
 
