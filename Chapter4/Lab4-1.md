@@ -38,22 +38,22 @@ I0216 17:06:19.299515 1 server_others.go:561] "Unknown proxy mode, assuming ipta
 
 **2. CNIプロバイダーは数多く存在します。以下のリストは、より一般的な選択肢の一部ですが、すべてを網羅しているわけではありません。多くの新しいプラグインが開発されているため、あなたのニーズをよりよく満たす別のプラグインが存在するかもしれません。これらのウェブサイトを利用して、以下の質問に答えてください。私たちは正確な回答を保つよう努力していますが、この分野には多くの注目と開発があり、頻繁に変化していることを認識してください。**
 
-• Project Calico
+• Project Calico<br>
 https://docs.projectcalico.org/v3.0/introduction/
 
-• Calico with Canal
+• Calico with Canal<br>
 https://docs.projectcalico.org/v3.0/getting-started/kubernetes/installation/hosted/canal
 
-• Weave Works
+• Weave Works<br>
 https://www.weave.works/docs/net/latest/kubernetes/kube-addon
 
-• Flannel
+• Flannel<br>
 https://github.com/coreos/flannel
 
-• Cilium
+• Cilium<br>
 http://cilium.io/
 
-• Kube Router
+• Kube Router<br>
 https://www.kube-router.io
 
 <br>
