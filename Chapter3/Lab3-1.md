@@ -60,6 +60,8 @@ student@cp:˜/app1$ vim simple.py
 
 ![chap3-1](/uploads/72a50c191ab8d498cc783ce79ef9692e/chap3-1.png)
 
+[Dockerfile](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter3/Labfiles/Dockerfile)
+
 <br>
 
 **5. このファイルを実行可能な状態にし、動作確認をしてください。Ctrl-Cを使って、20秒か30秒後にwhileループを中断してください。出力は、カレントディレクトリに新しく作成したdate.outというファイルに送られます。**
