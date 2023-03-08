@@ -43,7 +43,7 @@ Image: fluent/fluentd
 
 <br>
 
-**3. 3.	とりあえず、ポッドをシャットダウンします。将来の演習で再び使用します。**
+**3. とりあえず、ポッドをシャットダウンします。将来の演習で再び使用します。**
 ```
 student@cp:˜$ kubectl delete pod basicpod
 
@@ -52,7 +52,7 @@ pod "basicpod" deleted
 
 以上
 
-[Next]()
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter2/Lab2-5.md)
 
 
 
