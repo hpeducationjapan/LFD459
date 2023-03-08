@@ -290,6 +290,6 @@ try1 6/6 6 6 5s
 
 以上
 
-[Next]()
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter3/Lab3-3.md)
 
-****
+
