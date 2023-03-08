@@ -150,4 +150,4 @@ IPC、ループバック、共有ファイルシステムアクセス。
 
 以上
 
-[Next]()
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter4/Lab4-2.md)
