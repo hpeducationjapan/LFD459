@@ -191,4 +191,4 @@ service "basicservice" deleted
 
 以上
 
-[Next]()
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter2/Lab2-6.md)
