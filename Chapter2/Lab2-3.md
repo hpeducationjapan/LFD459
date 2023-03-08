@@ -205,7 +205,7 @@ local$ curl http://35.238.3.83:31514
 
 以上
 
-[Next]()
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter2/Lab2-4.md)
 
 
 
