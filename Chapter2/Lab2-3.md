@@ -131,9 +131,63 @@ basicservice ClusterIP 10.96.112.50 <none> 80/TCP 14s
 kubernetes ClusterIP 10.96.0.1 <none> 443/TCP 4h
 
 ```
+**11. basicsサービスのCLUSTER-IPを使用して、Webサーバーへのアクセスをテストします。**
+```
+student@cp:˜$ curl http://10.96.112.50
 
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome to nginx!</title>
+<output_omitted>
 
+```
 
+**12. これから、このサービスをクラスタの外にも公開することにします。サービスを削除し、ファイルを編集して型宣言を追加します。**
+```
+student@cp:˜$ kubectl delete svc basicservice
+
+service "basicservice" deleted
+
+student@cp:˜$ vim basicservice.yaml
+
+```
+![chap2-5](/uploads/c092fe7a49f97b238ca0abdfa879e05e/chap2-5.png)
+
+[basicservice.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter2/Labfiles/basicservice-2.yaml)
+
+**13. サービスを再度作成します。TYPEとCLUSTER-IPが異なり、高番号のポートもあることに注意してください。**
+```
+student@cp:˜$ kubectl create -f basicservice.yaml
+
+service/basicservice created
+
+student@cp:˜$ kubectl get svc
+
+NAME TYPE CLUSTER-IP EXTERNAL-IP PORT(S) AGE
+basicservice NodePort 10.100.139.155 <none> 80:31514/TCP 3s
+kubernetes ClusterIP 10.96.0.1 <none> 443/TCP 47h
+```
+
+**14. ノードのパブリックIPアドレスとハイポートを使用して、Webサーバーへのアクセスをテストすることができるはずです。以下の例では、パブリックIPは35.238.3.83であり、ifconfig.ioへのcurlによって報告されています。あなたのIPは異なるでしょう。また、ハイポートもおそらく異なるでしょう。GCEやAWSのノードからテストしてもうまくいかないことに注意してください。テストには、ローカルのターミナルやウェブブラウザを使用してください。**
+```
+student@cp:˜$ curl ifconfig.io
+
+35.238.3.83
+
+local$ curl http://35.238.3.83:31514
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome to nginx!</title>
+<style>
+<output_omitted>
+```
+
+以上
+
+[Next]()
 
 
 
