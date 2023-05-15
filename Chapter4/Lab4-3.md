@@ -1,2 +1,135 @@
 # 課題4.3: 持続時間のあるアプリケーションを設計する。CronJobを作成する
 
+CronJobは、時刻が真になったとき、あなたの代わりにバッチジョブを作成するウォッチループを作成します。ここでは、既存のジョブファイルを使用して開始することにします。
+
+
+**1. 1.	ジョブファイルを新規ファイルにコピーする。**
+```
+student@cp: ̃$ cp job.yaml cronjob.yaml
+
+```
+
+**2. 以下に示す注釈付きファイルのように編集してください。**
+```
+student@cp: ̃$ vim cronjob.yaml
+```
+![Chap4-5](/uploads/7227f2d5382deae51447b2cc6ac8b649/Chap4-5.png)
+
+[cronjob.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter4/Labfiles/cronjob.yaml)
+
+**3. 新しいCronJobを作成します。ジョブを表示します。CronJobが実行され、新しいバッチJobが生成されるまで、2分かかります。**
+```
+student@cp: ̃$ kubectl create -f cronjob.yaml
+
+
+cronjob.batch/sleepy created
+```
+```
+student@cp: ̃$ kubectl get cronjobs.batch
+
+
+NAME     SCHEDULE      SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+sleepy   */2 * * * *   False     0        <none>          8s
+```
+```
+student@cp: ̃$ kubectl get job
+
+
+No resources found in default namespace.
+```
+
+**4. 2分後、ジョブの実行が開始されるのが確認できるはずです。**
+```
+student@cp: ̃$ kubectl get cronjobs.batch
+
+
+NAME     SCHEDULE      SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+sleepy   */2 * * * *   False     0        21s             2m1s
+```
+```
+student@cp: ̃$ kubectl get jobs.batch
+
+
+NAME                COMPLETIONS   DURATION   AGE
+sleepy-1539722040   1/1           5s         18s
+```
+```
+student@cp: ̃$ kubectl get jobs.batch
+
+
+NAME                COMPLETIONS   DURATION   AGE
+sleepy-1539722040   1/1           5s         5m17s
+sleepy-1539722160   1/1           6s         3m17s
+sleepy-1539722280   1/1           6s         77s
+```
+
+**5. ジョブが10秒以上継続すると終了するようにします。まず、sleepコマンドを30秒間実行するように編集し、activeDeadlineSeconds: エントリをコンテナに追加します。**
+```
+student@cp: ̃$ vim cronjob.yaml
+```
+
+![Chap4-6](/uploads/00d8787afb27252ffd4c579bf53e30ac/Chap4-6.png)
+
+[cronjob.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter4/Labfiles/cronjob-2.yaml)
+
+**6. 6.	CronJobを削除して再作成してください。タイマーにより、バッチジョブの作成と終了に数分かかる場合があります。**
+```
+student@cp: ̃$ kubectl delete cronjobs.batch sleepy
+
+
+cronjob.batch "sleepy" deleted
+```
+```
+student@cp: ̃$ kubectl create -f cronjob.yaml
+
+
+cronjob.batch/sleepy created
+```
+```
+student@cp: ̃$ sleep 120 ; kubectl get jobs
+
+
+NAME                COMPLETIONS   DURATION   AGE
+sleepy-1539723240   0/1           61s        61s
+```
+```
+student@cp: ̃$ kubectl get cronjobs.batch
+
+
+NAME     SCHEDULE      SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+sleepy   */2 * * * *   False     1        72s             94s
+```
+```
+student@cp: ̃$ kubectl get jobs
+
+
+NAME                COMPLETIONS   DURATION   AGE
+sleepy-1539723240   0/1           75s        75s
+```
+```
+student@cp: ̃$ kubectl get jobs
+
+
+NAME                COMPLETIONS   DURATION   AGE
+sleepy-1539723240   0/1           2m19s      2m19s
+sleepy-1539723360   0/1           19s        19s
+```
+```
+student@cp: ̃$ kubectl get cronjobs.batch
+
+
+NAME     SCHEDULE      SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+sleepy   */2 * * * *   False     2        31s             2m53s
+```
+
+**7. CronJobを削除してクリーンアップします。**
+```
+student@cp: ̃$  kubectl delete cronjobs.batch sleepy
+
+
+cronjob.batch "sleepy" deleted
+```
+
+<br>
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter4/Lab4-4.md)
+
