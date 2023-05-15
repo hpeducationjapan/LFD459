@@ -30,8 +30,18 @@ NAME     COMPLETIONS   DURATION   AGEsleepy   0/1           3s         3s
 student@cp: ̃$ kubectl describe jobs.batch sleepy
 
 
-Name:           sleepyNamespace:      defaultSelector:       controller-uid=24c91245-d0fb-11e8-947a-42010a800002Labels:         controller-uid=24c91245-d0fb-11e8-947a-42010a800002job-name=sleepyAnnotations:    <none>Parallelism:    1Completions:    1Start Time:     Sun, 03 Nov 2019  04:22:50 +0000Completed At:   Sun, 03 Nov 2019  04:22:55 +0000Duration:       5sPods Statuses:  0 Running / 1 Succeeded / 0 Failed<output_omitted>V2023-02-28© Copyright the Linux Foundation 2023. All rights reserved.
-
+Name:           sleepy
+Namespace:      default
+Selector:       controller-uid=24c91245-d0fb-11e8-947a-42010a800002
+Labels:         controller-uid=24c91245-d0fb-11e8-947a-42010a800002
+job-name=sleepyAnnotations:    <none>
+Parallelism:    1
+Completions:    1
+Start Time:     Sun, 03 Nov 2019  04:22:50 +0000
+Completed At:   Sun, 03 Nov 2019  04:22:55 +0000
+Duration:       5s
+Pods Statuses:  0 Running / 1 Succeeded / 0 Failed
+<output_omitted>
 ```
 ```
 student@cp: ̃$ kubectl get job
@@ -47,7 +57,14 @@ NAME     COMPLETIONS   DURATION   AGEsleepy   1/1           5s         17s
 student@cp: ̃$ kubectl get jobs.batch sleepy -o yaml
 
 
-<output_omitted>uid: c2c3a80d-d0fc-11e8-947a-42010a800002spec:backoffLimit: 6completions: 1parallelism: 1selector:matchLabels:<output_omitted>
+<output_omitted>
+uid: c2c3a80d-d0fc-11e8-947a-42010a800002
+spec:
+backoffLimit: 6
+completions: 1
+parallelism: 1
+selector:matchLabels:
+<output_omitted>
 ```
 
 **4. 完了状態でAGEし続けるので、ジョブを削除する。**
@@ -88,9 +105,11 @@ student@cp: ̃$ kubectl get pods
 
 
 NAME                        READY   STATUS           RESTARTS   
-AGEnginx-67f8fb575f-g4468      1/1     Running          2          
-2dregistry-56cffc98d6-xlhhf   1/1     Running          1          
-2dsleepy-z5tnh                0/1     Completed        0          8ssleepy-zd692                1/1     Running          0          3s<output_omitted>
+AGEnginx-67f8fb575f-g4468      1/1     Running          2          2d
+registry-56cffc98d6-xlhhf   1/1     Running          1          2d
+sleepy-z5tnh                0/1     Completed        0          8s
+sleepy-zd692                1/1     Running          0          3s
+<output_omitted>
 ```
 
 **8. 最終的にすべてのジョブが完了します。検証後、ジョブを削除してください。**
