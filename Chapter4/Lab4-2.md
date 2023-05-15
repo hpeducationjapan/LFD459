@@ -67,6 +67,84 @@ student@cp: ̃$ vim job.yaml
 
 [job.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter4/Labfiles/job-2.yaml)
 
+**6. ジョブを再度作成します。ジョブを表示すると、COMPLETIONSが5つのうち0から始まっていることに注意してください。**
+```
+student@cp: ̃$ kubectl create -f job.yaml
+
+
+job.batch/sleepy created
+```
+```
+student@cp: ̃$ kubectl get jobs.batch
+
+
+NAME     COMPLETIONS   DURATION   AGEsleepy   0/5          5s         5s
+
+```
+
+**7. 走っているポッドを表示します。ここでも、タイピングの速度によって出力が異なる場合があります。**
+```
+student@cp: ̃$ kubectl get pods
+
+
+NAME                        READY   STATUS           RESTARTS   
+AGEnginx-67f8fb575f-g4468      1/1     Running          2          
+2dregistry-56cffc98d6-xlhhf   1/1     Running          1          
+2dsleepy-z5tnh                0/1     Completed        0          8ssleepy-zd692                1/1     Running          0          3s<output_omitted>
+```
+
+**8. 最終的にすべてのジョブが完了します。検証後、ジョブを削除してください。**
+```
+student@cp: ̃$ kubectl get jobs
+
+
+NAMECOMPLETIONS   DURATION   AGE
+sleepy   5/526s        10m
+```
+```
+student@cp: ̃$kubectl delete jobs.batch sleepy
+
+
+job.batch "sleepy" deleted
+```
+
+**9. YAMLをもう一度編集します。今回はparallelism: パラメータを追加します。一度に2つのポッドがデプロイされるように、2 に設定します。**
+
+![Chap4-3](/uploads/bd7512dc10bf223ff1b89b5df1081ccb/Chap4-3.png)
+[job.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter4/Labfiles/job-3.yaml)
+
+**10. ジョブを再度作成します。5つすべてが完了するまで、ポッドが2つずつデプロイされるのが見えるはずです。**
+```
+student@cp: ̃$ kubectl create -f job.yaml
+```
+```
+student@cp: ̃$ kubectl get pods
+
+
+NAME                        READY   STATUS    RESTARTS   
+AGEnginx-67f8fb575f-g4468      1/1     Running   
+2dregistry-56cffc98d6-xlhhf   1/1     Running   1          
+2dsleepy-8xwpc                1/1     Running   0          
+5ssleepy-xjqnf                1/1     Running   0          
+5stry1-c9cb54f5d-b45gl        2/2     Running   0          
+8h
+<output_omitted>
+```
+```
+student@cp: ̃$ kubectl get jobs
+
+
+NAME     COMPLETIONS   DURATION   AGE
+sleepy   3/5           11s        11s
+```
+
+**11. 一定秒数後にジョブを停止させるパラメータを追加します。activeDeadlineSeconds:を15に設定します。15秒間実行されると、ジョブとすべてのポッドが終了します。**
+```
+student@cp: ̃$ vim job.yaml
+
+```
+
+
 
 
 
