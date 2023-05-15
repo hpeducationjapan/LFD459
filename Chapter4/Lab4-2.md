@@ -143,6 +143,66 @@ sleepy   3/5           11s        11s
 student@cp: ̃$ vim job.yaml
 
 ```
+![Chap4-4](/uploads/93e0277114268696d500e0a453db8792/Chap4-4.png)
+
+[job.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter4/Labfiles/job-4.yaml)
+
+
+**12. ジョブを削除し、再度作成します。4回実行された後、それ以上完了することなくエージングが継続されるはずです。**
+```
+student@cp: ̃$ kubectl delete jobs.batch sleepy
+
+
+job.batch "sleepy" deleted
+```
+```
+student@cp: ̃$ kubectl create -f job.yaml
+
+
+job.batch/sleepy created
+```
+```
+student@cp: ̃$ kubectl get jobs
+
+
+NAME     COMPLETIONS   DURATION   AGE
+sleepy   2/5           6s         6s
+```
+```
+student@cp: ̃$ kubectl get jobs
+
+
+NAME     COMPLETIONS   DURATION   AGE
+sleepy   4/5           16s        16s
+```
+
+**13. オブジェクトのYAML出力のStatusセクションにあるmessage: エントリを表示します。ジョブがまだ実行されていない場合、より少ないステータスが表示されるかもしれません。もしそうなら、待ってもう一度試してみてください。**
+```
+student@cp: ̃$ kubectl get job sleepy -o yaml
+
+
+<output_omitted>
+status:conditions:- 
+lastProbeTime: "2019-11-03T16:06:10Z"
+lastTransitionTime: "2019-11-03T16:06:10Z"
+message: Job was active longer than specified 
+deadlinereason: 
+DeadlineExceededstatus: "True"type: 
+Failedfailed: 1
+startTime: "2019-11-03T16:05:55Z"
+succeeded: 4
+
+```
+
+**14. ジョブを削除します。**
+```
+student@cp: ̃$ kubectl delete jobs.batch sleepy
+
+
+job.batch "sleepy" deleted
+```
+
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/edit/main/Chapter4/Lab4-3.md)
 
 
 
