@@ -221,7 +221,7 @@ student@cp: ̃$ kubectl delete jobs.batch sleepy
 job.batch "sleepy" deleted
 ```
 
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/edit/main/Chapter4/Lab4-3.md)
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter4/Lab4-3.md)
 
 
 
