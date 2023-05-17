@@ -18,7 +18,7 @@
 2.	新しく作成したデプロイメントを公開するために、新しい LoadBalancer サービスを作成します。それが動作することをテストします。
 3.	netblockという新しいNetworkPolicyを作成し、このデプロイメント内のPodのみへのすべてのトラフィックをブロックします。すべてのトラフィックがデプロイメントにブロックされることをテストします。
 4.	ポート 80 でのみポッドへのトラフィックを許可するように netblock ポリシーを更新します。デフォルトのnginxウェブページにアクセスできることをテストします。
-5.	security-review1.yamlファイルを見つけて使用し、Podを作成します。
+5.	security-review1.yamlファイルを見つけて使用し、Podを作成します。  
 student@cp:〜$ kubectl create -f security-review1.yaml
 
 6.	ポッドのステータスを表示します。
