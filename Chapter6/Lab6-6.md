@@ -22,8 +22,11 @@
 student@cp:〜$ kubectl create -f security-review1.yaml
 
 6.	ポッドのステータスを表示します。
-7.	以下のコマンドを使用して、ポッドに問題がある原因を突き止めます。
-student@cp:〜$ kubectl get pod securityreview student@cp:〜$ kubectl describe pod securityreview student@cp:〜$ kubectl logs securityreview
+7.	以下のコマンドを使用して、ポッドに問題がある原因を突き止めます。  
+student@cp:〜$ kubectl get pod securityreview  
+student@cp:〜$ kubectl describe pod securityreview  
+student@cp:〜$ kubectl logs securityreview
+
 8.	エラーを発見したら、コンテナにログインして、nginxユーザーの適切なIDを見つけます。
 9.	yamlを編集し、Podがエラーなく実行されるようにPodを再作成します。
 10.	securityaccountという新しいserviceAccountを作成します。
@@ -32,3 +35,7 @@ student@cp:〜$ kubectl get pod securityreview student@cp:〜$ kubectl describe 
 13.	securityaccountのtokenを探します。tmp/securitytokenというファイルを作成します。token:の値が等しい、eyJhで始まり数行に及ぶ長い文字列だけを入れる。その文字列だけがファイル内に存在するように注意する。
 14.	このレビュー中に追加したリソースを削除する
 
+<br>
+以上
+<br>
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26)
