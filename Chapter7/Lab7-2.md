@@ -363,7 +363,8 @@ root@thirdpage-:/$exit
 ```
 3rdpageサービスを指すように、イングレスルールを編集します。既存のホストスタンザをコピーして、ホストと名前を編集するのが最も簡単かもしれません。
 
-**26. **
+**26.**  
+
 ```
 student@cp: ̃/app2$ kubectl edit ingress ingress-test
 ```
