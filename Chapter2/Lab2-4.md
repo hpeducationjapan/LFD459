@@ -4,8 +4,9 @@
 
 <br>
 
-**1. ロギングを処理するために、Podに2つ目のコンテナを追加します。fluentdの使い方の詳細は省きますが、既存のPodに独自のリポジトリからロギングコンテナを追加していきます。2つ目のコンテナはサイドカーとして機能することになります。この状態では、2つ目のコンテナを追加して、それが実行されていることを確認するだけです。デプロイメント設定の章では、永続的なストレージを追加してこのポッドに作業を続け、configMap を使って fluentd を設定します。
-YAMLファイルを編集し、fluentdコンテナを追加します。ダッシュは前のコンテナのダッシュと並ぶはずです。この時点では、名前とイメージで2つ目のコンテナを起動するのに十分なはずです。**
+**1. ロギングを処理するために、Pod に 2 つ目のコンテナを追加します。fluentd の使い方の詳細は省きますが、既存の Pod に独自のリポジトリからロギングコンテナを追加していきます。2 つ目のコンテナはサイドカーとして機能することになります。この
+状態では、2 つ目のコンテナを追加して、それが実行されていることを確認するだけです。Deployment 設定の章では、この Podに対して作業を続け、永続的なストレージの追加、configMap を使って fluentd を設定します。
+YAML ファイルを編集し、fluentd コンテナを追加します。追加するコンテナの前につけるダッシュ（-）は前のコンテナのダッシュと並ぶはずです。この時点で、2 つ目のコンテナを起動するには、名前とイメージで十分なはずです。**
 ```
 student@cp:˜$ vim basic.yaml
 ```
@@ -15,7 +16,7 @@ student@cp:˜$ vim basic.yaml
 
 <br>
 
-**2. 削除して、再度ポッドを作成します。コマンドはセミコロンで区切って1行で打てます。今回はREADYの欄に2/2と表示されているはずです。また、kubectl describeの出力内にfluentdコンテナの情報があるはずです。**
+**2. 削除して、再度 Pod を作成します。コマンドはセミコロンで区切って 1 行で打てます。今回はREADY の欄に2/2 と表示されているはずです。また、kubectl describe の出力内に fluentd コンテナの情報があるはずです。**
 ```
 student@cp:˜$ kubectl delete pod basicpod ; kubectl create -f basic.yaml
 
@@ -24,8 +25,8 @@ pod/basicpod created
 
 student@cp:˜$ kubectl get pod
 
-NAME READY STATUS RESTARTS AGE
-basicpod 2/2 Running 0 2m8s
+NAME     READY STATUS  RESTARTS AGE
+basicpod 2/2   Running 0        2m8s
 
 student@cp:˜$ kubectl describe pod basicpod
 
@@ -43,7 +44,7 @@ Image: fluent/fluentd
 
 <br>
 
-**3. とりあえず、ポッドをシャットダウンします。将来の演習で再び使用します。**
+**3. とりあえず、ポッドをシャットダウンします。今後の演習で再び使用します。**
 ```
 student@cp:˜$ kubectl delete pod basicpod
 
