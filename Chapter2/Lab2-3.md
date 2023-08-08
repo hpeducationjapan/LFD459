@@ -4,19 +4,21 @@
 ```
 student@cp:˜$ kubectl api-resources
 
-NAME SHORTNAMES APIVERSION NAMESPACED KIND
-bindings v1 true Binding
-componentstatuses cs v1 false ComponentStatus
-configmaps cm v1 true ConfigMap
-endpoints ep v1 true Endpoints
+NAME              SHORTNAMES APIVERSION NAMESPACED KIND
+bindings                     v1         true       Binding
+componentstatuses cs         v1         false      ComponentStatus
+configmaps        cm         v1         true       ConfigMap
+endpoints         ep         v1         true       Endpoints
 .....
-pods po v1 true Pod
+pods              po         v1         true       Pod
 ....
 
 ```
 <br>
 
-**2. 出力から、ほとんどが安定したオブジェクトを示すv1であることがわかります。この情報をもとに、Podに必要な他の3つのセクション、たとえばメタデータ、名前、そして使用するコンテナイメージとコンテナの名前を宣言するスペックを追加します。8行のYAMLファイルを作成します。ホワイトスペースとインデントが重要です。Tabsは使わないでください。tarballにはbasic.yamlと、このファイルがどのようになるかを示すbasic-later.yamlがあり、インデントを把握するのに役立つことがあります。**
+**2. 出力から、ほとんどが安定したオブジェクトを示す v1 であることがわかります。この情報をもとに、Pod に必要な他の 3 つのセクション、たとえば metadata、name、そして使用するコンテナイメージとコンテナの名前を宣言するspec を追加します。8 行
+の YAML ファイルを作成することになります。ホワイトスペースとインデントが重要であり、タブは使わないでください。tarball にはbasic.yamlと、このファイルがどのようになるかを示すbasic-later.yamlがあります。インデントを把握するのに役立つこ
+とでしょう。**
 
 ![chap2-1](/uploads/c1500b110cdc15cfeaf470691415d30f/chap2-1.png)
 
@@ -24,7 +26,7 @@ pods po v1 true Pod
 <br>
 
 
-**3. 最近作成したYAMLファイルを使って、新しいポッドを作成します。**
+**3. 作成したYAMLファイルを使って、新しいポッドを作成します。**
 ```
 student@cp:˜$ kubectl create -f basic.yaml
 
@@ -63,7 +65,7 @@ No resources found in default namespace.
 ```
 <br>
 
-**6. ここで、ポート80を公開するようにPodを構成します。この構成では、どのポートを開くかを決定するためにコンテナと対話することはありません。コンテナ内のプロセスが使用しているポート、この場合はウェブサーバーとしてのポート80を知る必要があります。ファイルの末尾に2行追加します。インデントと画像宣言を並べます。**
+**6. ここで、ポート 80 を公開するように Pod を設定します。この設定では、どのポートを開くかを決定するためにコンテナと対話することはありません。コンテナ内のプロセスが使用しているポート、この場合はウェブサーバーとしてのポート 80 を知る必要があります。ファイルの末尾にimage 定義のインデントに合わせる形で ports の 2 行追加します。**
 ```
 student@cp:˜$ vim basic.yaml
 ```
@@ -73,7 +75,7 @@ student@cp:˜$ vim basic.yaml
 
 <br>
 
-**7. Podを作成し、実行されていることを確認します。o wideオプションを使用すると、Podに割り当てられた内部IP、スケジューラが使用するNOMINATED NODE、実験的な機能が有効かどうかを示すREADINESS GATESを確認できます。curlとポッドのIPアドレスを使用すると、デフォルトのnginxのウェルカムWebページが表示されるはずです。**
+**7. Pod を作成し、実行されていることを確認します。-o wide オプションを使用すると、Pod に割り当てられた内部 IP、スケジューラが使用するNOMINATED NODE、実験的な機能が有効かどうかを示すREADINESS GATES を確認できます。curl と Pod の IP アドレスを使用すると、デフォルトの nginx のウェルカム Web ページが表示されるはずです。**
 ```
 student@cp:˜$ kubectl create -f basic.yaml
 
@@ -81,10 +83,9 @@ pod/basicpod created
 
 student@cp:˜$ kubectl get pod -o wide
 
-NAME READY STATUS RESTARTS AGE IP NODE
-NOMINATED NODE READINESS GATES
-basicpod 1/1 Running 0 9s 192.168.1.3 cp
-<none> <none>
+NAME     READY STATUS  RESTARTS AGE IP          NODE NOMINATED NODE READINESS GATES
+basicpod 1/1   Running 0        9s  192.168.1.3 cp
+<none>    <none>
 
 student@cp:˜$ curl http://192.168.1.3
 
@@ -101,7 +102,7 @@ pod "basicpod" deleted
 ```
 <br>
 
-**8. ここで、クラスタ内の他のノードやポッドにポッドを公開するためのシンプルなサービスを作成することにします。サービスのYAMLはポッドと同じ4つのセクションを持ちますが、異なる仕様の設定とセレクタの追加を行います。ここでも、ファイルを手入力する代わりに、tarballから例をコピーしてください。**
+**8. ここで、クラスター内の他のノードや他の Pod に、Pod を公開するためのシンプルな Service を作成します。Service の YAMLは Pod と同じ 4 つのセクションを持ちますが、異なるspec の設定とselector の追加を行います。ここでも、ファイルを手入力する代わりに、tarball から例をコピーしてください。**
 ```
 student@cp:˜$ vim basicservice.yaml
 ```
@@ -111,7 +112,7 @@ student@cp:˜$ vim basicservice.yaml
 
 <br>
 
-**9. また、ポッドにラベルを追加し、サービスにセレクタを追加して、どのオブジェクトと通信すればよいかを知ることができるようにする予定です。**
+**9. また、ポッドにラベルを追加し、サービスにセレクタを追加して、どのオブジェクトと通信すればよいかを知ることができるようにします。**
 ```
 student@cp:˜$ vim basic.yaml
 
@@ -134,14 +135,14 @@ service/basicservice created
 
 student@cp:˜$ kubectl get pod
 
-NAME READY STATUS RESTARTS AGE
-basicpod 1/1 Running 0 110s
+NAME     READY STATUS  RESTARTS AGE
+basicpod 1/1   Running 0        110s
 
 student@cp:˜$ kubectl get svc
 
-NAME TYPE CLUSTER-IP EXTERNAL-IP PORT(S) AGE
-basicservice ClusterIP 10.96.112.50 <none> 80/TCP 14s
-kubernetes ClusterIP 10.96.0.1 <none> 443/TCP 4h
+NAME         TYPE      CLUSTER-IP   EXTERNAL-IP PORT(S) AGE
+basicservice ClusterIP 10.96.112.50 <none>      80/TCP  14s
+kubernetes   ClusterIP 10.96.0.1    <none>      443/TCP 4h
 ```
 <br>
 
@@ -158,7 +159,7 @@ student@cp:˜$ curl http://10.96.112.50
 ```
 <br>
 
-**12. これから、このサービスをクラスタの外にも公開することにします。サービスを削除し、ファイルを編集して型宣言を追加します。**
+**12. これから、この Service をクラスターの外にも公開することにします。ervice を削除し、ファイルを編集してtype 宣言を追加します。**
 ```
 student@cp:˜$ kubectl delete svc basicservice
 
@@ -181,13 +182,13 @@ service/basicservice created
 
 student@cp:˜$ kubectl get svc
 
-NAME TYPE CLUSTER-IP EXTERNAL-IP PORT(S) AGE
-basicservice NodePort 10.100.139.155 <none> 80:31514/TCP 3s
-kubernetes ClusterIP 10.96.0.1 <none> 443/TCP 47h
+NAME         TYPE      CLUSTER-IP     EXTERNAL-IP PORT(S)      AGE
+basicservice NodePort  10.100.139.155 <none>      80:31514/TCP 3s
+kubernetes   ClusterIP 10.96.0.1      <none>      443/TCP      47h
 ```
 <br>
 
-**14. ノードのパブリックIPアドレスとハイポートを使用して、Webサーバーへのアクセスをテストすることができるはずです。以下の例では、パブリックIPは35.238.3.83であり、ifconfig.ioへのcurlによって報告されています。あなたのIPは異なるでしょう。また、ハイポートもおそらく異なるでしょう。GCEやAWSのノードからテストしてもうまくいかないことに注意してください。テストには、ローカルのターミナルやウェブブラウザを使用してください。**
+**14. ノードのパブリック IP アドレスとハイポートを使用して、Web サーバーへのアクセスをテストできるはずです。以下の例では、パブリック IP は ifconfig.ioへの curl によって表示されている 35.238.3.83 になります。環境によって IP は異なるでしょう。また、ハイポートもおそらく異なるはずです。GCE や AWS のノードからテストしても正常に動作しないことに注意してください。テストには、ローカルのターミナルやウェブブラウザを使用してください。**
 ```
 student@cp:˜$ curl ifconfig.io
 
