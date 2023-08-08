@@ -1,8 +1,8 @@
-# 課題3.2: ローカルレポを設定する
+# 課題3.2: ローカルリポジトリの設定
 
-アカウントを作成し、アプリケーションを https://hub.docker.com や https://artifacthub.io/ にアップロードして世界と共有することもできますが、ここでは代わりにローカルリポジトリを作成し、クラスタのノードで利用できるようにすることにします。
+アカウントを作成し、アプリケーションをhttps://hub.docker.com やhttps://artifacthub.io/にアップロードして世界と共有することもできますが、ここでは代わりにローカルリポジトリを作成し、クラスターのノードで利用できるようにします。
 
-**1. コースの tarball に含まれる easyregistry.yaml ファイルを使用して、簡単なレジストリを作成します。によって返されるパスを使用します。を見つけることができます。これは、以下の出力で見つかるものと異なる可能性があります。**
+**1. 本コースの tarball に含まれるeasyregistry.yamlファイルを使用して、簡単なレジストリを作成します。以下の例のように find によって返されるパスに存在するファイルを使用します。**
 ```
 student@cp:˜/app1$ find $HOME -name easyregistry.yaml
 
@@ -27,14 +27,14 @@ persistentvolume/vol2 created
 ```
 student@cp:˜/app1$ kubectl get svc | grep registry
 
-registry ClusterIP 10.97.40.62 <none> 5000/TCP,8080/TCP 5m35s
+registry  ClusterIP   10.97.40.62   <none>    5000/TCP,8080/TCP   5m35s
 
 ```
 
 <br>
 
-**3. レポが動作していることを確認します。接続がハングアップする場合は、ファイアウォールの問題である可能性があることに注意してください。GCEを使用してノードを実行している場合、インスタンスがVPCセットアップを使用し、すべてのポートが許可されていることを確認してください。AWSを使用している場合は、すべてのポートが許可されていることを確認してください。
-IPアドレスは、前のコマンドで見つけたlocalrepoサービスのものに編集し、リストされたポートは5000にします。**
+**3. そのリポジトリが動作していることを確認します。接続が失敗する場合は、ファイアウォールの問題の可能性があります。GCE を使用してノードを運用している場合、インスタンスが VPC セットアップを使用し、すべてのポートへの通信が許可されていることを確認してください。AWS を使用している場合も、すべてのポートへの通信が許可されていることを確認してください。
+次の例において curl コマンドで指定する IP アドレスは、前のコマンドで見つけたlocalrepo サービスのものに変更し、ポート番号は 5000 にします。**
 ```
 student@cp:˜/app1$ curl 10.97.40.62:5000/v2/_catalog
 
@@ -43,13 +43,13 @@ student@cp:˜/app1$ curl 10.97.40.62:5000/v2/_catalog
 
 <br>
 
-**4.	Podmanを非TLSリポジトリで動作するように設定します。これを行う方法は、使用するコンテナエンジンに依存します。今回の設定では、/etc/containerd/config.tomlファイルを編集して、先ほど作成したレジストリを追加します。
-ローカルリポジトリをセットアップするためのスクリプトを tar ball local-repo-setup.sh に同梱しています。**
+**4. podman を非 TLS のリポジトリで動作できるように設定します。この設定方法は、使用するコンテナエンジンに依存します。今回の設定では、/etc/containerd/config.tomlファイルを編集して、先ほど作成したレジストリを追加します。
+ローカルリポジトリをセットアップするためのスクリプト local-repo-setup.sh を tar ファイルに同梱しています。**
 ```
 student@cp:˜/app1$ find $HOME -name local-repo-setup.sh
 student@cp:˜/app1$ cp LFD459/SOLUTIONS/s_03/local-repo-setup.sh $HOME
 student@cp:˜/app1$ chmod +x $HOME/local-repo-setup.sh
-student@cp:˜/app1$ . local-repo-setup.sh # dot <space> scriptname to set correct variables
+student@cp:˜/app1$ . local-repo-setup.sh     # dot <space> scriptname to set correct variables
 
 . local-repo-setup.sh
 Configuring local repo, Please standby
@@ -63,7 +63,7 @@ Local Repo configured, follow the next steps
 
 <br>
 
-**5. hub.docker.com から典型的なイメージをダウンロードし、タグを付けます。レジストリのIPとポートを使用して、イメージにタグを付けます。repo変数です。**
+**5. hub.docker.comから代表的なイメージをダウンロードし、タグを付けます。$repo 変数を用いてレジストリの IP とポートを含んだ形式で、イメージにタグを付けます。**
 ```
 student@cp:˜app1/$ sudo podman pull docker.io/library/alpine
 
@@ -76,13 +76,14 @@ Writing manifest to image destination
 Storing signatures
 6dbb9cc54074106d46d4ccb330f2a40a682d49dda5f4844962b7dce9fe44aaec
 
+
 student@cp:˜/app1$ sudo podman tag alpine $repo/tagtest
 
 ```
 
 <br>
 
-**6. 新しくタグ付けされた画像をローカルレジストリにプッシュします。HTTPSクライアントへのHTTPリクエストに関するエラーが発生した場合は、/etc/containers/registry.confファイルを正しく編集し、サービスを再起動したことを確認します。**
+**6. 新しくタグ付けしたイメージをローカルレジストリにプッシュします。an HTTP request to an HTTPS client に関連したエラーが発生した場合、/etc/containers/registry.confファイルを正しく編集し、サービスを再起動してください。**
 ```
 student@cp:˜/app1$ sudo podman push $repo/tagtest
 
@@ -95,7 +96,7 @@ Storing signatures
 
 <br>
 
-**7. ローカルリポジトリからも画像を引き出せることを確認するために、テストを行います。まず、ローカルにキャッシュされた画像を削除することから始めます。**
+**7. ローカルリポジトリからイメージをプルできることを確認するためのテストを行います。まず、ローカルにキャッシュされたイメージを削除することから始めます。**
 ```
 student@cp:˜/app1$ sudo podman image rm alpine
 
@@ -110,7 +111,7 @@ Deleted: 6dbb9cc54074106d46d4ccb330f2a40a682d49dda5f4844962b7dce9fe44aaec
 
 <br>
 
-**8. ローカルレジストリからイメージを引き出します。より新しいイメージのダウンロードを報告するはずです。**
+**8. ローカルレジストリからイメージをプルします。より新しいイメージがダウンロードされるはずです。**
 ```
 student@cp:˜/app1$ sudo podman pull $repo/tagtest
 
@@ -126,13 +127,13 @@ Storing signatures
 
 <br>
 
-**9.ワーカー（2台目）ノードがcpサーバー上で動作するレジストリを使用するように設定する。ワーカーノードに接続します。**
+**9.ワーカーノードが cp サーバー上で動作するレジストリを使用するように設定します。ワーカーノードに接続し local-repo-setup.sh を実行します**
 ```
 student@worker:˜$ find $HOME -name local-repo-setup.sh
 student@worker:˜$ cp LFD459/SOLUTIONS/s_03/local-repo-setup.sh $HOME
 student@worker:˜$ chmod +x $HOME/local-repo-setup.sh
-student@worker:˜$ . local-repo-setup.sh # dot <space> scriptname to set correct variables
-student@worker:˜$ sudo podman pull $repo/tagtest # if needed export repo=10.97.40.62:5000
+student@worker:˜$ . local-repo-setup.sh     # dot <space> scriptname to set correct variables
+student@worker:˜$ sudo podman pull $repo/tagtest     # if needed export repo=10.97.40.62:5000
 
 . local-repo-setup.sh
 Configuring local repo, Please standby
@@ -141,7 +142,9 @@ location = "10.97.40.62:5000"
 insecure = true
 [plugins."io.containerd.grpc.v1.cri".registry.mirrors."*"]
 endpoint = ["http://10.97.40.62:5000"]
+
 Local Repo configured, follow the next steps
+
 Trying to pull 10.97.40.62:5000/tagtest:latest...
 Getting image source signatures
 Getting image source signatures
@@ -155,7 +158,7 @@ a313e647ae05302fc54b57065c250ff58d2f580fab7b7625949651b141d9fca7
 
 <br>
 
-**10. すべてのノードのpodmanがリポジトリを使えることがわかったので、Kubernetesが新しいリポジトリと設定について知っていることを確認する必要があります。最も簡単な方法は、すべてのノードを再起動することです。接続が終了したらログインし直します。**
+**10. すべてのノード上で podman がそのリポジトリを使えることが確認できました。次に Kubernetes に対して新しいリポジトリに関する設定が行われていることを確認する必要があります。最も簡単な方法は すべて のノードを再起動することです。再起動に伴い接続が切れたらログインし直します。**
 ```
 student@cp:˜$ sudo reboot
 
@@ -164,7 +167,7 @@ student@worker:˜$ sudo reboot
 
 <br>
 
-**11. リブート後にレポが動作することをテストしてください。再起動後、kube-apiserverが完全に起動するまでに1～2分かかることがあるので注意してください。repo変数が設定されていない場合は、.bashrcのsourceステートメントを確認してください。**
+**11. 良いアドミニストレータとして設定が永続的に有効であることを確認するため、再起動後にリポジトリが動作することをテストしてください。再起動後、kube-apiserver が完全に起動するまでに 1～2 分かかることがありますので、ご注意ください。変数$repo が設定されていない場合は、.bashrcの source ステートメントを確認してください。**
 ```
 student@cp:˜$ curl $repo/v2/_catalog
 
@@ -174,7 +177,7 @@ student@cp:˜$ curl $repo/v2/_catalog
 
 <br>
 
-**12. podman tagを使ってsimpleappのイメージを割り当て、それをローカルレジストリにプッシュします。イメージと依存イメージは、ローカルリポジトリにプッシュする必要があります。**
+**12. podman tag を使って simpleapp のイメージを割り当て、ローカルレジストリにそのイメージをプッシュします。そのイメージと依存イメージは、ローカルリポジトリにプッシュする必要があります。**
 ```
 student@cp:˜/app1$ sudo podman tag simpleapp $repo/simpleapp
 
@@ -199,7 +202,7 @@ Storing signatures
 
 <br>
 
-**13.	cpとworkerの両方から、画像がリポジトリにあることを確認する。**
+**13. cp と worker の両方から、そのイメージがリポジトリに存在することを確認します。**
 ```
 student@cp:˜$ curl $repo/v2/_catalog
 
@@ -209,7 +212,7 @@ student@cp:˜$ curl $repo/v2/_catalog
 
 <br>
 
-**14.	cpノードに戻り、Kubernetesにsimpleappを複数のレプリカでデプロイします。デプロイの名前はtry1です。レプリカが6個になるようにスケールする。cpとworkerの両方にPodが展開されるまで、レプリカの数を増やす。**
+**14. cp ノードに戻り、Kubernetes に複数のレプリカで simpleapp をデプロイします。その Deployment の名前はtry1 とします。その後、レプリカ数が 6 になるようにその Deployment をスケールさせます。cp と worker の両ノードに Pod がデプロイされるまで、レプリカの数を増やしていきます。**
 ```
 student@cp:˜$ kubectl create deployment try1 --image=$repo/simpleapp
 
@@ -221,20 +224,21 @@ deployment.apps/try1 scaled
 
 student@cp:˜$ kubectl get pod -o wide
 
-NAME READY STATUS RESTARTS AGE IP NODE ....
-basicpod 1/1 Running 0 20m 192.168.95.15 worker ....
-registry-ddf6bcb7c-b8wcr 1/1 Running 0 16m 192.168.95.16 worker ....
-try1-55f675ddd-28vgs 1/1 Running 0 17s 192.168.95.30 worker ....
-try1-55f675ddd-2nrsj 1/1 Running 0 17s 192.168.95.26 worker ....
-try1-55f675ddd-4vzt7 1/1 Running 0 17s 192.168.219.100 cp ....
+NAME                     READY STATUS  RESTARTS AGE IP             NODE ....
+basicpod                 1/1   Running 0        20m 192.168.95.15 worker ....
+registry-ddf6bcb7c-b8wcr 1/1   Running 0        16m 192.168.95.16 worker ....
+try1-55f675ddd-28vgs     1/1   Running 0        17s 192.168.95.30 worker ....
+try1-55f675ddd-2nrsj     1/1   Running 0        17s 192.168.95.26 worker ....
+try1-55f675ddd-4vzt7     1/1   Running 0        17s 192.168.219.100 cp ....
 <output_omitted>
 
 ```
 
 <br>
 
-**15. 2番目のノードでは、sudo crictl psを使用して、simpleappのコンテナが実行されていることを確認します。Podmanにオプションがあっても、cri-oが私たちに代わってコンテナを実行しています。スケジューラは通常、ノード間でポッド数のバランスを取ります。cpにはすでにいくつかのPodが実行されているので、新しいPodはWorker上にある可能性があり、返されるPodの数は変化します。
-エラーメッセージを避けるために、最初にcrictlを設定する必要がある場合があります。バックスラッシュを省略し、コマンドを1行で入力することもできます。**
+**15. 2 番目のノードでは sudo crictl ps を使用して、simpleapp のコンテナが実行されていることを確認します。podman にも ps オプションがありますが、podman を使う場合は cri-o がコンテナランタイムとしてコンテナを実行します。スケジューラは通常、ノード間で Pod 数のバランスを取ります。cp ノードにはすでにいくつかの Pod が実行されているので、新しい Pod は worker ノード上に存在する可能性があり、Pod の数は変化します。
+エラーメッセージを避けるために、最初に crictl を設定する必要がある場合があります。次の例ではバックスラッシュを省略し、以下のコマンドを 1 行で入力することもできます。
+**
 ```
 student@worker:˜$ sudo crictl config \
 --set runtime-endpoint=unix:///run/containerd/containerd.sock \
@@ -244,22 +248,22 @@ student@worker:˜$ sudo crictl ps | grep simple
 
 855750df82cd4 10.97.177.111:5000/
 simpleapp@sha256:f7fc297b3c20c47c506896ee13f4d7f13b4c4c0ee0fafd2ab88c9809b2a1aed6 15 minutes ago
-Running simpleapp 0 6e31ba7491117
+Running simpleapp                            0                    6e31ba7491117
 237af1260265a 10.97.177.111:5000/
 simpleapp@sha256:f7fc297b3c20c47c506896ee13f4d7f13b4c4c0ee0fafd2ab88c9809b2a1aed6 15 minutes ago
-Running simpleapp 0 bc0d63564cf49
+Running simpleapp                            0                    bc0d63564cf49
 d0ae2910cf8b8 10.97.177.111:5000/
 simpleapp@sha256:f7fc297b3c20c47c506896ee13f4d7f13b4c4c0ee0fafd2ab88c9809b2a1aed6 15 minutes ago
-Running simpleapp 0 b9bb90e04bec1
+Running simpleapp                            0                    b9bb90e04bec1
 046a0c439fa43 10.97.177.111:5000/
 simpleapp@sha256:f7fc297b3c20c47c506896ee13f4d7f13b4c4c0ee0fafd2ab88c9809b2a1aed6 15 minutes ago
-Running simpleapp 0 fe464425e41b1
+Running simpleapp                            0                    fe464425e41b1
 
 ```
 
 <br>
 
-**16. cpノードに戻ります。try1デプロイメントをYAMLとして保存します。**
+**16. cp ノードに戻ります。try1 Deployment を YAML として保存します。**
 ```
 student@cp:˜/app1$ cd $HOME/app1/
 
@@ -269,7 +273,7 @@ student@cp:˜/app1$ kubectl get deployment try1 -o yaml > simpleapp.yaml
 
 <br>
 
-**17. YAML ファイルを使用して try1 配置を削除し、再作成します。デプロイが期待通りの 6 つのレプリカで実行されていることを確認します。**
+**17. YAML ファイルを使用してtry1 Deployment を削除し、再作成します。Deployment が期待通りの 6 つのレプリカで実行されていることを確認します。**
 ```
 student@cp:˜$ kubectl delete deployment try1
 
@@ -281,10 +285,10 @@ deployment.apps/try1 created
 
 student@cp:˜/app1$ kubectl get deployment
 
-NAME READY UP-TO-DATE AVAILABLE AGE
-nginx 1/1 1 1 15m
-registry 1/1 1 1 15m
-try1 6/6 6 6 5s
+NAME     READY UP-TO-DATE AVAILABLE AGE
+nginx    1/1   1          1         15m
+registry 1/1   1          1         15m
+try1     6/6   6          6         5s
 
 ```
 
