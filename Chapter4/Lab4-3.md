@@ -1,9 +1,9 @@
-# 課題4.3: 持続時間のあるアプリケーションを設計する。CronJobを作成する
+# 課題4.3: 期間を考慮したアプリケーションの設計: CronJob の作成
 
-CronJobは、時刻が真になったとき、あなたの代わりにバッチジョブを作成するウォッチループを作成します。ここでは、既存のジョブファイルを使用して開始することにします。
+CronJob は、時間が来たときにあなたの代わりにバッチ Job を作成する監視ループを作成します。ここでは、既存の Job ファイルを使用して開始することにします。
 
 
-**1. 1.	ジョブファイルを新規ファイルにコピーする。**
+**1. Job ファイルを新規ファイルにコピーします。**
 ```
 student@cp: ̃$ cp job.yaml cronjob.yaml
 
@@ -17,7 +17,7 @@ student@cp: ̃$ vim cronjob.yaml
 
 [cronjob.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter4/Labfiles/cronjob.yaml)
 
-**3. 新しいCronJobを作成します。ジョブを表示します。CronJobが実行され、新しいバッチJobが生成されるまで、2分かかります。**
+**3. 新しいCronJob を作成します。Job を表示します。CronJob が実行され、新しいバッチJob が生成されるまで、2 分かかります。**
 ```
 student@cp: ̃$ kubectl create -f cronjob.yaml
 
@@ -63,7 +63,7 @@ sleepy-1539722160   1/1           6s         3m17s
 sleepy-1539722280   1/1           6s         77s
 ```
 
-**5. ジョブが10秒以上継続すると終了するようにします。まず、sleepコマンドを30秒間実行するように編集し、activeDeadlineSeconds: エントリをコンテナに追加します。**
+**5. Job が10 秒以 上 継続すると終了するようにします。まず、sleep コマンドを 30 秒間実行するように編集し、activeDeadlineSeconds: エントリをコンテナに追加します。**
 ```
 student@cp: ̃$ vim cronjob.yaml
 ```
@@ -72,7 +72,7 @@ student@cp: ̃$ vim cronjob.yaml
 
 [cronjob.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter4/Labfiles/cronjob-2.yaml)
 
-**6. 6.	CronJobを削除して再作成してください。タイマーにより、バッチジョブの作成と終了に数分かかる場合があります。**
+**6. CronJob を削除して再作成します。タイマーにより、バッチJob の作成と終了に数分かかる場合があります。**
 ```
 student@cp: ̃$ kubectl delete cronjobs.batch sleepy
 
