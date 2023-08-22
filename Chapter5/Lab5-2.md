@@ -1,11 +1,11 @@
-# 課題5.2: デプロイメントを構成する。ストレージのアタッチ
+# 課題5.2: Deployment を構成する: ストレージのアタッチ
 
-Kubernetesでアクセスできるストレージにはいくつかの種類があり、ストレージの柔軟性はスケーラビリティに不可欠です。この演習では、NFSサーバーを構成します。NFSサーバーでは、新しい永続ボリューム（pv）と、それを使用する永続ボリューム請求（pvc）を作成することになります。
+Kubernetes でアクセスできるストレージにはいくつかの種類があり、ストレージの柔軟性はスケーラビリティに不可欠です。この演習では、NFS サーバーを構成します。NFS サーバーでは、新しい PersistentVolume (pv) と、それを使用する PersistentVolumeClaim
+(pvc) を作成することになります。
 
-**1. pv と pvc の YAML サンプルファイルを http://kubernetes.io/docs と http://kubernetes.io/blog で検索してください。**
+**1.  pv と pvc の YAML サンプルファイルを http://kubernetes.io/docs と ttp://kubernetes.io/blog で検索してください。**
 
-**2. cpノードでNFSをセットアップするには、tarボールのCreateNFS.shスクリプトを使用します。このスクリプトは、サーバーの設定、エクスポート
-/opt/sfwを作成し、/opt/sfw/hello.txtというファイルを作成します。tarファイルを解凍した場所を覚えていない場合は、findコマンドでファイルの場所を特定します。この例では、$HOMEディレクトリに絞り込んで検索しています。環境に応じて変更してください。tarfileの複数のサブディレクトリに同じファイルがある場合があります。**
+**2. cp ノードで NFS をセットアップするには、tar ボールの CreateNFS.shスクリプトを使用します。このスクリプトは、サーバーの設定、エクスポート/opt/sfwを作成し、/opt/sfw/hello.txtというファイルを作成します。tar ファイルを解凍した場所を覚えていない場合は、find コマンドでファイルの場所を特定します。この例では、$HOME ディレクトリに絞り込んで検索しています。環境に応じて変更してください。tarfile の複数のサブディレクトリに同じファイルがある場合があります。**
 ```
 student@cp: ̃$ find $HOME -name CreateNFS.sh
 
@@ -21,13 +21,16 @@ student@cp: ̃$ bash $HOME/CreateNFS.sh
 
 Hit:1http://us-central1.gce.archive.ubuntu.com/ubuntu xenial InRelease
 Get:2 http://us-central1.gce.archive.ubuntu.com/ubuntu xenial-updates InRelease [102 kB]
+
 <output_omitted>
+
 Should be ready. Test here and second node
+
 Export list for localhost:
 /opt/sfw *
 ```
 
-**3. 2台目のノードからリソースをマウントしてテストします。クライアントソフトウェアをインストールすることから始めます。**
+**3. 2 台目のノードからリソースをマウントしてテストします。クライアントソフトウェアをインストールすることから始めます。**
 ```
 student@worker: ̃$ sudo apt-get -y install nfs-common nfs-kernel-server
 
@@ -35,7 +38,7 @@ student@worker: ̃$ sudo apt-get -y install nfs-common nfs-kernel-server
 <output_omitted>
 ```
 
-**4. テストでは、2番目のノードからshowmountを使用してエクスポートされたディレクトリを確認することができます。**
+**4. テストでは、2 番目のノードから showmount を使用してエクスポートされたディレクトリを確認することができます。**
 ```
 student@worker: ̃$ showmount -e cp #<-- Edit to be first node’s name or IP
 
@@ -44,21 +47,21 @@ Export list for cp:
 /opt/sfw *
 ```
 
-**5. ディレクトリをマウントします。etc/fstabを編集しない限り、永続的なマウントにはならないことに注意してください。ノード名をcpノードの名前に変更します。**
+**5. ディレクトリをマウントします。/etc/fstabを編集しない限り、永続的なマウントにはならないことに注意してください。指定するノード名は cp ノードの名前に変更してください。**
 ```
 student@worker: ̃$ sudo mount cp:/opt/sfw /mnt
 ```
 
-**6. スクリプトで作成されたhello.txtファイルが表示できることを確認する。**
+**6. スクリプトで作成されたhello.txtファイルが表示できることを確認します。**
 ```
 student@worker: ̃$ ls -l /mnt
 
 
-total 4-rw-r--r-- 1 root root 9 Sep 28 17:55 
-hello.txt
+total 4-rw-r--r-- 1 root root 9 Sep 28 17:55 hello.txt
 ```
 
-**7. cpノードに戻り、PersistentVolumeという種類を持つオブジェクトのYAMLファイルを作成します。同梱のサンプル・ファイルでは、server: パラメータを編集する必要があります。cpサーバーのホスト名と、前のステップで作成したディレクトリを使用します。構文のみがチェックされるので、名前やディレクトリが正しくなくてもエラーにはなりませんが、間違ったリソースを使用したPodは起動しません。なお、accessModesは現在のところ実際のアクセスには影響しないので、通常はラベルとして使用します。**
+**7. cp ノードに戻り、PersistentVolume の種類を持つオブジェクトの YAML ファイルを作成します。付属のサンプルファイルでは、server: パラメータを編集する必要があります。cp サーバーのホスト名と、前のステップで作成したディレクトリを使用します。  
+構文のみがチェックされるので、名前やディレクトリが正しくなくてもエラーにはなりませんが、間違ったリソースを使用した Podは起動しません。なお、accessModes は現在のところ実際のアクセスには影響しないので、通常は Label として使用します。**
 ```
 student@cp: ̃$ find $HOME -name PVol.yaml
 
@@ -76,7 +79,7 @@ student@cp: ̃$ vim PVol.yaml
 
 [PVol.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter5/Labfiles/PVol.yaml)
 
-**8. pvvol-1という名前の新しい1Giボリュームを作成し、確認します。ステータスが「Available」と表示されていることに注意してください。先ほど、イメージレジストリ用に2つの永続ボリュームを作成したことを思い出してください。**
+**8. pvvol-1 という名前の新しい 1Gi ボリュームを作成し、確認します。ステータスがAvailable と表示されていることに注意してください。先ほど、イメージレジストリ用に 2 つの永続ボリュームを作成したことを思い出してください。**
 ```
 student@cp: ̃$ kubectl create -f PVol.yaml
 
@@ -87,13 +90,13 @@ persistentvolume/pvvol-1 created
 student@cp: ̃$ kubectl get pv
 
 
-NAME             CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS      CLAIM   STORAGECLASSREASON  AGE↪→
-pvvol-1          1Gi        RWX            Retain           Available4s
-registryvm       200Mi      RWO            Retain           Bound       default/nginx-claim04d
-task-pv-volume   200Mi      RWO            Retain           Bound       default/registry-claim04d
+NAME             CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS      CLAIM   STORAGECLASSREASON  AGE
+pvvol-1          1Gi        RWX            Retain           Available                               4s
+registryvm       200Mi      RWO            Retain           Bound       default/nginx-claim0        4d
+task-pv-volume   200Mi      RWO            Retain           Bound       default/registry-claim0     4d
 ```
 
-**9. 新しいボリュームができたので、それをPodで使用するために永続ボリューム請求（pvc）を使用することにします。ローカルレジストリから2つの既存のクレームがあるはずです。**
+**9. 新しいボリュームができたので、それを Pod で使用するために PersistentVolumeClaim (pvc) を使用します。ローカルレジストリから 2 つの既存の要求があるはずです。**
 ```
 student@cp: ̃/$ kubectl get pvc
 
@@ -112,7 +115,7 @@ student@cp: ̃$ vim pvc.yaml
 
 [pvc.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter5/Labfiles/pvc.yaml)
 
-**11. 新しいpvcステータスを作成し、バインドされていることを確認します。200Miが提案されたにもかかわらず、サイズが1Giであることに注意してください。少なくともそのサイズのボリュームしか使用できないため、少なくともそのサイズのスペースがある最初のボリュームが選択されました。**
+**11. 新しい pvc を作成し、ステータスがbound であることを確認します。200Mi が提案されたにもかかわらず、サイズが1Gi であることに注意してください。少なくともそのサイズのボリュームしか使用できないため、少なくとも指定したサイズのスペースがある最初のボリュームが選択されました。**
 ```
 student@cp: ̃$ kubectl create -f pvc.yaml
 
@@ -123,22 +126,24 @@ persistentvolumeclaim/pvc-onecreated
 student@cp: ̃$kubectl get pvc
 
 
-NAME          STATUS    VOLUME       CAPACITY   ACCESS MODES   STORAGECLASS   AGE
+NAME              STATUS    VOLUME           CAPACITY   ACCESS MODES   STORAGECLASS   AGE
 nginx-claim0      Bound     registryvm       200Mi      RWO                           4d
-pvc-one           Bound     pvvol-1          1Gi        RWX                           4sregistry-claim0   Bound     task-pv-volume   200Mi      RWO                           4d
+pvc-one           Bound     pvvol-1          1Gi        RWX                           4s
+registry-claim0   Bound     task-pv-volume   200Mi      RWO                           4d
 ```
 
-**12. 次に、物理ボリュームのステータスを見ます。バインドされていると表示されるはずです。**
+**12. 次に、物理ボリュームのステータスを見ます。bound と表示されるはずです。**
 ```
 student@cp: ̃$ kubectl get pv
 
 
 NAME           CAPACITY ACCESS MODES RECLAIM POLICY STATUSCLAIM      STORAGECLASS   REASON    AGE
-pvvol-1        1Gi      RWX          Retain         Bounddefault/pvc-one                     14m
-registryvm     200Mi    RWO          Retain         Bounddefault/nginx-claim0                4dtask-pv-volume 200Mi    RWO          Retain         Bounddefault/registry-claim0             4d
+pvvol-1        1Gi      RWX          Retain         Bounddefault/pvc-one                      14m
+registryvm     200Mi    RWO          Retain         Bounddefault/nginx-claim0                 4d
+task-pv-volume 200Mi    RWO          Retain         Bounddefault/registry-claim0              4d
 ```
 
-**13. simpleapp.yaml ファイルを編集して、2 つの新しいセクションを追加します。もう1つのセクションは、デプロイメント全般にボリュームを追加するもので、configMapボリュームセクションの後に置くことができます。**
+**13. simpleapp.yaml ファイルを編集して、2 つの新しいセクションを追加します。1 つはボリュームマウントポイントを使用するコンテナのためのセクションで、既にcar-vol というエントリがあるはずです。もう 1 つのセクションは、Deployment 全般にボリュームを追加するもので、configMap ボリュームセクションの後に置くことができます。**
 ```
 student@cp: ̃$ vim $HOME/app1/simpleapp.yaml
 ```
@@ -147,7 +152,7 @@ student@cp: ̃$ vim $HOME/app1/simpleapp.yaml
 
 [simpleapp.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter5/Labfiles/simpleapp-4.yaml)
 
-**14. デプロイメントを削除して再作成する。**
+**14. Deployment を削除して再作成します。**
 ```
 student@cp: ̃$ kubectl delete deployment try1 ; kubectl create -f $HOME/app1/simpleapp.yaml
 
@@ -156,15 +161,15 @@ deployment.apps "try1" deleted
 deployment.apps/try1 created
 ```
 
-**15. デプロイメント内のいずれかのポッドの詳細を表示すると、/opt以下にマウントされたnfs-volが表示されるはずです。ポッド名を使用する場合は、タブキーによるコマンドライン補完を使用すると便利です。**
+**15. Deployment 内のいずれかの Pod の詳細を表示すると、/opt以下にマウントされたnfs-vol が表示されるはずです。Pod 名を使用する場合は、タブキーによるコマンドライン補完を使用すると便利です。**
 ```
 student@cp: ̃$ kubectl describe pod try1-594fbb5fc7-5k7sj
 
 
 <output_omitted>
-Mounts:/etc/cars from car-vol (rw)
-/opt from nfs-vol (rw)
-/var/run/secrets/kubernetes.io/serviceaccount from default-token-j7cqd (ro)
+    Mounts:/etc/cars from car-vol (rw)
+      /opt from nfs-vol (rw)
+      /var/run/secrets/kubernetes.io/serviceaccount from  default-token-j7cqd (ro)
 <output_omitted
 ```
 
