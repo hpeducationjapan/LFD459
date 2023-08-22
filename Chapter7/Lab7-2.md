@@ -1,12 +1,13 @@
-# 課題7.2: サービスメッシュとイングレスコントローラー
+# 課題7.2: Service Mesh and Ingress Controller
 
-クラスタの外部に公開するサービスが大量にある場合や、ホストノードの少ない番号のポートを公開する場合は、イングレスコントローラをデプロイすることができます。Kubernetes.ioではnginxとGCEのコントローラがよく紹介されていますが、多くの中から選ぶことができます。Istio、Linkerd、Contour、Aspenなどのサービスメッシュを利用すれば、さらに多くの機能性とメトリクスが得られます。
+クラスターの外部に公開する Service が大量にある場合や、ホストノードの低い番号のポートを公開する場合は、Ingress コントローラーをデプロイします。Kubernetes.io では nginx と GCE のコントローラーがよく紹介されていますが、多くの中から選ぶことができます。Istio、Linkerd、Contour、Aspen などのサービスメッシュを使用すれば、さらに多くの機能とメトリクスを利用できます。
 
-**1. 独自のスクリプトを使って、linkerdをインストールします。かなり多くの出力があります。そのすべてを表示する代わりに、出力は省略されています。出力に目を通し、すべてに緑のチェックマークがつくことを確認してください。いくつかのステップは完了するのに数分かかるかもしれません。インストールを簡単にするために、各コマンドをここに列挙します。また、これらの手順は setupLinkerd.txt ファイルに記載されています。**
+<br>
 
-Linkerdの最新バージョンは、いくつかの問題がある可能性があります。そのため、私たちは2.12.2や2.11.4のようなLinkerdの安定したバージョンを使用することにしています。時間と興味が許す限り、他のバージョンも自由に試してみてください。必要に応じて、linkerd uninstallとlinkerd uninjectを調査してください。
-コマンドによっては、様々なポッドをスピンアップするのに時間がかかるものがあります。
+**1. 独自のスクリプトを使って、linkerd をインストールします。かなり多くの出力があります。そのすべてを表示する代わりに、多くの出力は省略されています。スクリプトの出力に目を通し、すべてに緑のチェックマークがつくことを確認してください。いくつかのステップは完了するのに数分かかることがあります。インストールを簡単にするために、各コマンドをここにリストアップしています。また、これらの手順はsetupLinkerd.txtファイルに記載されています。**
 
+Linkerd の最新バージョンは、いくつかの問題がある可能性があります。そのため、私たちは 2.12.2 や 2.11.4 などの安定したバージョンの Linkerd を使用することにしています。時間と興味が許す限り、他のバージョンも自由に試してみてください。必要に応じて、linkerd uninstall と linkerd uninject を調査してください。  
+コマンドによっては、様々な Pod をスピンアップするのに時間がかかるものがあります。
 
 ```
 student@cp: ̃/app2$curl -sL run.linkerd.io/install > setup.sh
@@ -45,21 +46,21 @@ student@cp: ̃/app2$ linkerd viz check
 student@cp: ̃/app2$ linkerd viz dashboard &
 ```
 
-**2. デフォルトでは、GUI は localhost 上で利用可能で、最後の dashboard コマンドで設定します。ノードにクラウドプロバイダーを使用している場合、外部からのアクセスを許可するためにサービスとデプロイメントを編集する必要があります。61行目にある-enforced-hostの等号以降の文字をすべて削除するように編集してください。**
+**2. デフォルトでは、GUI は localhost 上で利用可能で、最後の dashboard コマンドで設定します。ノードにクラウドプロバイダーを使用している場合、外部からのアクセスを許可するために Service と Deployment を編集する必要があります。61 行目にある-enforced-host の = 以降の文字をすべて削除するように編集してください。**
 ```
 student@cp: ̃/app2$ kubectl -n linkerd-viz edit deploy web
 ```
 
 ![Chap7-5](/uploads/13a80af57c0555c82651ee61cda04a45/Chap7-5.png)
 
-**3. ここで、httpのnodePortとtypeをNodePortになるように編集します。**
+**3. ここで、http の nodePort と type を NodePort になるように編集します。**
 ```
 student@cp: ̃/app2$ kubectl edit svc web -n linkerd-viz
 ```
 
 ![Chap7-6](/uploads/04b9d539841f7e6a783be672c4776100/Chap7-6.png)
 
-**4. ローカルブラウザーでパブリックIPにアクセスするテストを行ってください。あなたのIPは、以下に示すものとは異なるでしょう。**
+**4. ローカルブラウザーでパブリック IP にアクセスするテストを行ってください。IP は、以下に示すものとは異なるでしょう。**
 ```
 student@cp: ̃/app2$ curl ifconfig.io
 
@@ -67,12 +68,12 @@ student@cp: ̃/app2$ curl ifconfig.io
 104.197.159.20
 ```
 
-**5. ローカルシステムからブラウザを開き、パブリックIPと31500のような大きな数字のnodePortにアクセスします。これは、出力に表示されるlocalhostのポートではありません。**
+**5. ローカルシステムからブラウザを開き、パブリック IP と31500 のような大きな数字の nodePort にアクセスします。これは、出力に表示される localhost のポートではありません。**
 
 
 ![Chap7-7](/uploads/b0b53440fd5382287e39e668ffc4eccf/Chap7-7.png)
 
-**6. linkerdがオブジェクトに注目するためには、アノテーションを追加する必要があります。linkerd injectコマンドはこれをやってくれます。YAMLを生成し、それをlinkerdにパイプし、再びkubectlにパイプします。オブジェクトの作成方法についてエラーが出るかもしれませんが、処理はうまくいきます。バックスラッシュを省略すれば、コマンドは1行で実行できます。**
+**6. Linkerd が Deployment などのオブジェクトに注意を払うようにするためには、そのオブジェクトに Annotation を追加する必要があります。linkerd inject コマンドはこの Annotation 追加を行います。YAML を生成し、それを linkerd にパイプし、再度kubectl にパイプします。オブジェクトの作成方法についてエラーが出るかもしれませんが、正常に処理されます。バックスラッシュを省略すれば、コマンドは 1 行で実行できます。**
 ```
 student@cp: ̃/app2$  kubectl -n multitenant get deploy mainapp -o yaml | \linkerd inject - | kubectl apply -f -
 
@@ -80,9 +81,9 @@ student@cp: ̃/app2$  kubectl -n multitenant get deploy mainapp -o yaml | \linke
 <output_omitted>
 ```
 
-**7. GUIを確認すると、マルチテナントのネームスペースとポッドがメッシュ化され、名前がリンクになっていることが確認できるはずです。**
+**7. GUI を確認すると、multitenant の Namespace と Pod がメッシュ化され、その名前がリンクになっていることが確認できるはずです。**
 
-**8. ポッドにトラフィックを発生させ、GUIでトラフィックを観察する。**
+**8. Pod へのトラフィックを発生させ、GUI でトラフィックを観察します。**
 ```
 student@cp: ̃$ kubectl -n multitenant get svc
 
@@ -104,7 +105,7 @@ student@cp: ̃$ curl 10.102.8.205
 ![Chap7-8](/uploads/5f3af7cfadfb3ef760169ec98c9a5ec6/Chap7-8.png)
 
 
-**9. mainappのデプロイメントをスケールアップします。トラフィックを発生させ、すべてのポッドのメトリクスを取得する。**
+**9. mainapp の Deployment をスケールアップします。トラフィックを発生させ、すべての Pod のメトリクスを取得します。**
 ```
 student@cp: ̃$ kubectl -n multitenant scale deploy mainapp --replicas=5
 
@@ -115,12 +116,11 @@ deployment.apps/mainapp scaled
 student@cp: ̃$ curl 10.102.8.205   #Several times
 ```
 
-**10. GUIで提供されるその他の情報の一部を紹介します。**
+**10.  GUI で提供されるその他の情報の一部を紹介します。**
 
 ![Chap7-9](/uploads/ce29ed3519eb7614bc042dedfde995d9/Chap7-9.png)
 
-**11. Linkerdにはイングレスコントローラーが付属していませんので、トラフィックを管理するために追加します。Helmを活用します。
-ングコントローラーをインストールするためのチャートです。ハブを検索すると、多くの利用が可能であることがわかります。**
+**11. Linkerd には Ingress コントローラーが付属していませんので、トラフィックを管理するために Ingress コントローラーをインストールする必要があります。Ingress コントローラーをインストールするため、Helm チャートを活用します。ハブを検索すると、多くのチャートが利用が可能であることがわかります。**
 ```
 student@cp: ̃$ helm search hub ingress
 
@@ -135,7 +135,7 @@ https://artifacthub.io/packages/helm/nginx/ngin...        0.9.2
 1.11.2NGINX Ingress Controller<output_omitted>
 ```
 
-**12. NGINXが提供する人気のイングレスコントローラーを使用します。**
+**12. ここでは NGINX が提供する人気の Ingress コントローラーを使用します。**
 ```
 student@cp: ̃$ helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
 
@@ -151,7 +151,7 @@ Successfully got an update from the "ingress-nginx" chart
 repositoryUpdate Complete. -Happy Helming!-
 ```
 
-**13. values.yamlファイルをダウンロードして編集し、Deploymentの代わりにDaemonSetを使用するように変更します。こうすることで、外部のロードバランサーを使用する場合にトラフィックを処理するためのポッドが各ノード上に存在することになります。**
+**13. values.yamlファイルをダウンロードして編集し、Deployment の代わりに DaemonSet を使用するように変更します。こうすることで、外部のロードバランサーを使用する場合にトラフィックを処理するための Pod が各ノード上に存在することになります。**
 ```
 student@cp: ̃$ helm fetch ingress-nginx/ingress-nginx --untar
 ```
@@ -172,7 +172,7 @@ student@cp: ̃/ingress-nginx$vim values.yaml
 
 [values.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter7/Labfiles/values.yaml)
 
-**14. 次に、チャートを使ってコントローラをインストールします。ドット(.)を使ってカレントディレクトリを検索していることに注意してください。**
+**14. 次に、チャートを使ってコントローラーをインストールします。ドット (.) を使ってカレントディレクトリを検索していることに注意してください。**
 ```
 student@cp: ̃/ingress-nginx$ helm install myingress .
 
@@ -192,7 +192,7 @@ An example Ingress that makes use of the controller:
 <output_omitted>
 ```
 
-**15. 現在、イングレスコントローラーが稼働していますが、ルールはまだありません。存在するリソースを表示します。wオプションを使用して、イングレスコントローラーサービスが表示されるのを確認します。利用可能になったら、ctrl-cで終了し、次のコマンドに進みます。**
+**15. 現在、Ingress コントローラーが稼働していますが、ルールはまだありません。存在するリソースを表示します。-w オプションを使用して、Ingress コントローラー Service が表示されるのを確認します。利用可能になったら、ctrl-c で終了し、次のコマンドに進みます。**
 ```
 student@cp: ̃$ kubectl get ingress --all-namespaces
 
@@ -203,7 +203,7 @@ No resources found
 student@cp: ̃$ kubectl --namespace default get services -o wide -w myingress-ingress-nginx-controller
 
 
-NAME                                 TYPE           CLUSTER-IP      EXTERNAL-IPPORT(S)                      AGE   SELECTOR
+NAME                                 TYPE           CLUSTER-IP      EXTERNAL-IPPORT(S)                    AGE   SELECTOR
 myingress-ingress-nginx-controller   LoadBalancer   10.104.227.79   <pending>80:32558/TCP,443:30219/TCP   47s   app.kubernetes.io/component=controller,app.kubernetes.io/instance=myingress,app.kubernetes.io/name=ingress-nginx
 ```
 ```
@@ -215,7 +215,7 @@ default      myingress-ingress-nginx-controller-pkdxm    1/1     Running   0    
 default      nginx-b68dd9f75-h6ww7                       1/1     Running   0      21h
 ```
 
-**16. これで、HTTPヘッダーにマッチするルールをサービスに追加することができます。tarballからcourseファイルを確認することを忘れないでください。**
+**16. これで、HTTP ヘッダーにマッチするルールを Service に追加できます。tarball に含まれる course ファイルを確認することを忘れないでください。**
 ```
 student@cp: ̃$ vim ingress.yaml
 ```
@@ -225,7 +225,7 @@ student@cp: ̃$ vim ingress.yaml
 [ingress.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter7/Labfiles/ingress.yaml)
 
 
-**17. 作成後、イングレスが動作していることを確認します。一致するヘッダーを渡さない場合は、404エラーが発生するはずです。**
+**17. 作成後、Ingress が動作していることを確認します。一致するヘッダーを渡さない場合は、404 エラーが発生するはずです。**
 ```
 student@cp: ̃$ kubectl create -f ingress.yaml
 
@@ -260,7 +260,7 @@ student@cp: ̃/ingress-nginx$ curl 192.168.219.118
 </html>
 ```
 
-**18. イングレスサービスを確認し、また404エラーを期待して、アドミッションコントローラーを使用しないでください。**
+**18. イIngress コントローラーの Service を確認し、その IP アドレスにアクセスした場合 404 エラーが発生することを再度確認します。アドミッションコントローラーにはアクセスしないでください。**
 ```
 student@cp: ̃/ingress-nginx$ kubectl get svc |grep ingress
 
@@ -294,12 +294,13 @@ student@cp: ̃/ingress-nginx$ curl -H "Host: www.example.com" http://10.104.227.
 <output_omitted>
 ```
 
-**20. Linkerd用のingress podsにアノテーションを追加することができます。いくつか警告が出ますが、コマンドは動作します。**
+**20. Linkerd 用の ingress pods に Annotation を追加することができます。いくつか警告が出ますが、コマンドは動作します。**
 ```
 student@cp: ̃/ingress-nginx$ kubectl get ds myingress-ingress-nginx-controller -o yaml  | \linkerd inject --ingress - | kubectl apply -f -
 
 
 daemonset "myingress-ingress-nginx-controller" injected
+
 Warning: resource daemonsets/myingress-ingress-nginx-controller is missing the
 kubectl.kubernetes.io/last-applied-configuration annotation which is required
 by kubectl apply. kubectl apply should only be used on resources created
@@ -308,12 +309,11 @@ missing annotation will be patched automatically.
 daemonset.apps/myingress-ingress-nginx-controller configured
 ```
 
-**21. トップページに移動し、名前空間をdefaultに、リソースを
-daemonset/myingress-ingress-nginx-controller.startを押して、さらにトラフィックをingressコントローラに渡し、GUIでトラフィックメトリクスを表示します。次のステップで追加された別のページを見ることができるように、topを実行させてください。**
+**21. Top ページに移動し、Namespace を default に変更します。更に Resource を daemonset/myingress-ingress-nginx-controllerに変更します。start に押して、さらに多くのトラフィックを Ingress コントローラーに渡します。GUI でトラフィックメトリクスを表示します。次のステップで追加された別のページを見ることができるように、top を実行させてください。**
 
 ![Chap7-12](/uploads/0b1e9519709f7efc1e278c33395e2b6f/Chap7-12.png)
 
-**22. この時点で、さらに多くのウェブサーバーを追加していくことになります。もう1つ設定し、それを何度でも繰り返すことができます。まず、別のnginxサーバーをデプロイすることから始めます。ラベルを付けて、ポート80を公開します。**
+**22. この時点で、さらに多くのウェブサーバーを追加していくことになります。もう 1 つ設定し、それを何度でも繰り返すことができます。まずは、別の nginx サーバーをデプロイすることから始めます。Label を付けて、ポート80 を公開します。**
 ```
 student@cp: ̃/app2$ kubectl create deployment thirdpage --image=nginx
 
@@ -321,12 +321,12 @@ student@cp: ̃/app2$ kubectl create deployment thirdpage --image=nginx
 deployment.apps "thirdpage" created
 ```
 
-**23. イングレスコントローラーが照合するためのラベルを割り当てます。ポッド名は一意であり、Tabキーで補完することができます。**
+**23. Ingress コントローラーが照合するための Label を割り当てます。Pod 名は一意であり、Tab キーで補完することができます。**
 ```
 student@cp: ̃/app2$ kubectl label pod thirdpage-<tab> example=third
 ```
 
-**24. 新しいサーバーをNodePortとして公開します。**
+**24. 新しいサーバーを NodePort として公開します。**
 ```
 student@cp: ̃/app2$ kubectl expose deployment thirdpage --port=80 --type=NodePort
 
@@ -334,7 +334,7 @@ student@cp: ̃/app2$ kubectl expose deployment thirdpage --port=80 --type=NodePo
 service/thirdpage exposed
 ```
 
-**25. では、インストールをカスタマイズしていきます。新しいPodの内部でbashシェルを実行します。ポッド名の末尾は異なるものになります。コンテナ内にvimまたはエディタをインストールし、nginxのindex.htmlファイルを編集して、ウェブページのタイトルがThird Pageになるようにします。コマンドの出力の多くは、以下に示されていません。**
+**25. では、インストールをカスタマイズしていきます。新しい Pod の内部で bash シェルを実行します。Pod 名の末尾は異なるものになります。コンテナ内に vim またはエディターをインストールし、nginx のindex.htmlファイルを編集して、ウェブページのタイトルがThird Page になるようにします。以下の例では、コマンドの出力の多くが示されていないことに注意してください。**
 ```
 student@cp: ̃/app2$ kubectl exec -it thirdpage-<Tab> -- /bin/bash
 ```
@@ -361,9 +361,10 @@ root@thirdpage-:/#vim /usr/share/nginx/html/index.html
 ```
 root@thirdpage-:/$exit
 ```
-3rdpageサービスを指すように、イングレスルールを編集します。既存のホストスタンザをコピーして、ホストと名前を編集するのが最も簡単かもしれません。
+**[コンテナ内ここまで]**
 
-**26.**  
+**26. thirdpage Service を指すように、Ingress ルールを編集します。既存のhost 節をコピーして、host とname 部分を編集するのが
+最も簡単かもしれません。**  
 
 ```
 student@cp: ̃/app2$ kubectl edit ingress ingress-test
@@ -374,7 +375,7 @@ student@cp: ̃/app2$ kubectl edit ingress ingress-test
 [ingress-test](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter7/Labfiles/ingress-test)
 
 
-**27. リモート・システムと同様にローカルでcurlを使用して2番目のHost:設定をテストし、<title>がデフォルトではないページを表示することを確認します。どちらかのノードのメインIPを使用します。Linkerd GUIに新しいTOラインが表示されるはずです。矢印のついた小さな青いボックスを選択すると、トラフィックが3ページ目に行くことがわかります。**
+**27. リモートシステムと同様に、ローカルで curl を使用して 2 番目のHost: 設定をテストします。<title> がデフォルトではないページを表示することを確認してください。どちらかのノードの IP を使用します。Linkerd GUI に新しいTO ラインが表示されるはずです。矢印のついた小さな青いボックスを選択すると、トラフィックが thirdpage に流れていることがわかります。**
 ```
 student@cp: ̃/app2$ curl -H "Host: thirdpage.org" http://10.128.0.7/
 
@@ -389,7 +390,7 @@ student@cp: ̃/app2$ curl -H "Host: thirdpage.org" http://10.128.0.7/
 
 ![Chap7-14](/uploads/46dc54ffe7c727373268b5c756558af5/Chap7-14.png)
 
-**28. サービスセレクタを編集するときに行ったように、イングレスルールを編集して別のサーバーを指すようにする方法を検討します。httpdサーバーを再度デプロイし、イングレスルールの編集だけでthirdpageから新しいhttpdサーバーへのトラフィックを変更するテストを行います。**
+**28. Service セレクタを編集するときに行ったように、Ingress ルールを編集して別のサーバーを指すようにする方法を検討します。httpd サーバーを再度デプロイし、Ingress ルールの編集だけで thirdpage から新しいhttpd サーバーへのトラフィックを変更するテストを行います。**
 
 
 <br>
