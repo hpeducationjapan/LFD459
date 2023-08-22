@@ -23,7 +23,7 @@ Building dependency tree
 Reading state information... Done
 python3 is already the newest version (3.8.2-0ubuntu2).
 The following package was automatically installed and is no longer required:
-libnuma1
+  libnuma1
 Use 'sudo apt autoremove' to remove it.
 0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
 
