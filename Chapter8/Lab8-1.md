@@ -160,7 +160,7 @@ student@cp: ̃$ kubectl get svc
 NAME         TYPE           CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
 kubernetes   ClusterIP      10.96.0.1        <none>        443/TCP        10d
 nginx        ClusterIP      10.108.95.67     <none>        443/TCP        10
-dregistry     ClusterIP      10.105.119.236   <none>        5000/TCP       10d
+dregistry    ClusterIP      10.105.119.236   <none>        5000/TCP       10d
 secondapp    LoadBalancer   10.109.26.21     <pending>     80:32000/TCP   1d
 thirdpage    NodePort       10.109.250.78    <none>        80:31230/TCP   1h
 ```
