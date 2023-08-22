@@ -1,4 +1,4 @@
-# 課題2.3: 基本的なポッドを作成する
+# 課題2.3: 基本的なPodを作成する
 
 **1. Kubernetesで直接制御する最小単位がPodです。最小限のYAMLファイルを作成することで、Podを作成していきます。まず、現在のAPIオブジェクトとそのAPIGROUPのリストを取得します。値が表示されない場合は、SHORTNAMESと同様、存在しない可能性があります。PodsはAPIGROUPを宣言していないことに注意してください。現時点では、これは安定したv1グループの一部であることを示しています。**
 ```
@@ -38,15 +38,15 @@ pod/basicpod created
 ```
 student@cp:˜$ kubectl get pod
 
-NAME READY STATUS RESTARTS AGE
-basicpod 1/1 Running 0 23s
+NAME     READY STATUS  RESTARTS AGE
+basicpod 1/1   Running 0        23s
 
 
 student@cp:˜$ kubectl describe pod basicpod
 
-Name: basicpod
-Namespace: default
-Priority: 0
+Name:       basicpod
+Namespace:  default
+Priority:   0
 <output_omitted>
 
 ```
