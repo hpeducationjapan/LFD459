@@ -1,8 +1,10 @@
 # 課題6.4: NetworkPolicyの実装
 
-Kubernetesの初期のアーキテクチャの決定として、すべてのPodが他のすべてのPodやノードに接続できるように設計された非分離型がありました。最近のリリースでは、NetworkPolicyを使用することでPodを分離することができます。このポリシーは、Project Calicoのようなネットワークプラグインがポリシーに従うことができる場合にのみ効果を発揮します。flannel のようなプラグインで使用した場合、ポリシーは何の効果もありません。matchLabels を使用すると、namespaceSelector を使用して選択できる名前空間内をより細かく選択することができます。複数のラベルを使用することで、複雑なルールを適用することができます。詳しくは、https://kubernetes.io/docs/concepts/services-networking/network-policies をご覧ください。
+Kubernetes の初期アーキテクチャ設計として、すべての Pod が他のすべての Pod やノードに接続できるように設計された非分離型がありました。最近のリリースでは、NetworkPolicy を使用することで Pod を分離することができます。このポリシーは、Project Calico のようなネットワークプラグインがポリシーに従うことができる場合にのみ効果を発揮します。flannel のようなプラグインで使用した場合、ポリシーは何の効果もありません。matchLabels を使用すると、namespaceSelector を使用して選択できる Namespace 内をより細かく選択することができます。複数の Label を使用することで、複雑なルールを適用することができます。詳しくは、https://kubernetes.io/docs/concepts/services-networking/network-policies をご覧ください。
 
-**1. すべてのトラフィックを拒否するデフォルトポリシーを作成することから始めます。クラスタに取り込まれると、他のポリシーで選択されていないすべてのポッドに影響し、ほとんど閉じた環境を作り出します。イングレスまたはエグレスのトラフィックのみを拒否したい場合は、他のpolicyTypeを削除することができます。**
+<br>
+
+**1. すべてのトラフィックを拒否するデフォルトポリシーを作成することから始めます。クラスターに取り込まれると、他のポリシーで選択されていないすべての Pod に影響し、ほとんど閉じた環境を作り出します。ingress または egress のトラフィックのみを拒否したい場合は、他方のpolicyType を削除することができます。**
 ```
 student@cp: ̃$ cd $HOME/app2/
 ```
@@ -15,7 +17,7 @@ student@cp: ̃/app2$ vim allclosed.yaml
 [allclosed.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter6/Labfiles/allclosed.yaml)
 
 
-**2. 新しいネットワークポリシーをテストする前に、このポリシーが適用されていない状態でネットワークアクセスが機能することを確認する必要があります。secondappをアップデートして、nginxが動作する新しいコンテナを追加し、アクセスをテストしてください。まず、以下のように、nginxイメージとWebサーバ名の2行を追加します。ポッドが終了するまでに少し時間がかかるので、ファイルを削除してから編集することにします。**
+**2. 新しい NetworkPolicy をテストする前に、このポリシーが適用されていない状態でネットワークアクセスが機能することを確認する必要があります。secondapp をアップデートして、nginx が動作する新しいコンテナを追加し、アクセスをテストしてください。まず、以下のように、nginx イメージと webserver という名前の 2 行を追加します。Pod が終了するまでに少し時間がかかるので、Pod を削除してからファイルを編集することにします。**
 ```
 student@cp: ̃/app2$ kubectl delete pod secondapp
 
@@ -30,7 +32,7 @@ student@cp: ̃/app2$ vim second.yaml
 
 [second.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter6/Labfiles/second-5.yaml)
 
-**3. 新しいPodを作成します。コンテナは1つしか起動しないので、ポッドはContainerCreatingからError、CrashLoopBackOffに移行することに注意してください。次のステップでエラーのトラブルシューティングを行います。**
+**3. 新しい Pod を作成します。コンテナは 1 つしか起動せず、Pod は ContainerCreating から Error、CrashLoopBackOff に移行することに注意してください。次のステップでエラーのトラブルシューティングを行います。**
 ```
 student@cp: ̃/app2$ kubectl create -f second.yaml
 
@@ -48,7 +50,7 @@ secondapp                  1/2    CrashLoopBackOff  1          13s
 <output_omitted>
 ```
 
-**4. 障害に至るまでの出来事を詳しく見てみましょう。イメージは引き出され、コンテナは開始されました。失敗したのは、コンテナの完全な実行でした。**
+**4. 障害に至るまでの出来事を詳しく見てみましょう。イメージはプルされ、コンテナは開始されました。しかし、コンテナの実行で失敗しました。**
 ```
 student@cp: ̃/app2$ kubectl get event
 
@@ -66,13 +68,13 @@ student@cp: ̃/app2$ kubectl get event
 1s          Warning   BackOff     Pod    Back-off restarting failed container
 ```
 
-**5. 前の出力で言及したウェブサーバーコンテナのログを表示します。userディレクティブとディレクトリを作成する権限がないことに関するエラーがあることに注意してください。**
+**5. 前の出力で言及した webserver コンテナのログを表示します。user ディレクティブとディレクトリを作成する権限がないことに関するエラーがあることに注意してください。**
 ```
 student@cp: ̃/app2$ kubectl logs secondapp webserver
 ```
 ![Chap6-11](/uploads/46a275a051404758a38095de43fbc307/Chap6-11.png)
 
-**6. ポッドを削除する。YAMLファイルを編集して、ポッド全体のUIDの設定をコメントアウトします。**
+**6. Pod を削除します。YAML ファイルを編集して、Pod 全体の UID の設定をコメントアウトします。**
 ```
 student@cp: ̃/app2$ kubectl delete -f second.yaml
 
@@ -87,7 +89,7 @@ student@cp: ̃/app2$ vim second.yaml
 [second.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter6/Labfiles/second-6.yaml)
 
 
-**7. 再度Podを作成します。今度は両方のコンテナが実行されるはずです。入力の速さによっては、前のPodが完全に終了するのを待つ必要があるかもしれません。**
+**7. 再度 Pod を作成します。今度は両方のコンテナが実行されるはずです。入力の速さによっては、前の Pod が完全に終了するのを待つ必要があるかもしれません。**
 ```
 student@cp: ̃/app2$ kubectl create -f second.yaml
 
@@ -103,7 +105,7 @@ NAME                        READY     STATUS      RESTARTS   AGE
 secondapp                   2/2       Running     0          5s
 ```
 
-**8. NodePortサービスを使ってWebサーバを公開する。ラベルがないため、エラーを期待する。**
+**8. NodePort Service を使って webserver を公開します。Label がないため、エラーとなるでしょう。**
 ```
 student@cp: ̃/app2$ kubectl expose pod secondapp --type=NodePort --port=80
 
@@ -111,7 +113,7 @@ student@cp: ̃/app2$ kubectl expose pod secondapp --type=NodePort --port=80
 error:couldn't retrieve selectors via --selector flag orintrospection: the pod has no labels and cannot be exposedSee'kubectl expose -h'for help and examples.
 ```
 
-**9. YAMLファイルを編集してメタデータにラベルを追加し、ポッド名の直後に example: second のラベルを追加します。なお、deleteコマンドにYAMLファイルを渡すことで、複数のリソースを一度に削除することができます。ポッドを削除して再作成します。ポッドがシャットダウンするのに1分ほどかかる場合があります。**
+**9. YAML ファイルを編集して metadata に Label を追加し、Pod 名の直後に example: second の Label を追加します。なお、delete コマンドに YAML ファイルを渡すことで、複数のリソースを一度に削除することができます。Pod を削除して再作成します。Pod がシャットダウンするのに 1 分ほどかかる場合があります。**
 ```
 student@cp: ̃/app2$ kubectl delete -f second.yaml
 
@@ -140,7 +142,7 @@ NAME                        READY     STATUS      RESTARTS   AGE
 secondapp                   2/2       Running     0          15s
 ```
 
-**10. 今回もNodePortを公開し、サービスを別途作成した後、ラベルを追加して、kubernetesの内部でリソースを結びつけるためにラベルが不可欠であることを説明します。**
+**10. 再びNodePort を公開する Service を別途作成した後、Label を追加して、kubernetes の内部でリソースを結びつけるためにLabel が不可欠であることを説明します。**
 ```
 student@cp: ̃/app2$ kubectl create service nodeport secondapp --tcp=80
 
@@ -148,8 +150,7 @@ student@cp: ̃/app2$ kubectl create service nodeport secondapp --tcp=80
 service/secondapp created
 ```
 
-**11. サービスの詳細を見てみましょう。セレクタがapp: secondappに設定されていることに注目してください。また、nodePortにも注目してください。
-以下の例では31655ですが、お客様の環境では異なる場合があります。**
+**11. Service の詳細を見てみましょう。セレクタがapp: secondapp に設定されていることに注目してください。また、NodePort にも注目してください。以下の例では31655 ですが、実際は異なる場合があります。**
 ```
 student@cp: ̃/app2$ kubectl get svc secondapp -o yaml
 
@@ -157,49 +158,53 @@ student@cp: ̃/app2$ kubectl get svc secondapp -o yaml
 apiVersion: v1
 kind: Service
 metadata:
-creationTimestamp: "2020-04-16T04:40:07Z"
-labels:
-example: second
-managedFields:
+  creationTimestamp: "2020-04-16T04:40:07Z"
+  labels:
+    example: second
+  managedFields:
+
 ....
+
 spec:
-clusterIP: 10.97.96.7
-5externalTrafficPolicy: Cluster
-ports:
-- nodePort: 31665
-port: 80
-protocol: TCP
-targetPort: 80
-selector:app: secondapp
-sessionAffinity: None
-type: NodePort
-status:loadBalancer: {}
+  clusterIP: 10.97.96.7
+  5externalTrafficPolicy: Cluster
+  ports:
+  - nodePort: 31665
+    port: 80
+    protocol: TCP
+    targetPort: 80
+  selector:
+    app: secondapp
+  sessionAffinity: None
+  type: NodePort
+status:
+  loadBalancer: {}
 ```
 
-**12. curlと前の出力に示されたClusterIPを使用して、サービスへのアクセスをテストします。ラベルが他のリソースと一致しないので、curlコマンドは失敗するはずです。ハングアップした場合は、control-cでシェルに戻るように終了します。**
+**12. curl と前の出力に示されたClusterIP を使用して、Service へのアクセスをテストします。Label が他のリソースと一致しないので、curl コマンドは失敗するはずです。ハングアップした場合は、control-c でシェルに戻るように終了します。**
 ```
 student@cp: ̃/app2$ curl http://10.97.96.75
 
 ```
 
-**13. サービスを編集します。ラベルをsecondappと一致するように変更し、nodePortを新しいポートに設定します。このポートは、ファイアウォール・チームによって特別に開放されている可能性があります。**
+**13. Service を編集します。Label を secondapp と一致するように変更し、nodePort を新しいポートに設定します。このポートは、ファイアウォールを扱うチームによって特別に開放されている可能性があります。**
 ```
 student@cp: ̃/app2$ kubectl edit svc secondapp
 ```
 
 ![Chap6-14](/uploads/d7a4509cf092936cc4888da773cf6f92/Chap6-14.png)
 
-**14. 更新されたポート番号が正しく表示されていることを確認し、ClusterIPに注意してください。以下の例では、予想通りClusterIPが10.97.96.75、ポートが32000と表示されています。**
+**14. 更新されたポート番号が正しく表示されていることを確認し、ClusterIP に注意してください。以下の例では、予想通り ClusterIPが10.97.96.75、ポートが32000 と表示されています。**
 ```
 student@cp: ̃/app2$ kubectl get svc
 
 
-NAMETYPE      CLUSTER-IP     EXTERNAL-IP  PORT(S)        AGE
+NAME          TYPE      CLUSTER-IP     EXTERNAL-IP    PORT(S)        AGE
 <output_omitted>
-secondapp    NodePort  10.97.96.75    <none>       80:32000/TCP   5m
+secondapp     NodePort  10.97.96.75    <none>         80:32000/TCP   5m
 ```
 
-**15. ハイポートへのアクセスをテストします。ClusterIP:<low-port-number>のノードからテストしても、外部のhostIP:<high-port-number>からテストしても、デフォルトのnginx welcomeページが表示されるはずです。ハイポートはランダムに生成されるので、それが利用可能であることを確認してください。両方のノードが32000番ポートでWebサーバーを公開しているはずです。この例では、curlコマンドを使用していますが、Webブラウザを使用することもできます。**
+**15. ハイポートへのアクセスをテストします。ClusterIP:<low-port-number> のノードからテストしても、外部のhostIP:<high-port-number>からテストしても、デフォルトの nginx welcome ページが表示されるはずです。ハイポートはランダムに生成されるので、それが利用可能であることを確認してください。両方のノードが 32000 番ポートで Web サーバーを公開しているはずです。この例では、curl コマンドを使用していますが、ウェブブラウザを使用することもできます。**
 ```
 student@cp: ̃/app2$ curl http://10.97.96.75
 
@@ -227,7 +232,10 @@ student@cp: ̃/app2$ curl ifconfig.io
 <output_omitted>
 ```
 
-**16. ここで、コンテナから外界へのイグレスをテストします。netcatコマンドを使って、ポート80で動作しているWebサーバーへのアクセスを確認することにします。まず、nginxへのローカルアクセスをテストし、次にリモートサーバーをテストします。**
+**16. ここで、コンテナから外界への egress をテストします。netcat コマンドを使って、ポート 80 で動作している Web サーバーへのアクセスを確認することにします。まず、nginx へのローカルアクセスをテストし、次にリモートサーバーをテストします。**
+```
+student@cp:~/app2$ kubectl exec -it -c busy secondapp -- sh
+```
 
 **[コンテナ内]**
 ```
