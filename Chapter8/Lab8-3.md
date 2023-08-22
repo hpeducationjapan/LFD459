@@ -1,8 +1,9 @@
-# 課題8.3: オプションラボ：コンフォーマンステスト
+# 課題8.3: オプション演習: Conformance Testing
 
-cncf.ioグループは、適合するKubernetesクラスタとみなされるものを正式化する過程にあります。このプロジェクトが成熟する一方で、Sonobuoy https://sonobuoy.io/ が提供する既存のツールがあり、これは便利です。このツールを動作させるためには、より新しいバージョンのGolangがインストールされていることを確認する必要があります。githubからコードをダウンロードし、gitやgoで見て回ることができます（あなたが最も慣れているツールによって異なります）。物事はすぐに変わるので、これらの手順はうまくいかないかもしれません。
+cncf.io グループは、適合する Kubernetes クラスターとみなされるものを正式化する過程にあります。このプロジェクトが成熟する一方、Sonobuoy https://sonobuoy.io/が提供する便利な既存ツールがあります。このツールを動作させるためには、より新しいバージョンの Golang がインストールされていることを確認する必要があります。github からコードをダウンロードし、gitか go で（最も慣れ親しんだツールのどちらか）で確認できます。物事はすぐに変わるので、これらの手順はうまくいかないかもしれません。
 
-**1. コンパイルされたバイナリをダウンロードします。リンクが変わって移動する必要がある場合に備えて、短いURLが最初に表示され、次に長いURLが表示されます。同じファイルをダウンロードする必要があります。**
+
+**1. コンパイルされたバイナリをダウンロードします。リンクが変わっている必要がある場合に備えて、短い URL が最初に表示され、次に長い URL が表示されます。同じファイルをダウンロードする必要があります。**
 ```
 student@cp: ̃$ curl -sLO https://tinyurl.com/4cdeyz55
 ```
@@ -20,7 +21,7 @@ sonobuoy
 student@cp: ̃$ curl -sLO \https://github.com/vmware-tanzu/sonobuoy/releases/download/v0.56.8/sonobuoy_0.56.8_linux_amd64.tar.gz
 ```
 
-**2. テストを実行します。waitオプションを使用すると、テストが終了するまで画面をキャプチャすることができます。テストが終了するまでに1時間程度かかる可能性があります。テストオブジェクトが作成されたことを示す出力が得られるはずです。**
+**2. テストを実行します。--wait オプションを使用すると、テストが終了するまで画面をキャプチャすることができます。テストが終了するまでに 1 時間程度かかる可能性があります。テストオブジェクトが作成されたことを示す出力が得られるはずです。**
 ```
 student@cp: ̃$ sudo mv sonobuoy /usr/local/bin/
 ```
@@ -51,7 +52,7 @@ INFO[0000] create request issued                         name=sonobuoy namespace
 16:39:09 Sonobuoy has completed. Use`sonobuoy retrieve`to get results.
 ```
 
-**3. 完全な結果を待ちたくない場合は、cpに2番目のターミナルセッションを開き、statusとlogsのサブコマンドを使用してください。**
+**3. テストが完全に完了するまで待ちたくない場合は、2 番目のターミナルセッションを開き、cp ノードに接続し、status と logs のサブコマンドを使用してください。**
 ```
 student@cp: ̃$ sonobuoy status
 
@@ -76,7 +77,7 @@ https://[192.168.193.162]:8080/api/v1/progress/by-node/cp-1/systemd-logs"
 ....
 ```
 
-**4. 結果が出るまで待つ、またはコンテナにログインして結果を探す。**
+**4. テスト結果が出るまで待ちます。もしくはコンテナにログインしてテスト結果を探します。**
 ```
 student@cp: ̃$ sonobuoy retrieve
 
@@ -84,7 +85,7 @@ student@cp: ̃$ sonobuoy retrieve
 202207231444_sonobuoy_7d9c5bb5-e547-4827-bb2e-07e12f8fed25.tar.gz
 ```
 
-**5. 結果を見る**
+**5. テスト結果を確認します。**
 ```
 student@cp: ̃$ sonobuoy results 202207231444_sonobuoy_7d9c5bb5-e547-4827-bb2e-07e12f8fed25.tar.gz
 
@@ -101,7 +102,7 @@ Failed tests:
 <output_omitted>
 ```
 
-**6. Sonobuoyが作成したポッドとネームスペースを削除する**
+**6. Sonobuoy が作成した Pod と Namespace を削除します。**
 ```
 student@cp: ̃$ sonobuoy delete --wait
 ```
