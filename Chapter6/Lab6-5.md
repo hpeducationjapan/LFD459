@@ -1,6 +1,6 @@
-# 課題6.5: ポリシーのテスト  
+# 課題6.5: Testing the Policy
 
-**1. 1.	さて、イングレスとイグレスの両方をテストしたので、ネットワークポリシーを実装することができます。**
+**1. さて、ingress と egress の両方をテストしたので、NetworkPolicy を実装します。**
 ```
 student@cp: ̃/app2$ kubectl create -f $HOME/app2/allclosed.yaml
 
@@ -8,12 +8,13 @@ student@cp: ̃/app2$ kubectl create -f $HOME/app2/allclosed.yaml
 networkpolicy.networking.k8s.io/deny-defaultcreated
 ```
 
-**2. もう一度、ingressとegressのテストを使用してください。4つのうち3つは最終的にタイムアウトするはずです。クラスタの外からテストを始めて、待ちくたびれたら中断してください。**
+**2. もう一度、ingress と egress のテストを使用してください。このあとの 4 つのうち 3 つは最終的にタイムアウトするはずです。まず、クラスターの外からテストを始めてみて、待ちくたびれたら中断してください。**
 ```
 [user@laptop  ̃]$ curl http://35.184.219.5:32000
 
 
-curl:(7) Failed to connect to 35.184.219.5 port 32000: Connection timed out
+curl:(7) Failed to connect to 35.184.219.5 port 
+32000: Connection timed out
 ```
 
 **3. そして、ホストからコンテナへテストします。**
@@ -24,7 +25,7 @@ student@cp: ̃/app2$ curl http://10.97.96.75:80
 curl: (7) Failed to connect to 10.97.96.75 port 80: Connection timed out
 ```
 
-**4. 次に、イグレスをテストします。コンテナからコンテナへは、フィルターがポッドの外側にあるため、動作するはずです。次に、外部のWebページへのegressをテストしてください。最終的にタイムアウトするはずです。**
+**4. 次に、egress をテストします。コンテナからコンテナへは、フィルターが Pod の外側にあるため動作するはずです。次に、外部のWeb ページへの egress をテストしてください。最終的にタイムアウトするはずです。**
 ```
 student@cp: ̃/app2$ kubectl exec -it -c busy secondapp -- sh
 ```
@@ -48,7 +49,7 @@ nc: bad address'www.linux.com'
 
 **[コンテナ内ここまで]**
 
-**5. NetworkPolicyを更新し、Egressの行をコメントアウトします。その後、ポリシーを置き換えます。**
+**5. NetworkPolicy を更新し、Egress の行をコメントアウトします。その後、ポリシーを置き換えます。**
 ```
 student@cp: ̃/app2$ vim $HOME/app2/allclosed.yaml
 ```
@@ -64,8 +65,7 @@ student@cp: ̃/app2$ kubectl replace -f $HOME/app2/allclosed.yaml
 networkpolicy.networking.k8s.io/deny-default replaced
 ```
 
-**6. 外部サイトへのイグレスアクセスをテストします。ログインした状態でコンテナ内のeth0のIPアドレスを取得します。このIPは
-以下の例では192.168.55.91となっていますが、異なる場合があります。**
+**6. 外部サイトへの egress のアクセスをテストします。ログインした状態でコンテナ内の eth0 の IP アドレスを取得します。この IPは以下の例では192.168.55.91 となっていますが、異なる場合があります。**
 ```
 student@cp: ̃/app2$ kubectl exec -it -c busy secondapp -- sh
 ```
@@ -81,19 +81,19 @@ www.linux.com (151.101.185.5:80) open
 
 
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue qlen 1000
-link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
-inet 127.0.0.1/8 scope host lo
-valid_lft forever preferred_lft forever
-inet6 ::1/128 scope host
-valid_lft forever preferred_lft forever
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+      valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host
+      valid_lft forever preferred_lft forever
 2: tunl0@NONE: <NOARP> mtu 1480 qdisc noop qlen 1000
-link/ipip 0.0.0.0 brd 0.0.0.0
+    link/ipip 0.0.0.0 brd 0.0.0.0
 4: eth0@if59: <BROADCAST,MULTICAST,UP,LOWER_UP,M-DOWN> mtu 1500 qdisc noqueue
-link/ether 1e:c8:7d:6a:96:c3 brd ff:ff:ff:ff:ff:ff
-inet 192.168.55.91/32 scope global eth0
-valid_lft forever preferred_lft forever
-inet6 fe80::1cc8:7dff:fe6a:96c3/64 scope link
-valid_lft forever preferred_lft forever
+    link/ether 1e:c8:7d:6a:96:c3 brd ff:ff:ff:ff:ff:ff
+    inet 192.168.55.91/32 scope global eth0
+      valid_lft forever preferred_lft forever
+    inet6 fe80::1cc8:7dff:fe6a:96c3/64 scope link
+      valid_lft forever preferred_lft forever
 ```
 ```
 / $ exit
@@ -101,7 +101,7 @@ valid_lft forever preferred_lft forever
 
 **[コンテナ内ここまで]**
 
-**7. ここで、nginxコンテナのみへのイングレスを許可するセレクタを追加します。eth0の範囲からIPを使用します。**
+**7. ここで、nginx コンテナのみへの ingress を許可するセレクタを追加します。eth0 の範囲から IP を使用します。**
 ```
 student@cp: ̃/app2$ vim $HOME/app2/allclosed.yaml
 ```
@@ -121,8 +121,8 @@ networkpolicy.networking.k8s.io/deny-default replaced
 student@cp: ̃/app2$ kubectl get networkpolicy
 
 
-NAMEPOD-SELECTOR     AGE
-deny-default   <none>3m2s
+NAME           POD-SELECTOR     AGE
+deny-default   <none>           3m2s
 ```
 ```
 student@cp: ̃/app2$kubectl get networkpolicy -o yaml
@@ -131,12 +131,12 @@ student@cp: ̃/app2$kubectl get networkpolicy -o yaml
 apiVersion: v1
 items:
 - apiVersion: networking.k8s.io/v1
-kind: NetworkPolicy
-metadata:
+  kind: NetworkPolicy
+  metadata:
 <output_omitted>
 ```
 
-**9. コンテナへのアクセスは、curlとpingの両方でテストし、使用するIPアドレスは、コンテナ内のIPから判明しました。pingを使うにはiputils-pingなどのインストールが必要な場合があります。**
+**9. コンテナへのアクセスは、curl と ping の両方でテストし、使用する IP アドレスは、コンテナ内の IP から判明しました。ping を使うには iputils-ping などのインストールが必要な場合があります。**
 ```
 student@cp: ̃/app2$ curl http://192.168.55.91
 
@@ -163,7 +163,7 @@ PING 192.168.55.91 (192.168.55.91) 56(84) bytes of data.
 rtt min/avg/max/mdev = 0.295/0.495/1.119/0.312 ms
 ```
 
-**10. ポート80のTCPトラフィックのイングレスのみを許可するようにポリシーを更新し、curlでテストしてください、うまくいくはずです。portsの項目は、数行上のfromの項目と一致するはずです。**
+**10. ポート80 の TCP トラフィックのイングレスのみを許可するようにポリシーを更新し、curl でテストしてください。うまくいくはずです。ports の項目は、数行上の from の項目と同じ並びになるはずです。**
 ```
 student@cp: ̃/app2$ vim $HOME/app2/allclosed.yaml
 ```
@@ -189,7 +189,7 @@ student@cp: ̃/app2$ curl http://192.168.55.91
 <output_omitted>
 ```
 
-**11. 5回のPingはすべて失敗し、受信はゼロになるはずです。**
+**11. 5 回の Ping はすべて失敗し、受信はゼロになるはずです。**
 ```
 student@cp: ̃/app2$ ping -c5 192.168.55.91
 
@@ -200,7 +200,7 @@ PING 192.168.55.91 (192.168.55.91) 56(84) bytes of data.
 5 packets transmitted, 0 received, 100% packet loss, time 4098m
 ```
 
-**12. レジストリや他のポッドにアクセスしたい場合に備えて、default-deny ポリシーを削除しておくとよいでしょう。**
+**12. レジストリや他の Pod にアクセスしたい場合に備えて、default-deny ポリシーを削除しておくとよいでしょう。**
 ```
 student@cp: ̃/app2$ kubectl delete networkpolicies deny-default
 
