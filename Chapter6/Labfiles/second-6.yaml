@@ -1,1 +1,32 @@
-TBD
+apiVersion: v1
+kind: Pod
+metadata:
+  name: secondapp
+spec:
+  serviceAccountName: secret-access-sa #<-- Add this line
+#  securityContext:    #<-- Comment this and following line
+#    runAsUser: 1000
+  containers:
+  - name: webserver    #<-- Add this and following line
+    image: nginx
+  - name: busy 
+    image: busybox
+    command:
+      - sleep
+      - "3600"
+    securityContext:
+      runAsUser: 2000
+      allowPrivilegeEscalation: false
+      capabilities:                       #<-- Add this and following line
+        add: ["NET_ADMIN","SYS_TIME"]
+    volumeMounts:
+    - name: mysql
+      mountPath: /mysqlpassword
+  volumes:
+  - name: mysql
+    secret:
+      secretName: lfsecret
+  
+
+
+
