@@ -1,7 +1,7 @@
 # 課題2.2: 新しいクラスターをデプロイする
 
 
-**Kubeadmを使用してControl Plane Nodeをデプロイする**
+**Kubeadm を使用してコントロールプレーンノードをデプロイする**
 
 **1. PuTTYを使用するか、ターミナルウィンドウからSSHを使用してノードにログインします。講師の指示がない限り、使用するユーザー名はstudentになります。以下のコマンドに示すように、pem（Windowsの場合はppk）ファイルのパーミッションを変更する必要がある場合があります。ファイル名とノードのIPアドレスはおそらく異なるでしょう。**
 ```
@@ -30,7 +30,7 @@ student@cp:〜$ more LFD459/SOLUTIONS/s_02/k8scp.sh
 ....
 # Install the Kubernetes software, and lock the version。
 sudo apt update
-sudo apt -y install kubelet=1.26.1-00 kubeadm=1.26.1-00 kubectl=1.26.1-00
+sudo apt -y install kubelet=1.27.1-00 kubeadm=1.27.1-00 kubectl=1.27.1-00
 sudo apt-mark hold kubelet kubeadm kubectl
 
 # Ensure Kubelet is running
@@ -94,7 +94,7 @@ student@worker:˜$ more k8sWorker.sh
 ....
 # Install the Kubernetes software, and lock the version
 sudo apt update
-sudo apt -y install kubelet=1.26.1-00 kubeadm=1.26.1-00 kubectl=1.26.1-00
+sudo apt -y install kubelet=1.27.1-00 kubeadm=1.27.1-00 kubectl=1.27.1-00
 sudo apt-mark hold kubelet kubeadm kubectl
 
 # Ensure Kubelet is running
@@ -142,9 +142,9 @@ student@cp:˜$ echo "source <(kubectl completion bash)" >> $HOME/.bashrc
 ```
 student@cp:˜$ kubectl get node
 
-NAME STATUS ROLES AGE VERSION
-cp Ready control-plane 4m11s v1.26.1
-worker Ready <none> 61s v1.26.1
+NAME   STATUS ROLES         AGE   VERSION
+cp     Ready  control-plane 4m11s v1.27.1
+worker Ready  <none>        61s   v1.27.1
 
 ```
 
@@ -174,13 +174,13 @@ Basic Commands (Intermediate):
 student@cp:˜$ kubectl taint --help
 
 Update the taints on one or more nodes.
-* A taint consists of a key, value, and effect. As an argument
-here, it is expressed as key=value:effect.
-* The key must begin with a letter or number, and may contain
-letters, numbers, hyphens, dots, and underscores, up to
-253 characters.
-* Optionally, the key can begin with a DNS subdomain prefix
-and a single '/',
+  * A taint consists of a key, value, and effect. As an argument
+   here, it is expressed as key=value:effect.
+  * The key must begin with a letter or number, and may contain
+   letters, numbers, hyphens, dots, and underscores, up to
+   253 characters.
+  * Optionally, the key can begin with a DNS subdomain prefix
+   and a single '/',
 like example.com/my-app
 <output_omitted>
 
