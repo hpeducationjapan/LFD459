@@ -170,7 +170,6 @@ student@cp: ̃/ingress-nginx$vim values.yaml
 
 ![Chap7-10](/uploads/cb80b503e8f57183a108890995e95eb8/Chap7-10.png)
 
-[values.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter7/Labfiles/values.yaml)
 
 **14. 次に、チャートを使ってコントローラーをインストールします。ドット (.) を使ってカレントディレクトリを検索していることに注意してください。**
 ```
