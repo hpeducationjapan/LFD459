@@ -1,4 +1,4 @@
-# Kubernetes for Application Developers-1.27.1
+# Kubernetes for Application Developers-1.27
 
 ## 2章  Kubernetes アーキテクチャ
 
