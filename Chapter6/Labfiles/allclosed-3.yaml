@@ -6,7 +6,7 @@ spec:
   podSelector: {}
   policyTypes:
   - Ingress
-  ingress:
+  ingress:     #<-- Add this and following three lines
   - from:
     - ipBlock:
         cidr: 192.168.0.0/16
