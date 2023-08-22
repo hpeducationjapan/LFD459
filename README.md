@@ -1,4 +1,4 @@
-# Kubernetes for Application Developers-1.26
+# Kubernetes for Application Developers-1.27.1
 
 ## 2章  Kubernetes アーキテクチャ
 
