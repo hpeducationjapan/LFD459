@@ -1,10 +1,11 @@
-# 課題8.1: トラブルシューティングを行う。モニターアプリケーション
+# 課題8.1: トラブルシューティング: アプリケーションのモニタリング
 
 **概要**
 
-マルチノード、非結合、過渡的な環境では、トラブルシューティングが困難な場合があります。さらに、変化のスピードが速いと、さらに難しくなります。特定のエラーとその修正に集中して記憶するのではなく、トラブルシューティングの流れを学び、変化のペースが遅くなり、さまざまな分野がさらに成熟するまでは、仮定を見直す方がより有効かもしれません。
+マルチノード、非結合、一時的な環境では、トラブルシューティングが困難な場合があります。さらに、変化のスピードが速いとさらに難しくなります。特定のエラーとその修正に集中してその対処方法を記憶するのではなく、変化のペースが遅くなり、さまざまな分野がさらに成熟するまでは、トラブルシューティングの流れを学び、仮定を見直す方がより有効かもしれません。
+<br>
 
-**1. secondappのPodを表示すると、Runningと表示されているはずです。これは、中のアプリケーションが正常に動作していることを意味するのではなく、ポッドが動作していることを意味するのでしょう。再起動は、実行するために記述したコマンドによるものです。実行されるとポッドは存在し、コントローラは内部の別のコンテナを再起動します。カウントは、ラボの実行時間によって異なります。**
+**1. secondapp の Pod を表示すると、Running と表示されているはずです。これは、中のアプリケーションが正常に動作していることを意味するのではなく、Pod が動作していることを意味します。RESTARTS は、実行するために記述したコマンドによるものです。コマンド実行が完了したときにも Pod は存在し、コントローラーは Pod 内部に別のコンテナを再起動します。RESTARTS の数は、演習の実行時間によって異なります。**
 ```
 student@cp/app2: ̃$ cd
 ```
@@ -16,7 +17,8 @@ NAME                        READY     STATUS      RESTARTS   AGE
 secondapp                   2/2       Running     49         2d
 ```
 
-**2. ポッドをよく見てください。出力を通してゆっくりと作業し、各行をチェックします。問題がある場合、同じノードやボリュームで他のポッドが問題を起こしていないか？各コンテナの状態を確認します。busyとwebserverの両方がRunningと報告されるはずです。webserverの再起動カウントは0、busyの再起動カウントは49であることに注意してください。この場合、ポッドは49時間稼働しているため、このような状態になることが予想されます。**
+**2. Pod をよく見てください。kubectl describe pod の出力結果の各行をチェックするように着実に作業します。問題がある場合、同じノードやボリュームで他の Pod が問題を起こしていないか？などを確認します。さらに各コンテナの状態を確認します。  
+busy とwebserver の両方が Running と出力されるはずです。webserver の Restart Count は 0、busy の Restart Count は49 であることに注意してください。この場合、Pod は 49 時間稼働しているため、このような状態になることが予想されます。**
 ```
 student@cp: ̃$ kubectl describe pod secondapp
 
@@ -30,39 +32,42 @@ Annotations:  <none>
 Status:       Running
 IP:           192.168.55.91
 Containers:
-webserver:
+  webserver:
 <output_omitted>
-State:          Running
-Started:      Fri, 13 Apr 2018 20:34:58 +0000
-Ready:          True
-Restart Count:  0
+    State:          Running
+      Started:      Fri, 13 Apr 2018 20:34:58 +0000
+    Ready:          True
+    Restart Count:  0
 <output_omitted>
+
 busy:
 <output_omitted>
-State:          Running
-Started:      Sun, 15 Apr 2018 21:36:20 +0000
-Last State:     Terminated
-Reason:       Completed
-Exit Code:    0
-Started:      Sun, 15 Apr 2018 20:36:18 +0000
-Finished:     Sun, 15 Apr 2018 21:36:18 +0000
-Ready:          True
-Restart Count:  49
-Environment:    <none>
+
+    State:          Running
+      Started:      Sun, 15 Apr 2018 21:36:20 +0000
+    Last State:     Terminated
+      Reason:       Completed
+      Exit Code:    0
+      Started:      Sun, 15 Apr 2018 20:36:18 +0000
+      Finished:     Sun, 15 Apr 2018 21:36:18 +0000
+    Ready:          True
+    Restart Count:  49
+    Environment:    <none>
 
 ```
 
-**3. 条件には3つの値があります。ポッドがInitialized、Ready、Scheduledを報告していることを確認します**
+**3. Pod の状態には 3 つの値があります。Pod は Initialized、Ready そして PodScheduled を報告することを確認します。**
 ```
 <output_omitted>
-Conditions:Type           Status
-Initialized    True
-Ready          True
-PodScheduled   True
+Conditions:
+  Type           Status
+  Initialized    True
+  Ready          True
+  PodScheduled   True
 <output_omitted
 ```
 
-**4. エラーや警告が表示されるイベントがあるかどうかを確認し、問題の原因を特定する。**
+**4. エラーや警告が表示されるイベントがあるかどうかを確認し、問題の原因を特定します。**
 ```
 Events:
 Type    Reason   Age                From                  Message
@@ -73,7 +78,7 @@ Normal  Created  34m (x50 over 2d)  kubelet, worker-wdrq  Createdcontainer
 Normal  Started  34m (x50 over 2d)  kubelet, worker-wdrq  Startedcontainer
 ```
 
-**5. 各コンテナのログを見る。期待される出力からエラーをふるいにかける必要があるかもしれません。コンテナによっては、busyに見られるように、全く出力がない場合もある。**
+**5. 各コンテナのログを確認します。ログ出力からエラーに関連する部分をふるいにかける必要があるかもしれません。コンテナによっては、busy に見られるように、全く出力がない場合もあります。**
 ```
 student@cp: ̃$ kubectl logs secondapp webserver
 
@@ -91,7 +96,7 @@ student@cp: ̃$ kubectl logs secondapp busy
 busystudent@cp: ̃$
 ```
 
-**6. コンテナがDNSを使用し、外部と通信できることを確認する。secondappのUIDをまだUID 2000に制限していることを忘れないでください。これにより、一部のコマンドの実行が妨げられる可能性があります。また、アプリケーションが期待したタスクを完了できないなどのエラーも発生する可能性があります。**
+**6. コンテナが DNS を使用し、外部と通信できることを確認します。secondapp の UID をまだ UID 2000 に制限していることを忘れないでください。これにより、一部のコマンドの実行が妨げられる可能性があります。また、アプリケーションが期待したタスクを完了できないなどのエラーも発生する可能性があります。**
 ```
 student@cp: ̃$ kubectl exec  -it  secondapp -c busy -- sh
 ```
@@ -122,7 +127,7 @@ google.interna
 loptions ndots:5
 ```
 
-**7. nc (NetCat)を使って、リモートノードへのアクセスをテストします。ncにはいくつかのオプションがあり、問題がローカルノードにあるのか、ノード間にあるのか、ターゲットにあるのかのトラブルシューティングに役立てることができます。以下の例では、接続が完了せず、control-cで中断しています。**
+**7. nc (NetCat) を使って、リモートノードへのアクセスをテストします。nc にはいくつかのオプションがあり、問題がローカルノードにあるのか、ノード間にあるのか、ターゲットにあるのかをトラブルシュートするのに役立ちます。以下の例では接続が完了せず、control-c で中断しています。**
 ```
 / $ nc www.linux.com 25
 
@@ -130,7 +135,7 @@ loptions ndots:5
 25ˆCpunt!
 ```
 
-**8. 名前解決に問題を絞り込むために、IPアドレスを使用してテストします。この場合、使用するIPは、GoogleのDNSサーバーでよく知られているIPです。次の例は、インターネットの名前解決は機能しているが、UIDの問題でindex.htmlファイルへのアクセスができないことを示しています。**
+**8. 問題を名前解決に絞り込むために、IP アドレスを使用してテストします。この場合、使用する IP は、Google の DNS サーバーでよく知られている IP です。次の例は、インターネットの名前解決は機能しているが、UID の問題で index.htmlファイルへのアクセスができないことを示しています。**
 ```
 / $ wget http://www.linux.com/
 
@@ -144,8 +149,10 @@ wget: can't open'index.html': Permission denied
 ```
 
 **[コンテナ内ここまで]**
+<br>
+<br>
 
-**9. トラフィックが正しいPodに送信されていることを確認する。サービスとエンドポイントの両方の詳細を確認してください。単純なタイプミスがあると、トラフィックが適切なPodに到達しないことがあるので、使用中のポートに細心の注意を払いましょう。ラベルとセレクタにも誤字がないことを確認してください。**
+**9. トラフィックが正しい Pod に送信されていることを確認します。Service と Endpoint の両方の詳細を確認してください。単純なタイプミスがあると、トラフィックが適切な Pod に到達しないことがあるので、使用中のポートに細心の注意を払いましょう。Labelや Selector にも誤字がないことを確認してください。**
 ```
 student@cp: ̃$ kubectl get svc
 
@@ -162,20 +169,20 @@ student@cp: ̃$ kubectl get svc secondapp -o yaml
 
 
 <output_omitted>
-clusterIP: 10.109.26.21
-externalTrafficPolicy: Cluster
-ports:
-- nodePort: 32000
-port: 80
-protocol: TCP
-targetPort: 80
-selector:
-example: second
+  clusterIP: 10.109.26.21
+  externalTrafficPolicy: Cluster
+  ports:
+  - nodePort: 32000
+    port: 80
+    protocol: TCP
+    targetPort: 80
+  selector:
+    example: second
 <output_omitted>
 
 ```
 
-**10. サービスのエンドポイントが存在し、名前空間、ポート、プロトコルなど期待される値を持っていることを確認する。**
+**10. Service の Endpoint が存在し、Namespace、ポート、プロトコルなどが期待される値があることを確認します。**
 ```
 student@cp: ̃$ kubectl get ep
 
@@ -194,11 +201,11 @@ student@cp: ̃$ kubectl get ep secondapp -o yaml
 apiVersion: v1
 kind: Endpoints
 metadata:
-creationTimestamp: 2018-04-14T05:37:32Z
+  creationTimestamp: 2018-04-14T05:37:32Z
 <output_omitted>
 ```
 
-**11. コンテナ、サービス、エンドポイントが動作している場合、問題はkube-proxyのようなインフラストラクチャサービスにある可能性があります。実行されていることを確認し、ログにエラーがないか確認してください。ノードが2つあるので、2つのプロキシを確認することになります。kubeadmでクラスタを構築したため、プロキシはコンテナとして実行されます。他のシステムでは、journalctlを使用するか、/var/log/kube-proxy.logを参照する必要があるかもしれません。**
+**11. コンテナ、Service、Endpoint が動作している場合、問題は kube-proxy のようなインフラストラクチャサービスにある可能性があります。インフラストラクチャサービスが実行されていることを確認し、ログにエラーがないか確認してください。ノードが 2 つあるので、2 つのプロキシを確認することになります。kubeadm でクラスターを構築したため、プロキシはコンテナとして実行されます。他のシステムでは、journalctl を使用するか、/var/log/kube-proxy.logを参照する必要があるかもしれません。**
 ```
 student@cp: ̃$ ps -elf |grep kube-proxy
 
@@ -215,21 +222,21 @@ student@cp: ̃$ journalctl -a | grep proxy
 
 
 Apr 15 15:44:43 worker-nzjr audit[742]: AVC apparmor="STATUS"
-operation="profile_load" profile="unconfined" \
-name="/usr/lib/lxd/lxd-bridge-proxy" pid=742 comm="apparmor_parser"
+ operation="profile_load" profile="unconfined" \
+  name="/usr/lib/lxd/lxd-bridge-proxy" pid=742 comm="apparmor_parser"
 Apr 15 15:44:43 worker-nzjr kernel: audit: type=1400
-audit(1523807083.011:11): apparmor="STATUS" \
-operation="profile_load" profile="unconfined" \
-name="/usr/lib/lxd/lxd-bridge-proxy" pid=742 comm="apparmor_parser"
+ audit(1523807083.011:11): apparmor="STATUS" \
+  operation="profile_load" profile="unconfined" \
+   name="/usr/lib/lxd/lxd-bridge-proxy" pid=742 comm="apparmor_parser"
 Apr 15 15:45:17 worker-nzjr kubelet[1248]: I0415 15:45:17.153670
-1248 reconciler.go:217] operationExecutor.VerifyControllerAttachedVolume\
-started for volume "xtables-lock" \
-(UniqueName: "kubernetes.io/host-path/e701fc01-38f3-11e8-a142-\
-42010a800003-xtables-lock") \
-pod "kube-proxy-t8k4w" (UID: "e701fc01-38f3-11e8-a142-42010a800003")
+ 1248 reconciler.go:217] operationExecutor.VerifyControllerAttachedVolume\
+  started for volume "xtables-lock" \
+   (UniqueName: "kubernetes.io/host-path/e701fc01-38f3-11e8-a142-\
+   42010a800003-xtables-lock") \
+   pod "kube-proxy-t8k4w" (UID: "e701fc01-38f3-11e8-a142-42010a800003")
 ```
 
-**12. プロキシログを2つとも見てください。Iで始まる行は情報、Eはエラーです。この例では、最後のメッセージにエンドポイントのリストアップへのアクセスがRBACによって拒否されたと書かれています。これは、HelmによるデフォルトのインストールがRBACを意識していなかったためです。これはあくまで例であり、ラボのノードでエラーが表示されることは（できれば）ないでしょう。コマンドライン補完を使用しない場合は、最初に可能なポッド名を表示します。**
+**12. ププロキシログを 2 つとも見てください。I で始まる行は info、E は errors です。この例では、最後のメッセージに Endpoint のリストへの参照アクセスが RBAC によって拒否されたと書かれています。これは、Helm 経由のデフォルトインストールが RBACを認識していなかったためです。これはあくまで例であり、演習のノードでエラーが表示されることはないでしょう。コマンドライン補完を使用しない場合は、最初に可能な Pod 名を表示します。**
 ```
 student@cp: ̃$ kubectl -n kube-system get pod
 ```
@@ -244,36 +251,38 @@ I0405 17:28:37.101846       1 server_others.go:138] Using iptables Proxier.
 I0405 17:28:37.121601       1 server_others.go:171] Tearing downinactive rules.
 <output_omitted>
 E0415 15:45:17.086081       1 reflector.go:205] \
-k8s.io/kubernetes/pkg/client/informers/informers_generated/
-internalversion/factory.go:85: \
-Failed to list *core.Endpoints: endpoints is forbidden: \
-User "system:serviceaccount:kube-system:kube-proxy" cannot \
-list endpoints at the cluster scope:\
-[clusterrole.rbac.authorization.k8s.io "system:node-proxier" not found, \
-clusterrole.rbac.authorization.k8s.io "system:basic-user" not found,
-clusterrole.rbac.authorization.k8s.io \"
-system:discovery" not found]
+  k8s.io/kubernetes/pkg/client/informers/informers_generated/
+  internalversion/factory.go:85: \
+  Failed to list *core.Endpoints: endpoints is forbidden: \
+    User "system:serviceaccount:kube-system:kube-proxy" cannot \
+  list endpoints at the cluster scope:\
+  [clusterrole.rbac.authorization.k8s.io "system:node-proxier" not found, \
+    clusterrole.rbac.authorization.k8s.io "system:basic-user" not found,
+  clusterrole.rbac.authorization.k8s.io \
+  "system:discovery" not found]
 ```
 
-**13. プロキシが問題のサービスに対して期待されるルールを作成していることを確認します。サービスに使用されている宛先ポート（この例では32000）を確認します。**
+**13. プロキシが問題の Service に対して期待されるルールを作成していることを確認します。Service に使用されている宛先ポート（この例では 32000）を確認します。**
 ```
 student@cp: ̃$ sudo iptables-save |grep secondapp
 
 
 -A KUBE-NODEPORTS -p tcp 
--m comment --comment "default/secondapp:" \-m tcp --dport 32000 -j KUBE-MARK-MASQ
+-m comment --comment "default/secondapp:" \
+-m tcp --dport 32000 -j KUBE-MARK-MASQ
 -A KUBE-NODEPORTS -p tcp 
--m comment --comment "default/secondapp:" \-m tcp --dport 32000 -j KUBE-SVC-DAASHM5XQZF5XI3E
+-m comment --comment "default/secondapp:" \
+-m tcp --dport 32000 -j KUBE-SVC-DAASHM5XQZF5XI3E
 -A KUBE-SERVICES ! -s 192.168.0.0/16 -d 10.109.26.21/32 -p tcp \
 -m comment --comment "default/secondapp: \
-cluster IP" -m tcp --dport 80 -j KUBE-MARK-MASQ
+    cluster IP" -m tcp --dport 80 -j KUBE-MARK-MASQ
 -A KUBE-SERVICES -d 10.109.26.21/32 -p tcp -m comment --comment \
 "default/secondapp: cluster IP" -m tcp \
---dport 80 -j KUBE-SVC-DAASHM5XQZF5XI3E
+    --dport 80 -j KUBE-SVC-DAASHM5XQZF5XI3E
 <output_omitted>
 ```
 
-**14. iptablesがターゲットにしているポートを確認し、プロキシが機能していることを確認する。もし失敗した場合は、2つ目のターミナルを開き、リクエストを行ったときのプロキシログをそのまま表示します。**
+**14. iptables がターゲットにしているポートを確認することでプロキシが機能していることを確認します。もし失敗した場合は、2 つ目のターミナルを開き、リクエストを行ったときのプロキシログをそのまま表示します。**
 ```
 student@cp: ̃$ curl localhost:32000
 
