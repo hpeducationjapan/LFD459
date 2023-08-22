@@ -19,14 +19,14 @@
 3.	netblock という新しい NetworkPolicy を作成し、この Deployment 内の Pod のみへのすべてのトラフィックをブロックします。す
 べての Deployment へのトラフィックがブロックされることをテストします。
 4.	ポート 80 のみで Pod へのトラフィックを許可するように、netblock のポリシーを更新します。デフォルトの nginx ウェブページにアクセスできることをテストします。
-5.	security-review1.yamlファイルを見つけて使用し、Pod を作成します。
+5.	security-review1.yamlファイルを見つけて使用し、Pod を作成します。  
 student@cp:〜$ kubectl create -f security-review1.yaml
 
 6.	Pod のステータスを表示します。
-7.	以下のコマンドを使用して、Pod の問題の原因を突き止めます。
+7.	以下のコマンドを使用して、Pod の問題の原因を突き止めます。  
 student@cp:〜$ kubectl get pod securityreview  
 student@cp:〜$ kubectl describe pod securityreview  
-student@cp:〜$ kubectl logs securityreview
+student@cp:〜$ kubectl logs securityreview  
 
 8.	エラーを発見したら、コンテナにログインして、nginx ユーザーの適切な ID を見つけます。
 9.	yaml を編集し、Pod がエラーなく実行されるように Pod を再作成します。
