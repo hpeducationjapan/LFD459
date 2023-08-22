@@ -1,6 +1,6 @@
-# 課題6.2: シークレットの作成と消費
+# 課題6.2: Secret の作成と消費
 
-シークレットは、以前のラボで取り上げた ConfigMaps と同様の方法で消費されます。アットレスト暗号化は簡単に設定できるようになりましたが、歴史的にはシークレットは単にbase64エンコードされたものでした。設定可能な暗号化にはいくつかの種類があります。
+Secret は、以前の演習で取り上げた ConfigMap と同様の方法で消費されます。保管時のデータ暗号化（at-rest encryption）は簡単に設定できるようになりましたが、歴史的には Secret は単に base64 エンコードされたものでした。設定可能な暗号化にはいくつかの種類があります。
 
 **1. まず、暗号化されたパスワードを生成することから始めます。**
 ```
@@ -10,7 +10,7 @@ student@cp: ̃/app2$ echo LFTr@1n | base64
 TEZUckAxbgo=
 ```
 
-**2. APIオブジェクトの種類をSecretに設定したオブジェクトのYAMLファイルを作成する。エンコードされたキーをパスワードパラメーターとして使用する。**
+**2. API オブジェクトの種類を Secret に設定したオブジェクトの YAML ファイルを作成します。エンコードされたキーをパスワードパラメーターとして使用します。**
 ```
 student@cp: ̃/app2$ vim secret.yaml
 ```
@@ -19,7 +19,7 @@ student@cp: ̃/app2$ vim secret.yaml
 
 [secret.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter6/Labfiles/secret.yaml)
 
-**3. 新しいオブジェクトをクラスターにインジェストします。**
+**3. 新しいオブジェクトをクラスターに取り込みます。**
 ```
 student@cp: ̃/app2$ kubectl create -f secret.yaml
 
@@ -27,7 +27,7 @@ student@cp: ̃/app2$ kubectl create -f secret.yaml
 secret/lfsecretcreated
 ```
 
-**4. secondappのYAMLファイルを編集して、secretを/mysqlpasswordの下にマウントされたボリュームとして使用する。 volumeMounts: コンテナ名と並んでいる: ボリューム: コンテナと一緒に並んでいる。Note ポッドは3600秒ごと、または1時間ごとにsleepコマンドが終了したときに再起動します。**
+**4. secondapp の YAML ファイルを編集して、Secret を /mysqlpasswordの下にマウントされたボリュームとして使用します。volumeMounts: はコンテナのname: と同じところに並んでいます。volumes: は containers: と並んでいます。Pod は 3600秒ごと、つまり 1 時間ごとに sleep コマンドが終了したときに再起動するということに注目してください。**
 ```
 student@cp: ̃/app2$ vim second.yaml
 ```
@@ -49,7 +49,7 @@ student@cp: ̃/app2$ kubectl create -f second.yaml
 pod/secondapp created
 ```
 
-**5. Podが動作していることを確認し、パスワードが期待される場所にマウントされているかどうかを確認します。パスワードがクリアテキストでデコードされた状態で利用できることがわかります。**
+**5. Pod が動作していることを確認し、パスワードが期待される場所にマウントされているかどうかを確認します。パスワードがクリアテキストでデコードされた状態で利用できることを確認します。**
 ```
 student@cp: ̃/app2$ kubectl get pod secondapp
 
@@ -69,7 +69,7 @@ student@cp: ̃/app2$ kubectl exec -ti secondapp -- /bin/sh
 LFTr@1n
 ```
 
-**6. ディレクトリの場所を表示します。.dataへのシンボリックリンクであり、別のディレクトリへのシンボリックリンクであることに注意してください。コンテナ内のファイルシステムを見た後、ノードに戻ります。**
+**6. ディレクトリの場所を表示します。..dataへのシンボリックリンクであり、別のディレクトリへのシンボリックリンクであることに注意してください。コンテナ内のファイルシステムを見た後、ノードに戻ります。**
 
 **[コンテナ内]**
 ```
@@ -85,10 +85,11 @@ password
 /mysqlpassword $ ls -al
 
 
-total 4drwxrwxrwt    3 root     root           100 May 19 16:06 .
+total 4
+drwxrwxrwt    3 root     root           100 May 19 16:06 .
 dr-xr-xr-x    1 root     root          4096 May 19 16:06 ..
 drwxr-xr-x    2 root     root            60 May 19 16:06 ..2021_05_19_16_06_41.694089911l
-rwxrwxrwx    1 root     root            31 May 19 16:06 ..data ->..2021_05_19_16_06_41.694089911
+rwxrwxrwx     1 root     root            31 May 19 16:06 ..data ->..2021_05_19_16_06_41.694089911
 lrwxrwxrwx    1 root     root            15 May 19 16:06 password -> ..data/passwor
 ```
 ```
