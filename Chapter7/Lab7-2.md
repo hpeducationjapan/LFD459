@@ -361,6 +361,9 @@ root@thirdpage-:/#vim /usr/share/nginx/html/index.html
 root@thirdpage-:/$exit
 ```
 **[コンテナ内ここまで]**
+　　
+<br>
+<br>
 
 **26. thirdpage Service を指すように、Ingress ルールを編集します。既存のhost 節をコピーして、host とname 部分を編集するのが
 最も簡単かもしれません。**  
