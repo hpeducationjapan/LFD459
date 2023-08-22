@@ -1,9 +1,10 @@
-# 課題7.1: アプリケーションを公開する。サービスを公開する
+# 課題7.1: アプリケーションの公開: Service を公開する
 
 **概要**  
-このラボでは、アプリケーションを他のポッドやクラスタ外部に公開するさまざまな方法を探ります。以前のラボで使用した NodePort に、他のサービス・オプションを追加します。
+この演習では、アプリケーションを他の Pod やクラスター外部に公開するさまざまな方法を探ります。以前の演習で使用したNodePort に、他の Service オプションを追加します。
 
-**1. まず、デフォルトのサービスタイプClusterIPを使用します。これはクラスタ内部IPで、クラスタ内部からしか到達できません。既存のサービスを表示することから始めます。**
+
+**1. まず、デフォルトの Service タイプである ClusterIP を使用します。これはクラスター内部の IP であり、クラスター内部からしか到達できません。既存の Service を表示することから始めます。**
 ```
 student@cp: ̃$ kubectl get svc
 
@@ -15,7 +16,7 @@ registry     ClusterIP   10.105.119.236   <none>        5000/TCP       8d
 secondapp    NodePort    10.111.26.8      <none>        80:32000/TCP   7h
 ```
 
-**2. secondappの既存のサービスを保存し、削除します。同じラベル、ポート、プロトコルが使用されていることを確認します。**
+**2. secondapp の既存の Service を保存し、削除します。同じ Label、ポート、プロトコルが使用されていることを確認します。**
 ```
 student@cp: ̃$ cd $HOME/app2
 ```
@@ -32,7 +33,7 @@ student@cp: ̃/app2$ kubectl delete svc secondapp
 service "secondapp" deleted
 ```
 
-**3. 新しいYAMLファイルを使用してサービスを再作成します。前のポッドと同じセレクタを使用します。作成後の新しいサービスを調べ、TYPEとPORT(S)を確認します。**
+**3. 新しい YAML ファイルを使用して Service を再作成します。前の Pod と同じセレクタを使用します。作成後の新しい Service を調べ、TYPE とPORT(S) を確認します。**
 ```
 student@cp: ̃/app2$ vim newservice.yaml
 ```
@@ -58,7 +59,7 @@ registry     ClusterIP   10.105.119.236   <none>        5000/TCP     8d
 secondapp    ClusterIP   10.98.148.52     <none>        80/TCP       14s
 ```
 
-**4. アクセスをテストします。デフォルトのウェルカムページが再び表示されるはずです。**
+**4. アクセスできるかをテストします。デフォルトのウェルカムページが再び表示されることを確認してください。**
 ```
 student@cp: ̃/app2$ curl http://10.98.148.52
 
@@ -70,16 +71,16 @@ student@cp: ̃/app2$ curl http://10.98.148.52
 <output_omitted>
 ```
 
-**5. ここで、もう一つ簡単なWebサーバを作成します。今回はデフォルトのページがnginxと異なるため、httpdのイメージを使用します。動作が確認できたら、サービスセレクタを編集して、新しいサーバを指すようにし、その後、元に戻します。これは、デプロイメント戦略として使うことができます。コマンドは省略されています。このステップを完了することができるはずです。それ以外の場合は、以前の内容を参照してください。**
+**5. ここで、もう一つ簡単な Web サーバを作成します。今回はデフォルトのページとして nginx と異なる httpd のイメージを使用します。動作が確認できたら、Service のセレクタを編集して、新しいサーバを指すようにします。その後で Service のセレクタを元に戻します。これは、デプロイメント戦略として使うことができます。いくつかのコマンドは省略されていますが、このステップを完了することができるはずです。完了が難しい場合は、以前の内容を参照してください。**
 ```
 student@cp: ̃/app2$ kubectl create deployment newserver --image=httpd
 ```
 
-**6. ニューサーバーラベルの位置を確認します。**
+**6. newserver Label を確認します。**
 
-**7. kubectl editを使用して、newserverのラベルをセレクタとして使用するようにサービスを変更します。**
+**7. kubectl edit を使用して、newserver の Label をセレクタとして使用するように Service を変更します。**
 
-**8. サービスが新しいコンテンツを表示し、デフォルトのnginxページが表示されないことをテストします。**
+**8. Service が新しいコンテンツを表示し、デフォルトの nginx ページが表示されないことをテストします**
 ```
 student@cp: ̃/app2$ curl http://10.98.148.52
 
@@ -87,9 +88,9 @@ student@cp: ̃/app2$ curl http://10.98.148.52
 <html><body><h1>It works!</h1></body></html>
 ```
 
-**9. セレクタを編集してnginxサーバに戻し、テストします。その後、newserverのデプロイメントを削除してください。**
+**9. セレクタを編集して nginx サーバに戻し、確認します。その後、newserver の Deployment を削除してください。**
 
-**10. クラスタの外部にポートを公開するために、NodePortを作成します。これは前のステップでコマンドラインから実行しました。NodePortを作成すると、新しいClusterIPが自動的に作成されます。YAMLファイルを再度編集します。タイプを追加します。NodePortを追加します。また、前章で述べたように、ファイアウォールのオープンポートに一致するようにhighportを追加します。既存のIPは不変なので、削除して再作成する必要があります。NodePortは、新しいClusterIPを作成します。**
+**10. クラスターの外部にポートを公開するために、NodePort を作成します。これは前のステップでコマンドラインから実行しました。NodePort を作成すると、新しい ClusterIP が自動的に作成されます。YAML ファイルを再度編集し、type: NodePort を追加します。また、前章で述べたように、ファイアウォールのオープンポートに一致するように高い数のポートを追加します。既存の IPは不変なので、削除して再作成する必要があります。NodePort は、新しい ClusterIP を作成します。**
 ```
 student@cp: ̃/app2$ vim newservice.yaml
 ```
@@ -106,7 +107,7 @@ service "secondapp" deleted
 service/secondapp created
 ```
 
-**11. サービスの新しいClusterIPとポートを検索します。**
+**11. Service の新しい ClusterIP とポートを見つけます。**
 ```
 student@cp: ̃/app2$ kubectl get svc
 
@@ -117,7 +118,7 @@ nginx        ClusterIP    10.108.95.67   <none>        443/TCP        8d
 registry     ClusterIP    10.105.119.236 <none>        5000/TCP       8d
 secondapp    NodePort     10.109.134.221 <none>        80:32000/TCP   4s
 ```
-**12. secondappサービス用の新しいClusterIPを使用して、低いポート番号をテストします。**
+**12. secondapp Service 用の新しい ClusterIP を使用して、低いポート番号をテストします。**
 ```
 student@cp: ̃/app2$ curl 10.109.134.221
 
@@ -129,7 +130,8 @@ student@cp: ̃/app2$ curl 10.109.134.221
 <output_omitted>
 ```
 
-**13. 外部ノードからホストIPとハイコンテナ・ポートへのアクセスをテストします。あなたのIPとポートは異なるでしょう。トラフィックは192.168.0.0ポート経由で到着するため、ネットワークポリシーが適用されていても、動作するはずです。ローカルシステムに端末がない場合は、ブラウザを使用してください。**
+**13. 外部ノードからホスト IP と高いコンテナポートへのアクセスをテストします。IP とポート番号は以下の例と異なることに注意してください。トラフィックは 192.168.0.0 ポート経由で到着するため、ネットワークポリシーが適用されていても動作するはずです。  
+ローカルシステムに端末がない場合は、ブラウザを使用してください。**
 ```
 student@cp: ̃/app2$ curl ifconfig.io
 
@@ -147,7 +149,8 @@ user@laptop: ̃/Desktop$ curl http://35.184.219.5:32000
 <output_omitted>
 ```
 
-**14. ロードバランサーの使用は、ロードバランサーが利用可能であれば、外部のプロバイダーに非同期リクエストを行います。そして、NodePortを作成し、外部IPを含む応答を待ちます。ローカルNodePortはロードバランサが返信する前でも動作します。YAMLファイルを編集して、タイプをLoadBalancerに変更します。**
+**14. LoadBalancer の使用は、ロードバランサーが利用可能であれば、外部のプロバイダーに非同期リクエストを行います。そしてNodePort を作成し、外部 IP を含む応答を待ちます。ローカルの NodePort はロードバランサが応答する前でも動作します。  
+Service の YAML ファイルを編集して、type を LoadBalancer に変更します。**
 ```
 student@cp: ̃/app2$ vim newservice.yaml
 ```
@@ -164,7 +167,7 @@ service"secondapp" deleted
 service/secondapp created
 ```
 
-**15. クラウドプロバイダーがロードバランサーを提供するように構成されていないため、External-IPは保留状態のままです。VirtualBoxで使用した場合、いくつかの問題が発見されています。**
+**15. クラウドプロバイダーがロードバランサーを提供するように設定されていないため、External-IP は保留（pending）状態のままです。VirtualBox で使用した場合、いくつかの問題が検出されています。**
 ```
 student@cp: ̃/app2$ kubectl get svc
 
@@ -176,7 +179,7 @@ registry     ClusterIP      10.105.119.236   <none>        5000/TCP       8d
 secondapp    LoadBalancer   10.109.26.21     <pending>     80:32000/TCP   4s
 ```
 
-**16. ローカルとリモートのノードから再度テストしてください。IPアドレスとポートは、あなたのノードで異なるでしょう。**
+**16. ローカルとリモートのノードから再度テストしてください。IP アドレスとポートは、環境によって下記の例とは異なるでしょう。**
 ```
 serewic@laptop: ̃/Desktop$ curl http://35.184.219.5:32000
 
@@ -188,7 +191,7 @@ serewic@laptop: ̃/Desktop$ curl http://35.184.219.5:32000
 <output_omitted>
 ```
 
-**17. また、CoreDNSが提供する、サービス作成時に動的に追加されるDNS名を利用することも可能です。まず、secondappのbusyコンテナにログインしてください。**
+**17. また、CoreDNS が提供する、Service 作成時に動的に追加される DNS 名を利用することも可能です。まず、secondapp のbusyコンテナにログインしてください。**
 ```
 student@cp: ̃/app2$ kubectl exec -it secondapp -c busy -- sh
 ```
@@ -196,7 +199,7 @@ student@cp: ̃/app2$ kubectl exec -it secondapp -c busy -- sh
 **[コンテナ内]**
 
 
-(a)	nslookupコマンドを使用して、secondappサービスを見つけます。次に、コンテナイメージを提供するために構成したレジストリサービスを見つけます。期待通りの出力が得られない場合は、もう一度試してみてください。3つのリクエストのうち1つくらいはうまくいきます。
+(a)	nslookup コマンドを使用して、secondapp Service を見つけます。次に、コンテナイメージを提供するために設定した registry Service を見つけます。期待した出力が得られない場合、もう一度試してみてください。3 つのリクエストのうち 1 つくらいはうまくいくはずです。
 
 ```
 / $ nslookup secondapp
@@ -222,7 +225,7 @@ Name:        registry.default.svc.cluster.local
 Address: 10.110.95.21
 <output_omitted>
 ```
-(b)	コマンドで表示されたDNSサーバーのIPに関連するFQDNを調べます。お客様のIPは異なる場合があります。
+(b)	コマンドで表示された DNS サーバーの IP に関連する FQDN を調べます。コマンドで表示される IP は下記の例と異なる場合があります。
 
 ```
 / $ nslookup 10.96.0.10
@@ -232,7 +235,7 @@ Server:         10.96.0.10
 Address:        10.96.0.10:5310.0.96.10.in-addr.arpa        name = kube-dns.kube-system.svc.cluster.local
 ```
 
-(c)	サービス名の解決を試みますが、レコードは戻ってこないはずです。その後、FQDNで試してみてください。エラーに目を通してください。デフォルトの名前空間のみがチェックされていることに注意してください。FQDNはいつも答えが返ってくるわけではないので、何度か確認する必要があるかもしれません。
+(c)	Service 名の解決を試みますが、レコードは戻ってこないはずです。その後、FQDN で試してみてください。同様にレコードは戻らずにエラーが出力されるはずです。default Namespace のみがチェックされていることに注意してください。FQDN はいつも答えが返ってくるわけではないので、何度か FQDN を確認する必要があるかもしれません。
 
 ```
 / $ nslookup kube-dns
@@ -258,7 +261,7 @@ Name:        kube-dns.kube-system.svc.cluster.localAddress: 10.96.0.10
 *** Can't find kube-dns.kube-system.svc.cluster.local: No answer
 ```
 
-(d)	コンテナから外に出る
+(d)	コンテナから出ます。
 
 ```
 / $ exit
@@ -266,7 +269,7 @@ Name:        kube-dns.kube-system.svc.cluster.localAddress: 10.96.0.10
 
 **[コンテナ内ここまで]**
 
-**18. multitenant という名前の新しいネームスペースと mainapp という名前の新しいデプロイメントを作成します。デプロイメントのポート 80 を名前 shopping を使用して公開します。**
+**18. multitenant という名前の新しい Namespace とmainapp という名前の新しい Deployment を作成します。Deployment のポート 80 を名前shopping を使用して公開します。**
 ```
 student@cp: ̃/app2$ kubectl create ns multitenant
 
@@ -286,14 +289,15 @@ student@cp: ̃/app2$kubectl -n multitenant expose deployment mainapp --name=shop
 service/shopping exposed
 ```
 
-**19. secondapp busy containerにログインし、mainappへのアクセスをテストします。**
+**19. secondapp busy コンテナにログインし、mainapp へのアクセスをテストします。**
 ```
 student@cp: ̃/app2$ kubectl  exec -it secondapp -c busy -- sh
 ```
 
 **[コンテナ内]**
 
-(a)	nslookupを使用して、新しいサービスのアドレスを決定します。まず、サービス名だけを使用することから始めます。その後、サービス名と名前空間を追加します。busyboxと他のアプリケーションがCoreDNSとどのように相互作用するかについて、いくつかの不都合な点があります。あなたの対応はうまくいくかもしれないし、いかないかもしれません。それぞれ何度か試してみてください。
+(a)	nslookup を使用して、新しい Service のアドレスを調べます。まず、Service 名だけで調べることから始めます。次に、Service 名に Namespace を追加します。busybox と他のアプリケーションが CoreDNS とどのように相互作用するかによって、いくつかの不都合な点があります。あなたの作業は動作するかもしれないし、いかないかもしれません。それぞれ何度か試してみてください。
+
 
 ```
 / $ nslookup shopping
@@ -329,7 +333,8 @@ Name:        shopping.multitenant.svc.cluster.localAddress: 10.101.4.142
 *** Can't find shopping.multitenant.svc.cluster.local: No answer
 ```
 
-(b)	今度は、サービス名、そして名前空間を使った名前の順に使ってみて、うまくいくかどうか試してみてください。名前空間を使ったDNSは、デフォルトページへのアクセス権がなくても、動作するはずです。RBACを使用してアクセスを許可することができます。返されたサービスClusterIPを確認すると、新しく作成されたサービスと一致するはずです。
+(b)	今度は、Service 名、そして Namespace を使った Service 名の順に使ってみて動作するかどうか試してみてください。Namespace を使った DNS は、デフォルトページへのアクセス権がなくても動作するはずです。RBAC を使用してアクセスを許可することができます。返された Service の ClusterIP を確認すると、新しく作成された Serviceと一致するはずです。
+
 
 ```
 / $ wget shopping
@@ -344,7 +349,7 @@ wget: bad address'shopping'
 Connecting to shopping.multitenant (10.101.4.142:80)wget: can't open'index.html': Permission denied
 ```
 
-(c)	このエラーはパーミッションに関するものであることがわかるので、もう一度試してみますが、ローカルに書き込むのではなく、標準出力であるダッシュ（-）に書き込みます。
+(c)	このエラーがパーミッションに関するものであることがわかるように、もう一度試してみます。ローカルに書き込むのではなく、標準出力であるダッシュ（-）に書き込みます。
 
 ```
  ̃$ wget -O - shopping.multitenantV2023
