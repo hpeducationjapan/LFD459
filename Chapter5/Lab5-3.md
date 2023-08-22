@@ -1,30 +1,28 @@
 # 課題5.3: ConfigMapを使ったコンテナの構成
 
-以前のラボでは、ロギングを処理するために 2 番目のコンテナを追加しました。これで、ConfigMap の使用について学びました。
-を作成し、基本的なポッドを構成するために使用するストレージをアタッチします。
+以前の演習では、ロギングを処理するために 2 番目のコンテナを追加しました。ConfigMap の使用方法とストレージのアタッチについて学びましたので、basic な Pod を構成してみましょう。
 
-**1. 先ほどのシンプルなPodのYAMLを見直します。AmbassadorスタイルのロギングコンテナをPodに追加しましたが、ロギングを完全に構成していなかったことを思い出してください。**
+**1. 先ほどのシンプルな Pod の YAML を見直します。Ambassador スタイルのロギングコンテナを Pod に追加しましたが、ロギングを完全に構成していなかったことを思い出してください。**
 ```
 student@cp: ̃$ cat basic.yaml
 
 
 <output_omitted>
-containers:
--name: webcont
-image: nginx
-ports:- 
-containerPort: 80
-- name: fdlogger
-image: fluent/fluentd2.
+  containers:
+  - name: webcont
+    image: nginx
+    ports:
+    -  containerPort: 80
+  - name: fdlogger
+    image: fluent/fluentd
 ```
 
-**2. まず、各コンテナに共有ストレージを追加するところから始めましょう。ここではhostPathストレージクラスを使用して、PVと
-PVCです。まず、ディレクトリを作成します。**
+**2. まず、各コンテナに共有ストレージを追加するところから始めましょう。ここではPV とPVC を提供するためにhostPath ストレージクラスを使用します。まず、ディレクトリを作成します。**
 ```
 student@cp: ̃$ sudo mkdir /tmp/weblog
 ```
 
-**3. ここで、hostPathストレージクラスにそのディレクトリを使用するための新しいPVを作成します。manualというstorageClassNameを使用し、その名前を使用するPVCのみがリソースをバインドできるようにします。**
+**3. ここで、hostPath ストレージクラスにそのディレクトリを使用するための新しい PVを作成します。manual という storageClassName を使用し、その名前を使用するPVC のみがリソースをバインドできるようにします。**
 ```
 student@cp: ̃$ vim weblog-pv.yaml
 ```
@@ -34,7 +32,7 @@ student@cp: ̃$ vim weblog-pv.yaml
 [weblog-pv.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter5/Labfiles/weblog-pv.yaml)
 
 
-**4. 作成し、新しいPVが存在し、Availableステータスが表示されていることを確認します。**
+**4. 新しいPV を作成し、それが存在しており、Available というステータスが表示されていることを確認します。**
 ```
 student@cp: ̃$ kubectl create -f weblog-pv.yaml
 
@@ -46,10 +44,10 @@ student@cp: ̃$ kubectl get pv weblog-pv-volume
 
 
 NAME             CAPACITY ACCESS MODES  RECLAIM POLICYSTATUS        CLAIM   STORAGECLASS   REASON   AGE
-weblog-pv-volume 100Mi    RWO           RetainAvailable             manual                  21s
+weblog-pv-volume 100Mi    RWO           Retain  Available           manual                          21s
 ```
 
-**5. 次に、先ほど作成したPVを使用するためのPVCを作成します。**
+**5. 次に、先ほど作成したPV を使用するためのPVC を作成します。**
 ```
 student@cp: ̃$ vim weblog-pvc.yaml
 ```
@@ -58,7 +56,7 @@ student@cp: ̃$ vim weblog-pvc.yaml
 
 [weblog-pvc.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter5/Labfiles/weblog-pvc.yaml)
 
-**6. PVCを作成し、以前に作成したPVにBoundとして表示されることを確認します。**
+**6. PVC を作成し、以前に作成したPV に Bound として表示されることを確認します。**
 ```
 student@cp: ̃$ kubectl create -f weblog-pvc.yaml
 
@@ -69,11 +67,11 @@ persistentvolumeclaim/weblog-pv-claim created
 student@cp: ̃$ kubectl get pvc weblog-pv-claim
 
 
-NAME             STATUS  VOLUME           CAPACITY ACCESS MODESSTORAGECLASS   AGE
-weblog-pv-claim  Bound   weblog-pv-volume 100Mi    RWOmanual         79s
+NAME             STATUS  VOLUME           CAPACITY ACCESS MODES  STORAGECLASS   AGE
+weblog-pv-claim  Bound   weblog-pv-volume 100Mi    RWO           manual         79s
 ```
 
-**7. ポッドにストレージを追加する準備が整いました。3つのセクションを編集します。最初のセクションは、ポッドにストレージを追加することを宣言し、次に、各コンテナにボリュームを利用できるようにする場所を指示するセクションを2つ追加します。**
+**7. Pod にストレージを追加する準備が整いました。3 つのセクションを編集します。最初のセクションは、Pod にストレージを追加することを宣言し、次に、各コンテナにボリュームを利用できるようにする場所を指示するセクションを 2 つ追加します。**
 ```
 student@cp: ̃$ vim basic.yaml
 ```
@@ -81,7 +79,7 @@ student@cp: ̃$ vim basic.yaml
 
 [basic.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter5/Labfiles/basic.yaml)
 
-**8. この時点で、再びポッドを作成することができます。シェルを作成すると、nginxのaccess.logはもはやstdoutを指すシンボリックリンクではなく、書き込み可能なゼロ長ファイルになっていることがわかります。ログファイルのtailfを実行したままにしておきます。**
+**8. この時点で、再び Pod を作成することができます。シェルを作成すると、nginx のaccess.logはもはやstdoutを指すシンボリックリンクではなく、書き込み可能な長さがゼロのファイルになっていることがわかります。ログファイルの tailf を実行したままにしておきます。**
 ```
 student@cp: ̃$ kubectl create -f basic.yaml
 
@@ -108,16 +106,16 @@ root@basicpod:/#tail -f /var/log/nginx/access.log
 <br>
 **[コントロールプレーンノードに戻る]**
 
-**9. cpノードへの2つ目の接続を開きます。まだポッドを公開するサービスを設定していないため、ポッドのIPを使用します。**
+**9. cp ノードへの 2 つ目の接続を開きます。まだ Pod を公開する Service を設定していないため、Pod の IP を使用します。**
 ```
 student@cp: ̃$ kubectl get pods -o wide
 
 
-NAME     READY STATUS   RESTARTS  AGE    IP               NODENOMINATED NODE
-basicpod 2/2   Running  0         3m26s  192.168.213.181  cp<none>
+NAME     READY STATUS   RESTARTS  AGE    IP               NODE NOMINATED NODE
+basicpod 2/2   Running  0         3m26s  192.168.213.181  cp   <none>
 ```
 
-**10. curlを使用して、Webサーバーのウェルカムページを表示します。コマンドが完了すると、ログに新しいエントリーが追加されているのがわかるはずです。GETの直後に、成功を示す200応答が表示されます。ctrl-cとexitを使用して、ホストシェルのプロンプトに戻ることができます。**
+**10. curl を使用して、Web サーバーのウェルカムページを表示します。コマンドが完了すると、ログに新しいエントリーが追加されているのがわかるはずです。GET の直後に、成功を示す200 応答が表示されます。ctrl-c と exit を使用して、ホストシェルのプロンプトに戻ることができます。**
 ```
 student@cp: ̃$ curl http://192.168.213.181
 
@@ -132,8 +130,8 @@ student@cp: ̃$ curl http://192.168.213.181
 192.168.32.128- - [18/Oct/2018:16:16:21 +0000] ”GET / HTTP/1.1” 200 612 ”-” ”curl/7.47.0” ”-”
 ```
 
-**11. Webcont コンテナが PV に書き込んでいることがわかったので、そのディレクトリをソースとして使用するようにロガーを設定します。より柔軟にするために、configMap を使って fluentd を設定します。
-Fluentdにはデータの入出力のためのオプションがたくさんあります。ここでは、webcont コンテナのファイルから読み込み、fdlogger コンテナの標準出力に書き込むことにします。データの設定の詳細は、こちらのfluentdのドキュメントに記載されています： https://docs.fluentd.org/v1.0/categories/config-file**
+**11. webcont コンテナが PV に書き込んでいることがわかったので、そのディレクトリをソースとして使用するようにロガーを設定します。より柔軟にするために、ConfigMap を使って fluentd を設定します。  
+Fluentd にはデータの入出力のためのオプションがたくさんあります。ここでは、webcont コンテナのファイルから読み込み、fdlogger コンテナの標準出力に書き込むことにします。データの設定の詳細は、こちらの fluentd のドキュメントに記載されています。https://docs.fluentd.org/v1.0/categories/config-file**
 ```
 student@cp: ̃$ vim weblog-configmap.yaml
 ```
@@ -150,7 +148,7 @@ student@cp: ̃$ kubectl create -f weblog-configmap.yaml
 configmap/fluentd-config created
 ```
 
-**13. basicpodの両方のコンテナのログを表示します。起動情報が表示されるはずですが、HTTPトラフィックは表示されません。**
+**13. basicpod の両方のコンテナのログを表示します。起動情報が表示されるはずですが、HTTP トラフィックは表示されません。**
 ```
 student@cp: ̃$ kubectl logs basicpod webcont
 
@@ -170,14 +168,17 @@ student@cp: ̃$  kubectl logs basicpod fdlogger
 2020-09-02 19:32:59 +0000 [info]: starting fluentd-0.12.29
 2020-09-02 19:32:59 +0000 [info]: gem'fluent-mixin-config-placeholders'version'0.4.0'
 2020-09-02 19:32:59 +0000 [info]: gem'fluent-mixin-plaintextformatter'version'0.2.6'
+
 <output_omitted>
-<source>@type tail
-format none
-path /var/log/access.log
+
+  <source>
+    @type tail
+    format none
+    path /var/log/access.log
 <output_omitted>
 ```
 
-**14. ここで、fluentdコンテナがconfigmapをボリュームとしてマウントし、configファイル内の変数を参照するように、pod yamlファイルを編集します。ポッドへのボリューム宣言、envパラメータ、fluentdコンテナへのボリュームのマウントという3つの領域を追加することになります。**
+**14. ここで、fluentd コンテナが configmap をボリュームとしてマウントし、config ファイル内の変数を参照するように、Pod の yaml ファイルを編集します。Pod へのボリュームの宣言、env パラメータ、fluentd コンテナへのボリュームのマウントという 3 つの領域を追加することになります。**
 ```
 student@cp: ̃$ vim basic.yaml
 ```
@@ -185,7 +186,7 @@ student@cp: ̃$ vim basic.yaml
 
 [basic.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter5/Labfiles/basic-2.yaml)
 
-**15. この時点で、ポッドを削除して再作成することで、configmapが新しいポッドで使用されるようになるなどの変更を行うことができます。**
+**15. この時点で、Pod を削除して再作成することで、ConfigMap が新しい Pod で使用されるようになるなどの変更を行うことができます。**
 ```
 student@cp: ̃$ kubectl delete pod basicpod
 
@@ -206,7 +207,7 @@ NAME       READY   STATUS    RESTARTS   AGE   IP               NODE     NOMINATE
 basicpod   2/2     Running   0          8s    192.168.171.122  worker   <none>   ....
 ```
 
-**16. curlを数回使用して、basicpodが提供するデフォルトのページを見ます。**
+**16. curl を数回使用して、basicpod が提供するデフォルトのページを見ます。**
 ```
 student@cp: ̃$ curl http://192.168.171.122
 
@@ -215,11 +216,12 @@ student@cp: ̃$ curl http://192.168.171.122
 <html>
 <head>
 <title>Welcome to nginx!</title>
-<style>body 
-{<output_omitted>
+<style>
+    body {
+<output_omitted>
 ```
 
-**17. 両方のコンテナのログを見ます。標準的な起動情報に加えて、先ほど使用したcurlコマンドからのHTTPリクエストもfdlogger出力の最後に表示されているはずです。**
+**17. 両方のコンテナのログを見ます。標準的な起動情報に加えて、先ほど使用した curl コマンドからの HTTP リクエストもfdlogger の出力の最後に表示されているはずです。**
 ```
 student@cp: ̃$ kubectl logs basicpod webcont
 
@@ -242,9 +244,12 @@ student@cp: ̃$  kubectl logs basicpod fdlogger
 2020-09-02 19:32:59 +0000 [info]: gem'fluent-mixin-plaintextformatter'version'0.2.6'
 
 <output_omitted>
-<source>@type 
-tailformat 
-nonepath /var/log/access.log
+
+  <source>
+    @type tail
+    format none
+    path /var/log/access.log
+
 <output_omitted>
 
 2020-09-02 19:47:38 +0000 count.format1: {"message":"192.168.219.64 - - [02/Sep/2020:19:47:38+0000] \"GET / HTTP/1.1\" 200 612 \"-\" \"curl/7.58.0\" \"-\""}
