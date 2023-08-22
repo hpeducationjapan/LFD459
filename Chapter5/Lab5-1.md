@@ -1,17 +1,20 @@
-# 課題5.1: デプロイメントを構成する。コンフィグマップ
+# 課題5.1: Deployment を構成する: ConfigMap
 
-**非常に重要**  
-ラボの一部を繰り返したい場合や、タイプミスや空白の問題でファイルが使いにくい場合に備えて、$HOME/app1/simpleapp.yamlファイルのコピーを保存しておいてください。
+**重要**  
+演習の一部を繰り返したい場合や、タイプミスや空白の問題でファイルが使いにくい場合に備えて、$HOME/app1/simpleapp.yamlファイルのコピーを保存しておいてください。
 ```
 student@cp: ̃$ cp $HOME/app1/simpleapp.yaml $HOME/beforeLab5.yaml
 ```
-セキュリティ編のラボでシークレットの使い方を説明します。
+セキュリティ編の演習で Secret の使い方を説明します。  
 
 **概要**  
-このラボでは、本番で必要となる可能性のあるさらなる設定を行って、デプロイメントにリソースを追加します。
-ConfigMapがデータを取り込む方法には、リテラル値から、ファイルから、ファイルのディレクトリからという3つの方法がある。
+この演習では、本番で必要となる可能性のある設定を行い、Deployment にリソースを追加します。  
+ConfigMap がデータを取り込む方法には、リテラル値から、ファイルから、ファイルのディレクトリからという 3 つの方法があります。
 
-**1. 原色を含むConfigMapを作成します。ConfigMapに取り込むための一連のファイルを作成することにします。まず、primaryというディレクトリを作成し、そこに4つのファイルを入れます。次に、ホームディレクトリに好きな色のファイルを作成します。**
+<br>
+<br>
+
+**1. 原色の情報を含む ConfigMap を作成します。ConfigMap に取り込むための一連のファイルを作成することにします。まず、primary というディレクトリを作成し、そこに 4 つのファイルを入れます。次に、ホームディレクトリに好きな色のファイルを作成します。**
 ```
 student@cp: ̃/app1$ cd
 student@cp: ̃$ mkdir primary
@@ -24,7 +27,7 @@ student@cp: ̃$ echo blue > favorite
 
 ```
 
-**2. 3つの方法それぞれでconfigMapを生成する。**
+**2. 3 つの方法それぞれで ConfigMap を生成します。**
 ```
 student@cp: ̃$ kubectl create configmap colors \
 --from-literal=text=black \
@@ -48,22 +51,25 @@ student@cp: ̃$ kubectl get configmap colors -o yaml
 
 
 apiVersion: v1
-data:black: |
-k
-known as keycyan: |
-c
-favorite: |
-blue
-magenta: |
-m
-text: black
-yellow: |
-y
-kind: ConfigMapmetadata:
+data:
+  black: |
+    k
+    known as key
+  cyan: |
+    c
+  favorite: |
+    blue
+  magenta: |
+    m
+  text: black
+  yellow: |
+    y
+kind: ConfigMap
+metadata:
 <output_omitted
 ```
 
-**4. アプリケーションのYAMLファイルを更新して、configMapを環境パラメータとして利用できるようにします。env:の行から6行をkey:favoriteに追加します。**
+**4. アプリケーションの YAML ファイルを更新して、ConfigMap を環境パラメータとして利用できるようにします。env: の行からkey:favorites までの 6 行を追加します。**
 ```
 student@cp: ̃$ vim $HOME/app1/simpleapp.yaml
 ```
@@ -71,7 +77,7 @@ student@cp: ̃$ vim $HOME/app1/simpleapp.yaml
 
 [simpleapp.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter5/Labfiles/simpleapp.yaml)
 
-**5. 削除し、新しいパラメータでデプロイメントを再作成します。**
+**5. Deployment を削除し、新しいパラメータで再作成します。**
 ```
 student@cp-lab-7xtx: ̃$ kubectl delete deployment try1
 
@@ -85,7 +91,7 @@ student@cp-lab-7xtx: ̃$ kubectl create -f $HOME/app1/simpleapp.yaml
 deployment.apps/try1 created
 ```
 
-**6. try1ポッドは完全に準備ができている状態ではないにもかかわらず、実行されており、有用です。kubectl execを使用して、変数の値を表示します。ポッドの状態を表示し、simpleappコンテナ内でilikeの値を見ることができるかどうかを確認します。なお、ダブルダッシュ（- -）の使用は、シェルに以下を標準入力として渡すように指示します。**
+**6. try1 Pod は完全に準備ができている状態ではないにもかかわらず、実行されており、有用です。kubectl exec を使用して、変数の値を表示します。Pod の状態を表示し、simpleapp コンテナ内でilike の値を見ることができるかどうかを確認します。なお、ダブルダッシュ（- -）の使用は、シェルに以下を標準入力として渡すように指示します。**
 ```
 student@cp: ̃$ kubectl get pod
 
@@ -100,7 +106,7 @@ student@cp: ̃$ kubectl exec -c simpleapp -it try1-5db9bc6f85-whxbf \
 blue
 ```
 
-**7. YAMLファイルをもう一度編集し、今度はconfigMapを使う別の方法を追加します。envFromはenvと同じインデント、configMapRefはconfigMapKeyRefと同じインデントで、3行を追加します。**
+**7. YAML ファイルをもう一度編集し、今度は ConfigMap を使う別の方法を追加します。envFrom はenv と同じインデント、configMapRef はconfigMapKeyRef と同じインデントで、3 行を追加します。**
 ```
 student@cp: ̃$ vim $HOME/app1/simpleapp.yaml
 ```
@@ -108,7 +114,7 @@ student@cp: ̃$ vim $HOME/app1/simpleapp.yaml
 ![Chap5-2](/uploads/5a6bf0e2b2ee872431ac982b9e4cc301/Chap5-2.png)
 
 
-**8. もう一度デプロイメントを削除し、再作成します。Podの再起動を確認します。**
+**8. もう一度 Deployment を削除し、再作成します。Pod の再起動を確認します。**
 ```
 student@cp: ̃$ kubectl delete deployment try1
 
@@ -125,23 +131,24 @@ deployment.apps/try1 created
 student@cp: ̃$ kubectl get pods
 
 
-NAME                      READY  STATUS        RESTARTS   AGEnginx-6b58d9cdfd-9fnl4    1/1    Running       1          23h
-registry-795c6c8b8f-hl5w  1/1    Running       2          23h
-try1-d4fbf76fd-46pkb      1/2    Running       0          40s
-try1-d4fbf76fd-9kw24      1/2    Running       0          39s
-try1-d4fbf76fd-bx9j9      1/2    Running       0          39s
-try1-d4fbf76fd-jw8g7      1/2    Running       0          40s
-try1-d4fbf76fd-lppl5      1/2    Running       0          39s
-try1-d4fbf76fd-xtfd4      1/2    Running       0          40s
+NAME                         READY  STATUS        RESTARTS   AGE
+nginx-6b58d9cdfd-9fnl4       1/1    Running       1          23h
+registry-795c6c8b8f-hl5w     1/1    Running       2          23h
+try1-d4fbf76fd-46pkb         1/2    Running       0          40s
+try1-d4fbf76fd-9kw24         1/2    Running       0          39s
+try1-d4fbf76fd-bx9j9         1/2    Running       0          39s
+try1-d4fbf76fd-jw8g7         1/2    Running       0          40s
+try1-d4fbf76fd-lppl5         1/2    Running       0          39s
+try1-d4fbf76fd-xtfd4         1/2    Running       0          40s
 ```
 
-**9. Podのtry1コンテナ内の設定を表示します。以下の出力は、数カ所で切り捨てられています。コンテナ名を省略して挙動を観察します。また、最初にコンテナにログインするのではなく、すべての環境変数を確認するためにコマンドを実行します。**
+**9. Pod のtry1 コンテナ内の設定を表示します。以下の出力は、数カ所で切り捨てられています。コンテナ名を省略して挙動を観察します。また、最初にコンテナにログインするのではなく、すべての環境変数を確認するためにコマンドを実行します。**
 ```
 student@cp: ̃$ kubectl exec -it try1-d4fbf76fd-46pkb -- /bin/bash -c'env'
 
 
 Defaulting container name to simpleapp.
-Use'kubectl describe pod/try1-d4fbf76fd-46pkb -n default'to see all of the containers in thispod.↪→
+Use'kubectl describe pod/try1-d4fbf76fd-46pkb -n default'to see all of the containers in this pod.
 REGISTRY_PORT_5000_TCP_ADDR=10.105.119.236
 HOSTNAME=try1-d4fbf76fd-46pkb
 TERM=xterm
@@ -156,14 +163,17 @@ REGISTRY_SERVICE_PORT_5000=5000
 <output_omitted>
 black=k
 known as key
+
 <output_omitted>
 ilike=blue
 <output_omitted>
-magenta=mcyan=c
+magenta=m
+
+cyan=c
 <output_omitted>
 ```
 
-**10. 柔軟性と拡張性を高めるために、ConfigMapはYAMLファイルから作成し、必要に応じてデプロイと再デプロイを行うことができます。クラスタに取り込まれたデータは、他のオブジェクトと同じ方法で取得することができます。今度はYAMLファイルから別のconfigMapを作成します。**
+**10. 柔軟性と拡張性を高めるために、ConfigMap は YAML ファイルから作成し、必要に応じてデプロイと再デプロイを行うことができます。クラスターに取り込まれたデータは、他のオブジェクトと同じ方法で取得することができます。今度は YAML ファイルから別の ConfigMap を作成します。**
 ```
 student@cp: ̃$ vim car-map.yaml
 ```
@@ -179,22 +189,22 @@ student@cp: ̃$ kubectl create -f car-map.yaml
 configmap/fast-car created
 ```
 
-**11. インジェストされたデータを表示し、作成されたファイルと同じように出力されることに注意してください。**
+**11. 取り込まれたデータを表示し、作成されたファイルと同じように出力されることに注意してください。**
 ```
 student@cp: ̃$ kubectl get configmap fast-car -o yaml
 
 
 apiVersion: v1
 data:
-car.make: Ford
-car.model: Mustang
-car.trim: Shelby
+  car.make: Ford
+  car.model: Mustang
+  car.trim: Shelby
 kind: ConfigMap
 metadata:
 <output_omitted>
 ```
 
-**12. simpleapp.yamlファイルにconfigMapの設定をボリュームとして追加します。try1デプロイメントの両方のコンテナは、volumeMountsステートメントを使用して、同じボリュームにアクセスできます。ボリュームスタンザはコンテナスタンザと同じ深さであり、コンテナが宣言された後に来るべきであることを忘れないでください。**
+**12. simpleapp.yamlファイルに ConfigMap の設定をボリュームとして追加します。try1 Deployment の両方のコンテナは、volumeMounts ステートメントを使用して、同じボリュームにアクセスできます。volume 節は containers 節と同じ深さであり、コンテナが宣言された後に来るべきであることを忘れないでください。下の例では、status: の直前にボリュームが追加されています。**
 ```
 student@cp: ̃$ vim $HOME/app1/simpleapp.yaml
 ```
@@ -204,7 +214,7 @@ student@cp: ̃$ vim $HOME/app1/simpleapp.yaml
 [simpleapp.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter5/Labfiles/simpleapp-2.yaml)
 
 
-**13. デプロイメントを削除して再作成します。**
+**13. Deployment を削除して再作成します。**
 ```
 student@cp: ̃$ kubectl delete deployment try1
 
@@ -218,18 +228,18 @@ student@cp: ̃$kubectl create -f $HOME/app1/simpleapp.yaml
 deployment.apps/try1 created
 ```
 
-**14. デプロイが実行されていることを確認します。コンテナ内の /tmp/healthy ファイルの作成をまだ自動化していないため、for ループを使用してファイルを作成するまで AVAILABLE カウントがゼロのままであることに注意してください。次のステップでこれを改善します。**
+**14. Deployment が実行されていることを確認します。コンテナ内の /tmp/healthy ファイルの作成をまだ自動化していないため、for ループを使用してファイルを作成するまで AVAILABLE カウントがゼロのままであることに注意してください。次のステップでこれを改善します。**
 ```
 student@cp: ̃$ kubectl get deployment
 
 
-NAMEREADY   UP-TO-DATE   AVAILABLE   AGE
-nginx      1/1     111d
-registry   1/1     111d
-try1       0/6     6039s
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+nginx       1/1     1            1           1d
+registry    1/1     1            1           1d
+try1        0/6     6            0           39s
 ```
 
-**15. ヘルスチェックは、コマンドの実行が成功したことです。既存のreadinessProbeのコマンドを編集して、マウントされたconfigMapファイルの存在を確認し、デプロイメントを再作成することにします。1分後には、デプロイの各ポッドに対して両方のコンテナが利用可能になるはずです。goproxyセクションではなく、simpleappセクションを編集していることを確認してください。**
+**15. ここまででヘルスチェックはコマンド実行の成功を確認していました。既存のreadinessProbe のコマンドを編集して、マウントされた ConfigMap ファイルの存在を確認し、Deployment を再作成することにします。1 分後には、Deployment のそれぞれのPod に対して両方のコンテナが利用可能になるはずです。必ず、goproxy セクションではなく、simpleapp セクションを編集してください。**
 ```
 student@cp: ̃$ kubectl delete deployment try1
 
@@ -251,7 +261,7 @@ student@cp: ̃$ kubectl create -f $HOME/app1/simpleapp.yaml
 deployment.apps/try1 created
 ```
 
-**16. 約1分待って、デプロイメントとポッドを表示します。6つのレプリカがすべて実行され、2/2のコンテナが内部で準備完了状態にあることが報告されているはずです。**
+**16. 約 1 分待って、Deployment と Pod を表示します。6 つのレプリカがすべて実行され、2/2 のコンテナが内部で準備完了状態にあることが報告されているはずです。**
 ```
 student@cp: ̃$ kubectl get deployment
 
@@ -276,7 +286,7 @@ try1-7865dcb948-kwlv8       2/2       Running   0          1m
 try1-7865dcb948-stb2n       2/2       Running   0          1m
 ```
 
-**17. コンテナにマウントされた新しいボリューム内のファイルを表示します。configMap内に作成したデータと一致するはずです。ファイルにはcarriage-returnがないため、次のプロンプトの前に表示されます。**
+**17. コンテナにマウントされた新しいボリューム内のファイルを表示します。ConfigMap 内に作成したデータと一致するはずです。ファイルには carriage-return がないため、次のプロンプトの前に表示されます。**
 ```
 student@cp: ̃$ kubectl exec -c simpleapp -it try1-7865dcb948-stb2n \
 -- /bin/bash -c'cat /etc/cars/car.trim'
