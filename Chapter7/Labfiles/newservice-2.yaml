@@ -1,1 +1,15 @@
-TBD
+apiVersion: v1
+kind: Service
+metadata:
+  name: secondapp
+spec:
+  ports:
+  - port: 80
+    protocol: TCP
+    nodePort: 32000         #<-- Add this and following line
+  type: NodePort
+  selector:
+    example: second
+  sessionAffinity: None
+status:
+  loadBalancer: {}
