@@ -1,31 +1,28 @@
-# 課題6.3: ServiceAccountsを操作する
+# 課題6.3: ServiceAccount を操作する
 
-ServiceAccountを使用して、クラスタの役割や、特定のHTTP動詞を使用する能力を割り当てることができます。このセクションでは、新しいServiceAccountを作成し、シークレットを表示するためのアクセス権を付与します。
+ServiceAccount を使用して、クラスターの役割や、特定の HTTP 動詞を使用する能力を割り当てることができます。このセクションでは、新しい ServiceAccount を作成し、Secret を表示するためのアクセス権を付与します。
 
-**1. まず、デフォルトのネームスペースとすべてのネームスペースのシークレットを表示します。**
+**1. まず、デフォルトの Namespace とすべての Namespace の Secret を表示します**
 ```
 student@cp: ̃/app2$ cd
 ```
 ```
 student@cp: ̃$ kubectl get secrets
 
-
-NAMETYPEDATA   AGE
-default-token-c4rdg   kubernetes.io/service-account-token   3      4d16h
-lfsecretOpaque1      6m5s
+NAME                  TYPE     DATA   AGE
+lfsecret              Opaque   1      6m5s
 ```
 ```
 student@cp: ̃$kubectl get secrets --all-namespaces
 
+NAMESPACE   NAME                   TYPE                          DATA AGE
+default     lfsecret               Opaque                        1    69s
+kube-system bootstrap-token-j6r4vk bootstrap.kubernetes.io/token 7    58m
 
-NAMESPACENAMETYPEDATA   AGE
-default       default-token-c4rdgkubernetes.io/service-account-token   3      4d16h
-kube-public   default-token-zqzbgkubernetes.io/service-account-token   3      4d16h
-kube-system   attachdetach-controller-token-wxzvckubernetes.io/service-account-token   3      4d16h
 <output_omitted>
 ```
 
-**2. 各エージェントがAPIサーバーとやりとりするために、シークレットを使用していることがわかります。ここでは、アクセス権を持つ新しいServiceAccountを作成することにします。**
+**2. 各エージェントが API サーバーとやりとりするために、Secret を使用していることがわかります。ここでは、アクセス権を持つ新しい ServiceAccount を作成することにします。**
 ```
 student@cp: ̃$ vim serviceaccount.yaml
 ```
@@ -43,13 +40,12 @@ serviceaccount/secret-access-sa created
 ```
 student@cp: ̃$ kubectl get serviceaccounts
 
-
-NAMESECRETS   AGE
-default1         1d17h
-secret-access-sa   1         34s
+NAME             SECRETS AGE
+default          0       1d17h
+secret-access-sa 0       34s
 ```
 
-**3. では、クラスタ全体で許可される実際のアクションをリストアップするClusterRoleを作成します。構文を見るために、既存のロールを見てみましょう。**
+**3. では、クラスター全体で許可される実際のアクションをリストアップする ClusterRole を作成します。構文を見るために、既存の Role を見てみましょう。**
 ```
 student@cp: ̃$ kubectl get clusterroles
 
@@ -62,8 +58,7 @@ cluster-admin                                             1d17h
 <output_omitted>
 ```
 
-**4. 管理者の詳細を表示し、cluster-adminと比較します。adminは特定のアクションが許可されていますが
-cluster-admin には、すべてのアクションを許可するメタ文字 '*' があります。**
+**4. admin の詳細を表示し、cluster-admin と比較します。admin は特定のアクションが許可されていますがcluster-admin には、すべてのアクションを許可するメタ文字’*’ があります。**
 ```
 student@cp: ̃$ kubectl get clusterroles admin -o yaml
 
@@ -86,7 +81,7 @@ student@cp: ̃$ vim clusterrole.yaml
 
 [clusterrole.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter6/Labfiles/clusterrole.yaml)
 
-**6. 新しいClusterRoleを作成し、検証します。**
+**6. 新しいClusterRole を作成し、検証します。**
 ```
 student@cp: ̃$ kubectl create -f clusterrole.yaml
 
@@ -100,12 +95,12 @@ student@cp: ̃$ kubectl get clusterrole secret-access-cr -o yaml
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
-creationTimestamp: 2018-10-18T19:27:24Z
-name: secret-access-cr
+  creationTimestamp: 2018-10-18T19:27:24Z
+  name: secret-access-cr
 <output_omitted>
 ```
 
-**7. ここで、ロールをアカウントにバインドします。roleRef:を使用する別のYAMLファイルを作成します。**
+**7. ここで、Role をアカウントにバインドします。roleRef: を使用する別の YAML ファイルを作成します。**
 ```
 student@cp: ̃$ vim rolebinding.yaml
 ```
@@ -114,7 +109,7 @@ student@cp: ̃$ vim rolebinding.yaml
 
 [rolebinding.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter6/Labfiles/rolebinding.yaml)
 
-**8. 新しいRoleBindingを作成し、検証します。**
+**8. 新しいRoleBinding を作成し、検証します。**
 ```
 student@cp: ̃$ kubectl create -f rolebinding.yaml
 
@@ -125,11 +120,11 @@ rolebinding.rbac.authorization.k8s.io/secret-rb created
 student@cp: ̃$ kubectl get rolebindings
 
 
-NAME AGE
+NAME        AGE
 secret-rb   17s
 ```
 
-**9. secondapp podを表示し、現在のserviceAccountをgrepしてください。デフォルトのアカウントを使用していることに注意してください。**
+**9. secondapp Pod を表示し、現在のserviceAccount を grep します。default のアカウントを使用していることに注意してください。**
 ```
 student@cp: ̃$ kubectl get pod secondapp -o yaml |grep serviceAccount
 
@@ -139,7 +134,7 @@ serviceAccountName: default
 - serviceAccountToken:
 ```
 
-**10. second.yamlファイルを編集し、serviceAccountの利用を追加します。**
+**10. second.yamlファイルを編集し、serviceAccount の利用を追加します。**
 ```
 student@cp: ̃$ vim $HOME/app2/second.yaml
 ```
@@ -148,8 +143,7 @@ student@cp: ̃$ vim $HOME/app2/second.yaml
 
 [second.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter6/Labfiles/second-4.yaml)
 
-**11. secondappポッドがまだ稼働している場合は削除し、再度作成します。serviceAccountは、もはやServiceAccountではありません。
-のデフォルトになります。**
+**11. secondapp Pod がまだ稼働している場合は削除し、再度作成します。serviceAccount は、もはやdefault ではありません。**
 ```
 student@cp: ̃$ kubectl delete pod secondapp ; kubectl create -f $HOME/app2/second.yaml
 
@@ -163,7 +157,7 @@ student@cp: ̃$ kubectl get pod secondapp -o yaml | grep serviceAccount
 
 serviceAccount: secret-access-sa
 serviceAccountName: secret-access-sa
-- serviceAccountToken:
+     - serviceAccountToken:
 ```
 
 <br>
