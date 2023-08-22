@@ -1,1 +1,16 @@
-TBD
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: deny-default
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+  ingress:     #<-- Add this and following three lines
+  - from:
+    - ipBlock:
+        cidr: 192.168.0.0/16
+    ports:                     #<-- Add this and two following lines
+    - port: 80
+      protocol: TCP
+#  - Egress    #<-- Comment out this line
