@@ -126,6 +126,7 @@ job.batch "sleepy" deleted
 **9. YAMLをもう一度編集します。今回はparallelism: パラメータを追加します。一度に2つのポッドがデプロイされるように、2 に設定します。**
 
 ![Chap4-3](/uploads/bd7512dc10bf223ff1b89b5df1081ccb/Chap4-3.png)
+
 [job.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter4/Labfiles/job-3.yaml)
 
 **10. Job を再度作成します。5 つすべてが完了するまで、Pod が 2 つずつデプロイされるのが見えるはずです。**
