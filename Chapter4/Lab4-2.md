@@ -124,6 +124,9 @@ job.batch "sleepy" deleted
 ```
 
 **9. YAMLをもう一度編集します。今回はparallelism: パラメータを追加します。一度に2つのポッドがデプロイされるように、2 に設定します。**
+```
+student@cp:〜$ vim job.yaml
+```
 
 ![Chap4-3](/uploads/bd7512dc10bf223ff1b89b5df1081ccb/Chap4-3.png)
 
