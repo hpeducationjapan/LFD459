@@ -47,7 +47,7 @@ student@cp:˜/app1$ curl 10.97.40.62:5000/v2/_catalog
 ローカルリポジトリをセットアップするためのスクリプト local-repo-setup.sh を tar ファイルに同梱しています。**
 ```
 student@cp:˜/app1$ find $HOME -name local-repo-setup.sh
-student@cp:˜/app1$ cp LFD459/SOLUTIONS/s_03/local-repo-setup.sh $HOME
+student@cp:˜/app1$ cp $HOME/LFD459/SOLUTIONS/s_03/local-repo-setup.sh $HOME
 student@cp:˜/app1$ chmod +x $HOME/local-repo-setup.sh
 student@cp:˜/app1$ . local-repo-setup.sh     # dot <space> scriptname to set correct variables
 
