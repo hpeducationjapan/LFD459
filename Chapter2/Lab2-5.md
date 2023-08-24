@@ -26,7 +26,7 @@ pod/firstpod-7d88d7b6cf-lrsbk 1/1   Running 0        2m42s
 
 <br>
 
-**3. Deployment の詳細を表示し、次に Pod を表示します。コマンドの出力を確認してください。健全な Deployment がどのようなものかを知っておくと、問題のトラブルシューティングの際に役に立ちます。自動生成された長いオブジェクト名を使用する場合は、再び Tab キーを使用すると便利です。Pod を表示するときに、firstpodTab と入力すれば、その名前が完成します。**
+**3. Deployment の詳細を表示し、次に Pod を表示します。コマンドの出力を確認してください。健全な Deployment がどのようなものかを知っておくと、問題のトラブルシューティングの際に役に立ちます。自動生成された長いオブジェクト名を使用する場合は、再び Tab キーを使用すると便利です。Pod を表示するときに、firstpod<Tab> と入力すれば、その名前が完成します。**
 ```
 student@cp:˜$ kubectl describe deployment firstpod
 
