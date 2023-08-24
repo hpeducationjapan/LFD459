@@ -11,4 +11,4 @@ spec:
     ports:
     - containerPort: 80
   - name: fdlogger
-    image: fluent/fluentd
+    image: registry.k8s.io/fluentd-gcp:1.30
