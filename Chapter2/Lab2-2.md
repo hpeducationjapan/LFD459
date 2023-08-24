@@ -144,6 +144,8 @@ student@cp:˜$ sudo apt-get install bash-completion vim -y
 student@cp:˜$ source <(kubectl completion bash)
 
 student@cp:˜$ echo "source <(kubectl completion bash)" >> $HOME/.bashrc
+
+※いったん端末からexitしてloginし直します。
 ```
 
 **11. 両方のノードがクラスターの一部になっていることを確認します。そして、TATUS がReady になっていることを表示します。**
