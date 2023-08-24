@@ -16,7 +16,6 @@ student@cp: ̃$
 ```
 student@cp: ̃$ kubectl get pod stressmeout-7fbbbcc887-v9kvb
 
-
 NAME                           READY   STATUS      RESTARTS   AGE
 stressmeout-7fbbbcc887-v9kvb   0/1     OOMKilled   2          32s
 ```
@@ -41,7 +40,6 @@ student@cp: ̃$ vim stress.yaml
 **8. 終了後、stressmeout の Deployment を削除します。**
 ```
 student@cp: ̃$ kubectl delete deploy stressmeout
-
 
 deployment.apps "stressmeout" deleted
 ```
