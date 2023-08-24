@@ -13,7 +13,7 @@ localTerm:˜$ ssh -i LF-Class.pem student@WW.XX.YY.ZZ
 student@cp:˜$
 ```
 
-**2.  wget と tar コマンドを使用して、コースの tarball をダウンロードし、cp ノードに展開します。wget が見つからない場合は、インストールしてください。**
+**2.  wget と tar コマンドを使用して、コースの tarball をダウンロードし、cp ノードとworkerノードに展開します。wget が見つからない場合は、インストールしてください。**
 ```
 $ wget https://cm.lf.training/LFD459/LFD459_V1.27.1_SOLUTIONS.tar.xz --user=LFtraining --password=Penguin2014
 
@@ -95,6 +95,8 @@ Script finished. Move to the next step
 先ほどの wget コマンドで、ワーカーノードに tarball をダウンロードします。前回と同様に tar でファイルを解凍します。k8sWorker.shファイルを探し、student のホームディレクトリにコピーし、それを表示します。cp セットアップスクリプトと同じ初期ステップが表示されるはずです。
 
 ```
+student@worker:˜$ find $HOME -name k8sWorker.sh 
+student@worker:˜$ cp LFD459/SOLUTIONS/s_02/k8sWorker.sh .
 student@worker:˜$ more k8sWorker.sh
 
 ....
