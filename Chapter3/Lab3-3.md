@@ -22,6 +22,7 @@ student@cp:˜/app1$ kubectl delete deployment try1
 
 deployment.apps "try1" deleted
 
+
 student@cp:˜/app1$ kubectl create -f simpleapp.yaml
 
 deployment.apps/try1 created
@@ -65,6 +66,9 @@ try1-9869bdb88-rtchc      0/1   Running 0        26s
 **5.対話的に bash シェルを実行し、空の/tmp/healthy ファイルを作ります。**
 ```
 student@cp:˜/app1$ kubectl exec -it try1-9869bdb88-rtchc -- /bin/bash
+```
+```
+※コンテナ内
 
 root@try1-9869bdb88-rtchc:/# touch /tmp/healthy
 
@@ -143,6 +147,7 @@ student@cp:˜/app1$ vim simpleapp.yaml
 student@cp:˜$ kubectl delete deployment try1
 
 deployment.apps "try1" deleted
+
 
 student@cp:˜$ kubectl create -f simpleapp.yaml
 
