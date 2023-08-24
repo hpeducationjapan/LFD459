@@ -6,14 +6,12 @@ Label を作成し、操作します。Deployment、ReplicaSet、Pod の Label �
 ```
 student@cp: ̃$ kubectl create deployment design2 --image=nginx
 
-
 deployment.apps/design2created
 ```
 
 **2. design2Deployment のワイドな kubectl get 出力を表示し、SELECTOR をメモしておきます。**
 ```
 student@cp: ̃$ kubectl get deployments.apps design2 -o wide
-
 
 NAMEREADY  UP-TO-DATE  AVAILABLE  AGE     CONTAINERS  IMAGES  SELECTOR
 design2    1/1         1          12m13s  nginx       nginx   app=design2
@@ -23,7 +21,6 @@ design2    1/1         1          12m13s  nginx       nginx   app=design2
 ```
 student@cp: ̃$ kubectl get -l app=design2 pod
 
-
 NAMEREADY   STATUS    RESTARTS   AGE
 design2-766d48574f-5w274   1/1     Running   03m1s
 ```
@@ -31,7 +28,6 @@ design2-766d48574f-5w274   1/1     Running   03m1s
 **4. Deployment のセレクタを使用して、Pod の詳細を YAML 形式で表示します。今回は –selector オプションを使用します。出力される Pod の Label を探します。Deployment のものと一致するはずです。**
 ```
 student@cp: ̃$ kubectl get --selector app=design2 pod  -o yaml
-
 
 apiVersion: v1
 kind: Pod
@@ -56,13 +52,11 @@ student@cp: ̃$ kubectl edit pod design2-766d48574f-5w274
 ```
 student@cp: ̃$ kubectl get deployments.apps design2 -o wide
 
-
 NAME     READY  UP-TO-DATE  AVAILABLE  AGE  CONTAINERS  IMAGES  SELECTOR
 design2  1/1    1           1          56s  nginx       nginx   app=design2
 ```
 ```
 student@cp: ̃$ kubectl get pods | grep design2
-
 
 design2-766d48574f-5w274   1/1     Running            0          82s
 design2-766d48574f-xttgg   1/1     Running            0          2m12s
@@ -71,14 +65,12 @@ design2-766d48574f-xttgg   1/1     Running            0          2m12s
 ```
 student@cp: ̃$ kubectl delete deploy design2
 
-
 deployment.apps "design2" deleted
 ```
 
 **8. 名前にdesign2 が含まれる Pod をもう一度確認します。最初に Deployment を作成したときのAGE を持つ Pod が 1 つ見つかるはずです。Label が編集されると、ステータスが仕様と一致し、意図した Label で動作するレプリカが存在するように、Deployment は新しい Pod を作成します。**
 ```
 student@cp: ̃$ kubectl get pods | grep design2
-
 
 design2-766d48574f-5w274  1/1    Running           0         38m
 ```
