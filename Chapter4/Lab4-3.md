@@ -21,19 +21,16 @@ student@cp: ̃$ vim cronjob.yaml
 ```
 student@cp: ̃$ kubectl create -f cronjob.yaml
 
-
 cronjob.batch/sleepy created
 ```
 ```
 student@cp: ̃$ kubectl get cronjobs.batch
-
 
 NAME     SCHEDULE      SUSPEND   ACTIVE   LAST SCHEDULE   AGE
 sleepy   */2 * * * *   False     0        <none>          8s
 ```
 ```
 student@cp: ̃$ kubectl get job
-
 
 No resources found in default namespace.
 ```
@@ -42,20 +39,17 @@ No resources found in default namespace.
 ```
 student@cp: ̃$ kubectl get cronjobs.batch
 
-
 NAME     SCHEDULE      SUSPEND   ACTIVE   LAST SCHEDULE   AGE
 sleepy   */2 * * * *   False     0        21s             2m1s
 ```
 ```
 student@cp: ̃$ kubectl get jobs.batch
 
-
 NAME                COMPLETIONS   DURATION   AGE
 sleepy-1539722040   1/1           5s         18s
 ```
 ```
 student@cp: ̃$ kubectl get jobs.batch
-
 
 NAME                COMPLETIONS   DURATION   AGE
 sleepy-1539722040   1/1           5s         5m17s
@@ -76,18 +70,15 @@ student@cp: ̃$ vim cronjob.yaml
 ```
 student@cp: ̃$ kubectl delete cronjobs.batch sleepy
 
-
 cronjob.batch "sleepy" deleted
 ```
 ```
 student@cp: ̃$ kubectl create -f cronjob.yaml
 
-
 cronjob.batch/sleepy created
 ```
 ```
 student@cp: ̃$ sleep 120 ; kubectl get jobs
-
 
 NAME                COMPLETIONS   DURATION   AGE
 sleepy-1539723240   0/1           61s        61s
@@ -95,20 +86,17 @@ sleepy-1539723240   0/1           61s        61s
 ```
 student@cp: ̃$ kubectl get cronjobs.batch
 
-
 NAME     SCHEDULE      SUSPEND   ACTIVE   LAST SCHEDULE   AGE
 sleepy   */2 * * * *   False     1        72s             94s
 ```
 ```
 student@cp: ̃$ kubectl get jobs
 
-
 NAME                COMPLETIONS   DURATION   AGE
 sleepy-1539723240   0/1           75s        75s
 ```
 ```
 student@cp: ̃$ kubectl get jobs
-
 
 NAME                COMPLETIONS   DURATION   AGE
 sleepy-1539723240   0/1           2m19s      2m19s
@@ -117,7 +105,6 @@ sleepy-1539723360   0/1           19s        19s
 ```
 student@cp: ̃$ kubectl get cronjobs.batch
 
-
 NAME     SCHEDULE      SUSPEND   ACTIVE   LAST SCHEDULE   AGE
 sleepy   */2 * * * *   False     2        31s             2m53s
 ```
@@ -125,7 +112,6 @@ sleepy   */2 * * * *   False     2        31s             2m53s
 **7. CronJobを削除してクリーンアップします。**
 ```
 student@cp: ̃$  kubectl delete cronjobs.batch sleepy
-
 
 cronjob.batch "sleepy" deleted
 ```
