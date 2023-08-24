@@ -13,7 +13,13 @@ localTerm:˜$ ssh -i LF-Class.pem student@WW.XX.YY.ZZ
 student@cp:˜$
 ```
 
-**2.  上記の wget と tar コマンドを使用して、コースの tarball をダウンロードし、cp ノードに展開します。wget が見つからない場合は、インストールしてください。。**
+**2.  wget と tar コマンドを使用して、コースの tarball をダウンロードし、cp ノードに展開します。wget が見つからない場合は、インストールしてください。**
+```
+$ wget https://cm.lf.training/LFD459/LFD459_V1.27.1_SOLUTIONS.tar.xz --user=LFtraining --password=Penguin2014
+
+$ tar -xvf LFD459_V1.27.1_SOLUTIONS.tar.xz
+
+```
 
 **3. 練習問題に出てくるコマンドは、コピー＆ペーストではなく、必ずタイプしてください。タイプすることでコマンドを覚えやすくなりますが、コピー＆ペーストではコマンドが覚えにくい傾向があります。また、ホワイトスペースの問題は演習の速度を低下させ、やる気を失いやすいので、コースの tarball に含まれている YAML ファイルを使用してください。**
 
