@@ -101,6 +101,8 @@ student@cp: ̃$ kubectl get jobs
 NAME                COMPLETIONS   DURATION   AGE
 sleepy-1539723240   0/1           2m19s      2m19s
 sleepy-1539723360   0/1           19s        19s
+
+※タイミングによって2つのjobを確認できます
 ```
 ```
 student@cp: ̃$ kubectl get cronjobs.batch
