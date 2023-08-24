@@ -217,16 +217,12 @@ student@cp:˜/app1$ kubectl describe pod try1-76cc5ffcc6-tx4dz | tail
 Events:
   Type     Reason     Age                  From               Message
   ----     ------     ----                 ----               -------
-  Normal   Scheduled  7m46s                default-scheduler  Successfully assigned
-     default/try1-754bf9c75b-vx58x to cp
-  Normal   Pulling    7m44s                kubelet            Pulling image
-  "10.97.177.111:5000/simpleapp"
-  Normal   Pulled     7m44s                kubelet            Successfully pulled image
-     "10.97.177.111:5000/simpleapp" in 96.710062ms
+  Normal   Scheduled  7m46s                default-scheduler  Successfully assigned default/try1-754bf9c75b-vx58x to cp
+  Normal   Pulling    7m44s                kubelet            Pulling image "10.97.177.111:5000/simpleapp"
+  Normal   Pulled     7m44s                kubelet            Successfully pulled image "10.97.177.111:5000/simpleapp" in 96.710062ms
   Normal   Created    7m43s                kubelet            Created container simpleapp
   Normal   Started    7m43s                kubelet            Started container simpleapp
-  Warning  Unhealthy  7m6s (x9 over 7m42s) kubelet            Readiness probe failed:
-     cat: /tmp/healthy: No such file or directory
+  Warning  Unhealthy  7m6s (x9 over 7m42s) kubelet            Readiness probe failed: cat: /tmp/healthy: No such file or directory
 
 ```
 
