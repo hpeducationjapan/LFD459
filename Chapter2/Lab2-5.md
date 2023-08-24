@@ -42,7 +42,7 @@ MinReadySeconds:   0
 <output_omitted>
 
 
-student@cp:˜$ kubectl describe pod firstpod-6bb4574d94-rqk76
+student@cp:˜$ kubectl describe pod firstpod\<Tab\>
 
 Name:              firstpod-6bb4574d94-rqk76
 Namespace:         default
