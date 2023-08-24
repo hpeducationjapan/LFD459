@@ -193,9 +193,7 @@ KeyboardInterrupt
 ```
 student@cp:˜/app1$ sudo find / -name date.out
 
-/home/student/app1/date.out
-/var/lib/containers/storage/overlay/
-0dea104afa098f608dff06b17b2196d0ba12d09a775243781862abf016e3378a/diff/date.out
+/home/student/app1/date.out/var/lib/containers/storage/overlay/0dea104afa098f608dff06b17b2196d0ba12d09a775243781862abf016e3378a/diff/date.out
 ```
 
 <br>
@@ -203,8 +201,7 @@ student@cp:˜/app1$ sudo find / -name date.out
 **13.Podman で作成したdate.outファイルの中身を表示します。今回は Podman でファイルを作成したため、sudo が必要であり、所有者は root になっています。以下の例では長い名前のため数行で表示されていますが、タイプしたりコピーしたりすると 1行になります。**
 ```
 student@cp:˜/app1$ sudo tail \
-/var/lib/containers/storage/overlay/
-0dea104afa098f608dff06b17b2196d0ba12d09a775243781862abf016e3378a/diff/date.out
+/var/lib/containers/storage/overlay/0dea104afa098f608dff06b17b2196d0ba12d09a775243781862abf016e3378a/diff/date.out
 
 
 2018-03-22 16:13:46
