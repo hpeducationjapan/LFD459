@@ -54,12 +54,13 @@ student@cp: ̃$ vim stress.yaml
 
 [stress.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter4/Labfiles/stress-3.yaml)
 
-※stress.yaml内のnodeSelectorの変更を忘れずに！  
+**stress.yaml内のnodeSelectorの変更を忘れずに**
+```
 spec:  
-      nodeSelector:  
+  nodeSelector:  
         kubernetes.io/hostname: setX-worker #<<-- EDIT to be YOUR worker hostname  
 
-<br>
+```
 **6. Deployment を作成し、Pod がエラーなく実行されることを確認します。top を使用して、stress コマンドがノードの 1 つで実行されていることを確認し、Pod の詳細を表示して、CPU とメモリの制限が使用されていることを確認します。また、kubectl describe node コマンドを使用して、cp とワーカーノードが使用しているリソースを表示します。コマンドの詳細は省略されています。これまでの手順を使って、それぞれのコマンドの詳細を把握するようにしてください。**
 
 **7. limits や requests をノードのリソースよりも高い数値に変更し、コンテナや Pod の処理方法を評価します。リソースが完全に割り当てられるまで、しばらく時間がかかる場合があります。**
