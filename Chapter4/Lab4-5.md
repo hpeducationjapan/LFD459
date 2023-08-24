@@ -4,11 +4,20 @@
 ```
 student@cp: ̃$ vim stress.yaml
 ```
+```
+student@cp: ̃$ kubectl create -f stress.yaml
+
+deployment.apps/stressmeout created
+```
 
 [stress.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter4/Labfiles/stress.yaml)
 
 **2. cp ノードとワーカーノードで top コマンドを実行します。1 つのワーカーノードの CPU の大部分を消費しているstress コマンドが見つかるはずです。q を使用して top を終了します。そして Deployment を削除します。**
+```
+student@cp: ̃$ top
 
+student@worker: ̃$ top 
+```
 **3. stress.yamlファイルを編集し、以下の制限と要求を追加します。**
 ```
 student@cp: ̃$ vim stress.yaml
