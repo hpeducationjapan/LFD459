@@ -52,7 +52,7 @@ student@cp: ̃$ vim stress.yaml
 ```
 ![Chap4-9](/uploads/571536a251dc1c5a9ae144a45e4e5a37/Chap4-9.png)
 
-[stress.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter4/Labfiles/stress-2.yaml)
+[stress.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter4/Labfiles/stress-3.yaml)
 
 **6. Deployment を作成し、Pod がエラーなく実行されることを確認します。top を使用して、stress コマンドがノードの 1 つで実行されていることを確認し、Pod の詳細を表示して、CPU とメモリの制限が使用されていることを確認します。また、kubectl describe node コマンドを使用して、cp とワーカーノードが使用しているリソースを表示します。コマンドの詳細は省略されています。これまでの手順を使って、それぞれのコマンドの詳細を把握するようにしてください。**
 
