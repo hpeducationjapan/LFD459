@@ -1,6 +1,9 @@
 # 課題4.5: Pod のリソースの制限と要件の設定
 
 **1. vish/stress イメージを実行する新しい Pod を作成します。YAML stress.yaml ファイルは、コースの tarball に含まれています。**
+```
+student@cp: ̃$ vim stress.yaml
+```
 
 [stress.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter4/Labfiles/stress.yaml)
 
@@ -8,7 +11,7 @@
 
 **3. stress.yamlファイルを編集し、以下の制限と要求を追加します。**
 ```
-student@cp: ̃$
+student@cp: ̃$ vim stress.yaml
 ```
 ![Chap4-8](/uploads/452526bb8299ac21de457895b49ef4b1/Chap4-8.png)
 
