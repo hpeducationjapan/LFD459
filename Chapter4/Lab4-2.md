@@ -2,7 +2,10 @@
 
 ほとんどのアプリケーションは常に利用できるようにデプロイされますが、中には特定の回数だけ実行するJob や、定期的に実行する CronJob というものもあります。
 
-
+**0. ホームディレクトリに戻っておきます**
+```
+student@cp:〜$ cd $HOME
+```
 **1. 3秒間スリープして停止するコンテナを実行するジョブを作成します**
 
 ```
@@ -18,19 +21,16 @@ student@cp:〜$ vim job.yaml
 ```
 student@cp:〜$ kubectl create -f job.yaml
 
-
 job.batch/sleepy created
 ```
 ```
 student@cp: ̃$ kubectl get job
-
 
 NAME     COMPLETIONS   DURATION   AGE
 sleepy   0/1           3s         3s
 ```
 ```
 student@cp: ̃$ kubectl describe jobs.batch sleepy
-
 
 Name:           sleepy
 Namespace:      default
@@ -48,7 +48,6 @@ Pods Statuses:  0 Running / 1 Succeeded / 0 Failed
 ```
 student@cp: ̃$ kubectl get job
 
-
 NAME     COMPLETIONS   DURATION   AGE
 sleepy   1/1           5s         17s
 ```
@@ -57,7 +56,6 @@ sleepy   1/1           5s         17s
 
 ```
 student@cp: ̃$ kubectl get jobs.batch sleepy -o yaml
-
 
 <output_omitted>
   uid: c2c3a80d-d0fc-11e8-947a-42010a800002
@@ -73,7 +71,6 @@ spec:
 **4. Job は完了状態のままで残り、AGE が増え続けるので、Job を削除します。**
 ```
 student@cp: ̃$ kubectl delete jobs.batch sleepy
-
 
 job.batch "sleepy" deleted
 ```
@@ -91,12 +88,10 @@ student@cp: ̃$ vim job.yaml
 ```
 student@cp: ̃$ kubectl create -f job.yaml
 
-
 job.batch/sleepy created
 ```
 ```
 student@cp: ̃$ kubectl get jobs.batch
-
 
 NAME     COMPLETIONS   DURATION   AGE
 sleepy   0/5           5s         5s
@@ -106,7 +101,6 @@ sleepy   0/5           5s         5s
 **7. 実行中の Pod を表示します。ここでも、タイピングの速度によって出力が異なる場合があります。**
 ```
 student@cp: ̃$ kubectl get pods
-
 
 NAME                        READY   STATUS           RESTARTS   AGE
 nginx-67f8fb575f-g4468      1/1     Running          2          2d
@@ -120,13 +114,11 @@ sleepy-zd692                1/1     Running          0          3s
 ```
 student@cp: ̃$ kubectl get jobs
 
-
 NAME     COMPLETIONS   DURATION   AGE
 sleepy   5/5           26s        10m
 ```
 ```
 student@cp: ̃$kubectl delete jobs.batch sleepy
-
 
 job.batch "sleepy" deleted
 ```
@@ -143,7 +135,6 @@ student@cp: ̃$ kubectl create -f job.yaml
 ```
 student@cp: ̃$ kubectl get pods
 
-
 NAME                        READY   STATUS    RESTARTS   AGE
 nginx-67f8fb575f-g4468      1/1     Running   0          2d
 registry-56cffc98d6-xlhhf   1/1     Running   1          2d
@@ -154,7 +145,6 @@ try1-c9cb54f5d-b45gl        2/2     Running   0          8h
 ```
 ```
 student@cp: ̃$ kubectl get jobs
-
 
 NAME     COMPLETIONS   DURATION   AGE
 sleepy   3/5           11s        11s
@@ -174,25 +164,21 @@ student@cp: ̃$ vim job.yaml
 ```
 student@cp: ̃$ kubectl delete jobs.batch sleepy
 
-
 job.batch "sleepy" deleted
 ```
 ```
 student@cp: ̃$ kubectl create -f job.yaml
-
 
 job.batch/sleepy created
 ```
 ```
 student@cp: ̃$ kubectl get jobs
 
-
 NAME     COMPLETIONS   DURATION   AGE
 sleepy   2/5           6s         6s
 ```
 ```
 student@cp: ̃$ kubectl get jobs
-
 
 NAME     COMPLETIONS   DURATION   AGE
 sleepy   4/5           16s        16s
@@ -201,7 +187,6 @@ sleepy   4/5           16s        16s
 **13. オブジェクトの YAML 出力のStatus セクションにある message: エントリを表示します。Job がまだ実行されていない場合、より少ないstatus が表示されるかもしれません。そうであれば、待ってもう一度試してみてください。**
 ```
 student@cp: ̃$ kubectl get job sleepy -o yaml
-
 
 <output_omitted>
 status:
@@ -222,13 +207,8 @@ succeeded: 4
 ```
 student@cp: ̃$ kubectl delete jobs.batch sleepy
 
-
 job.batch "sleepy" deleted
 ```
 
 [Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter4/Lab4-3.md)
-
-
-
-
 
