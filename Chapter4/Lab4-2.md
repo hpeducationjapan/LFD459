@@ -164,7 +164,7 @@ student@cp: ̃$ vim job.yaml
 [job.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter4/Labfiles/job-4.yaml)
 
 
-**12. Job を削除し、再度作成します。4 回実行された後、それ以上完了することなくエージングが継続されるはずです。**
+**12. Job を削除し、再度作成します。4 回（2回かもしれません）実行された後、それ以上完了することなくエージングが継続されるはずです。**
 ```
 student@cp: ̃$ kubectl delete jobs.batch sleepy
 
