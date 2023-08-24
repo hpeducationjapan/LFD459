@@ -23,8 +23,8 @@ spec:
       labels:
         run: stressmeout
     spec:
-      nodeSelector:
-        kubernetes.io/hostname: setX-worker #<<-- EDIT to be YOUR worker hostname
+#      nodeSelector:
+#        kubernetes.io/hostname: setX-worker #<<-- EDIT to be YOUR worker hostname
       containers:
       - image: vish/stress
         imagePullPolicy: Always
