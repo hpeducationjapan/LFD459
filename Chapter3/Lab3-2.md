@@ -218,9 +218,11 @@ student@cp:˜$ kubectl create deployment try1 --image=$repo/simpleapp
 
 deployment.apps/try1 created
 
+
 student@cp:˜$ kubectl scale deployment try1 --replicas=6
 
 deployment.apps/try1 scaled
+
 
 student@cp:˜$ kubectl get pod -o wide
 
@@ -242,6 +244,7 @@ try1-55f675ddd-4vzt7     1/1   Running 0        17s 192.168.219.100 cp ....
 student@worker:˜$ sudo crictl config \
 --set runtime-endpoint=unix:///run/containerd/containerd.sock \
 --set image-endpoint=unix:///run/containerd/containerd.sock
+
 
 student@worker:˜$ sudo crictl ps | grep simple
 
@@ -278,9 +281,11 @@ student@cp:˜$ kubectl delete deployment try1
 
 deployment.apps "try1" deleted
 
+
 student@cp:˜/app1$ kubectl create -f simpleapp.yaml
 
 deployment.apps/try1 created
+
 
 student@cp:˜/app1$ kubectl get deployment
 
