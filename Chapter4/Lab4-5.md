@@ -30,6 +30,8 @@ student@cp: ̃$ kubectl get pod stressmeout-7fbbbcc887-v9kvb
 
 NAME                           READY   STATUS      RESTARTS   AGE
 stressmeout-7fbbbcc887-v9kvb   0/1     OOMKilled   2          32s
+
+※1分程度でRunning→OOMKilledになります。その後CrashLoopBackOff→Restart→Runningを繰り返します
 ```
 
 **5. Deployment を削除し、編集します。limits: パラメータを変更して、Pod が実行できるようにしますが、余分なリソースが増え
