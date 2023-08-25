@@ -174,6 +174,8 @@ CHANGELOG.mdChart.yaml  OWNERS  README.md  ci  templates  values.yaml
 ```
 ```
 student@cp: ̃/ingress-nginx$ vim values.yaml
+
+※169行目付近にあります
 ```
 
 ![Chap7-10](/uploads/cb80b503e8f57183a108890995e95eb8/Chap7-10.png)
