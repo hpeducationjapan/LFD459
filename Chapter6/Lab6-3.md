@@ -13,7 +13,7 @@ NAME                  TYPE     DATA   AGE
 lfsecret              Opaque   1      6m5s
 ```
 ```
-student@cp: ̃$kubectl get secrets --all-namespaces
+student@cp: ̃$ kubectl get secrets --all-namespaces
 
 NAMESPACE   NAME                   TYPE                          DATA AGE
 default     lfsecret               Opaque                        1    69s
@@ -34,7 +34,6 @@ student@cp: ̃$ vim serviceaccount.yaml
 ```
 student@cp: ̃$ kubectl create -f serviceaccount.yaml
 
-
 serviceaccount/secret-access-sa created
 ```
 ```
@@ -49,7 +48,6 @@ secret-access-sa 0       34s
 ```
 student@cp: ̃$ kubectl get clusterroles
 
-
 NAME                                                      AGE
 admin                                                     1d17h
 calico-cni-plugin                                         1d17h
@@ -62,12 +60,10 @@ cluster-admin                                             1d17h
 ```
 student@cp: ̃$ kubectl get clusterroles admin -o yaml
 
-
 <output_omitted>
 ```
 ```
 student@cp: ̃$ kubectl get clusterroles cluster-admin -o yaml
-
 
 <output_omitted>
 ```
@@ -85,12 +81,10 @@ student@cp: ̃$ vim clusterrole.yaml
 ```
 student@cp: ̃$ kubectl create -f clusterrole.yaml
 
-
 clusterrole.rbac.authorization.k8s.io/secret-access-cr created
 ```
 ```
 student@cp: ̃$ kubectl get clusterrole secret-access-cr -o yaml
-
 
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
@@ -113,12 +107,10 @@ student@cp: ̃$ vim rolebinding.yaml
 ```
 student@cp: ̃$ kubectl create -f rolebinding.yaml
 
-
 rolebinding.rbac.authorization.k8s.io/secret-rb created
 ```
 ```
 student@cp: ̃$ kubectl get rolebindings
-
 
 NAME        AGE
 secret-rb   17s
@@ -127,7 +119,6 @@ secret-rb   17s
 **9. secondapp Pod を表示し、現在のserviceAccount を grep します。default のアカウントを使用していることに注意してください。**
 ```
 student@cp: ̃$ kubectl get pod secondapp -o yaml |grep serviceAccount
-
 
 serviceAccount: default
 serviceAccountName: default
@@ -147,13 +138,11 @@ student@cp: ̃$ vim $HOME/app2/second.yaml
 ```
 student@cp: ̃$ kubectl delete pod secondapp ; kubectl create -f $HOME/app2/second.yaml
 
-
 pod "secondapp" deleted
 pod/secondapp created
 ```
 ```
 student@cp: ̃$ kubectl get pod secondapp -o yaml | grep serviceAccount
-
 
 serviceAccount: secret-access-sa
 serviceAccountName: secret-access-sa
