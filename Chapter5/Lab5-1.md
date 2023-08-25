@@ -138,7 +138,7 @@ try1-d4fbf76fd-xtfd4         1/2    Running       0          40s
 
 **9. Pod のtry1 コンテナ内の設定を表示します。以下の出力は、数カ所で切り捨てられています。コンテナ名を省略して挙動を観察します。また、最初にコンテナにログインするのではなく、すべての環境変数を確認するためにコマンドを実行します。**
 ```
-student@cp: ̃$ kubectl exec -it try1-d4fbf76fd-46pkb -- /bin/bash -c'env'
+student@cp: ̃$ kubectl exec -it try1-d4fbf76fd-46pkb -- /bin/bash -c 'env'
 
 Defaulting container name to simpleapp.
 Use'kubectl describe pod/try1-d4fbf76fd-46pkb -n default'to see all of the containers in this pod.
