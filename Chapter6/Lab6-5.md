@@ -4,14 +4,12 @@
 ```
 student@cp: ̃/app2$ kubectl create -f $HOME/app2/allclosed.yaml
 
-
 networkpolicy.networking.k8s.io/deny-defaultcreated
 ```
 
 **2. もう一度、ingress と egress のテストを使用してください。このあとの 4 つのうち 3 つは最終的にタイムアウトするはずです。まず、クラスターの外からテストを始めてみて、待ちくたびれたら中断してください。**
 ```
 [user@laptop  ̃]$ curl http://35.184.219.5:32000
-
 
 curl:(7) Failed to connect to 35.184.219.5 port 
 32000: Connection timed out
@@ -20,7 +18,6 @@ curl:(7) Failed to connect to 35.184.219.5 port
 **3. そして、ホストからコンテナへテストします。**
 ```
 student@cp: ̃/app2$ curl http://10.97.96.75:80
-
 
 curl: (7) Failed to connect to 10.97.96.75 port 80: Connection timed out
 ```
@@ -34,12 +31,10 @@ student@cp: ̃/app2$ kubectl exec -it -c busy secondapp -- sh
 ```
 /$ nc -vz 127.0.0.1 80
 
-
 127.0.0.1 (127.0.0.1:80) open
 ```
 ```
 /$ nc -vz www.linux.com 80
-
 
 nc: bad address'www.linux.com'
 ```
@@ -61,7 +56,6 @@ student@cp: ̃/app2$ vim $HOME/app2/allclosed.yaml
 ```
 student@cp: ̃/app2$ kubectl replace -f $HOME/app2/allclosed.yaml
 
-
 networkpolicy.networking.k8s.io/deny-default replaced
 ```
 
@@ -73,12 +67,10 @@ student@cp: ̃/app2$ kubectl exec -it -c busy secondapp -- sh
 ```
 / $ nc -vz www.linux.com 80
 
-
 www.linux.com (151.101.185.5:80) open
 ```
 ```
 / $ ip a
-
 
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
@@ -114,19 +106,16 @@ student@cp: ̃/app2$ vim $HOME/app2/allclosed.yaml
 ```
 student@cp: ̃/app2$ kubectl replace -f $HOME/app2/allclosed.yaml
 
-
 networkpolicy.networking.k8s.io/deny-default replaced
 ```
 ```
 student@cp: ̃/app2$ kubectl get networkpolicy
 
-
 NAME           POD-SELECTOR     AGE
 deny-default   <none>           3m2s
 ```
 ```
-student@cp: ̃/app2$kubectl get networkpolicy -o yaml
-
+student@cp: ̃/app2$ kubectl get networkpolicy -o yaml
 
 apiVersion: v1
 items:
@@ -140,7 +129,6 @@ items:
 ```
 student@cp: ̃/app2$ curl http://192.168.55.91
 
-
 <!DOCTYPEhtml>
 <html>
 <head>
@@ -149,7 +137,6 @@ student@cp: ̃/app2$ curl http://192.168.55.91
 ```
 ```
 student@cp: ̃/app2$ping -c5 192.168.55.91
-
 
 PING 192.168.55.91 (192.168.55.91) 56(84) bytes of data.
 64 bytes from 192.168.55.91: icmp_seq=1 ttl=63 time=1.11 ms
@@ -175,12 +162,10 @@ student@cp: ̃/app2$ vim $HOME/app2/allclosed.yaml
 ```
 student@cp: ̃/app2$ kubectl replace -f $HOME/app2/allclosed.yaml
 
-
 networkpolicy.networking.k8s.io/deny-default replaced
 ```
 ```
 student@cp: ̃/app2$ curl http://192.168.55.91
-
 
 <!DOCTYPE html>
 <html>
@@ -193,7 +178,6 @@ student@cp: ̃/app2$ curl http://192.168.55.91
 ```
 student@cp: ̃/app2$ ping -c5 192.168.55.91
 
-
 PING 192.168.55.91 (192.168.55.91) 56(84) bytes of data.
 
 --- 192.168.55.91 ping statistics ---
@@ -203,7 +187,6 @@ PING 192.168.55.91 (192.168.55.91) 56(84) bytes of data.
 **12. レジストリや他の Pod にアクセスしたい場合に備えて、default-deny ポリシーを削除しておくとよいでしょう。**
 ```
 student@cp: ̃/app2$ kubectl delete networkpolicies deny-default
-
 
 networkpolicy.networking.k8s.io "deny-default" deleted
 ```
