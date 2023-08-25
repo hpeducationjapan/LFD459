@@ -346,7 +346,7 @@ root@thirdpage-:/# apt-get update
 root@thirdpage-:/# apt-get install vim -y
 ```
 ```
-root@thirdpage-:/#vim /usr/share/nginx/html/index.html
+root@thirdpage-:/# vim /usr/share/nginx/html/index.html
 
 <!DOCTYPEhtml>
 <html>
