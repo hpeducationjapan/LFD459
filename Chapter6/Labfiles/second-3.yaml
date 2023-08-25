@@ -16,7 +16,7 @@ spec:
       allowPrivilegeEscalation: false
       capabilities:                       #<-- Add this and following line
         add: ["NET_ADMIN","SYS_TIME"]
-    volumeMounts:
+    volumeMounts:                         #<-- Add this and six following lines
     - name: mysql
       mountPath: /mysqlpassword
   volumes:
