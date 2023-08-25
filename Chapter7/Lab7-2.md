@@ -95,13 +95,13 @@ student@cp: ̃/app2$  kubectl -n multitenant get deploy mainapp -o yaml | \linke
 
 **8. Pod へのトラフィックを発生させ、GUI でトラフィックを観察します。**
 ```
-student@cp: ̃$ kubectl -n multitenant get svc
+student@cp: ̃/app2$ kubectl -n multitenant get svc
 
 NAME       TYPE       CLUSTER-IP     EXTERNAL-IP   PORT(S)        AGE
 shopping   NodePort   10.102.8.205   <none>        80:32518/TCP   4h54m
 ```
 ```
-student@cp: ̃$ curl 10.102.8.205
+student@cp: ̃/app2$ curl 10.102.8.205
 
 <!DOCTYPE html>
 <html>
@@ -115,12 +115,12 @@ student@cp: ̃$ curl 10.102.8.205
 
 **9. mainapp の Deployment をスケールアップします。トラフィックを発生させ、すべての Pod のメトリクスを取得します。**
 ```
-student@cp: ̃$ kubectl -n multitenant scale deploy mainapp --replicas=5
+student@cp: ̃/app2$ kubectl -n multitenant scale deploy mainapp --replicas=5
 
 deployment.apps/mainapp scaled
 ```
 ```
-student@cp: ̃$ curl 10.102.8.205   #Several times
+student@cp: ̃/app2$ curl 10.102.8.205   #Several times
 ```
 
 **10.  GUI で提供されるその他の情報の一部を紹介します。**
@@ -128,6 +128,11 @@ student@cp: ̃$ curl 10.102.8.205   #Several times
 ![Chap7-9](/uploads/ce29ed3519eb7614bc042dedfde995d9/Chap7-9.png)
 
 **11. Linkerd には Ingress コントローラーが付属していませんので、トラフィックを管理するために Ingress コントローラーをインストールする必要があります。Ingress コントローラーをインストールするため、Helm チャートを活用します。ハブを検索すると、多くのチャートが利用が可能であることがわかります。**
+
+ホームディレクトリに戻っておきます。  
+```
+student@cp: ̃/app2$ cd
+```
 ```
 student@cp: ̃$ helm search hub ingress
 
