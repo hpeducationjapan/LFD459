@@ -377,7 +377,7 @@ student@cp: ̃/app2$ kubectl edit ingress ingress-test
 
 **27. リモートシステムと同様に、ローカルで curl を使用して 2 番目のHost: 設定をテストします。<title> がデフォルトではないページを表示することを確認してください。どちらかのノードの IP を使用します。Linkerd GUI に新しいTO ラインが表示されるはずです。矢印のついた小さな青いボックスを選択すると、トラフィックが thirdpage に流れていることがわかります。**
 ```
-student@cp: ̃/app2$ curl -H "Host: thirdpage.org" http://10.128.0.7/
+student@cp: ̃/app2$ curl -H "Host: thirdpage.org" http://10.104.227.79
 
 <!DOCTYPE html>
 <html>
