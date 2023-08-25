@@ -6,7 +6,6 @@ Secret は、以前の演習で取り上げた ConfigMap と同様の方法で�
 ```
 student@cp: ̃/app2$ echo LFTr@1n | base64
 
-
 TEZUckAxbgo=
 ```
 
@@ -23,7 +22,6 @@ student@cp: ̃/app2$ vim secret.yaml
 ```
 student@cp: ̃/app2$ kubectl create -f secret.yaml
 
-
 secret/lfsecretcreated
 ```
 
@@ -39,12 +37,10 @@ student@cp: ̃/app2$ vim second.yaml
 ```
 student@cp: ̃/app2$ kubectl delete pod secondapp
 
-
 pod "secondapp" deleted
 ```
 ```
 student@cp: ̃/app2$ kubectl create -f second.yaml
-
 
 pod/secondapp created
 ```
@@ -52,7 +48,6 @@ pod/secondapp created
 **5. Pod が動作していることを確認し、パスワードが期待される場所にマウントされているかどうかを確認します。パスワードがクリアテキストでデコードされた状態で利用できることを確認します。**
 ```
 student@cp: ̃/app2$ kubectl get pod secondapp
-
 
 NAME        READY     STATUS    RESTARTS   AGE
 secondapp   1/1       Running   0          34s
@@ -64,7 +59,6 @@ student@cp: ̃/app2$ kubectl exec -ti secondapp -- /bin/sh
 **[コンテナ内]**
 ```
 / $ cat /mysqlpassword/password
-
 
 LFTr@1n
 ```
@@ -78,12 +72,10 @@ LFTr@1n
 ```
 /mysqlpassword $ ls
 
-
 password
 ```
 ```
 /mysqlpassword $ ls -al
-
 
 total 4
 drwxrwxrwt    3 root     root           100 May 19 16:06 .
