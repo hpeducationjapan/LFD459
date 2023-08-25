@@ -235,6 +235,9 @@ student@cp: ̃$ vim ingress.yaml
 student@cp: ̃$ kubectl create -f ingress.yaml
 
 ingress.networking.k8s.io/ingress-test created
+
+※Warning: annotation "kubernetes.io/ingress.class" is deprecated, please use 'spec.ingressClassName' instead
+が表示されるかもしれませんがそのまま進めてください。
 ```
 ```
 student@cp: ̃$ kubectl get ingress
