@@ -150,7 +150,7 @@ student@cp: ̃$ vim $HOME/app1/simpleapp.yaml
 
 ![Chap5-8](/uploads/aa5ebae2ab2fae35d8f1eb767343e8cc/Chap5-8.png)
 
-[simpleapp.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter5/Labfiles/simpleapp-4.yaml)
+[simpleapp.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter5/Labfiles/simpleapp-5.yaml)
 
 **14. Deployment を削除して再作成します。**
 ```
