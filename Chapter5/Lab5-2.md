@@ -123,7 +123,7 @@ student@cp: ̃$ kubectl create -f pvc.yaml
 persistentvolumeclaim/pvc-onecreated
 ```
 ```
-student@cp: ̃$kubectl get pvc
+student@cp: ̃$ kubectl get pvc
 
 
 NAME              STATUS    VOLUME           CAPACITY   ACCESS MODES   STORAGECLASS   AGE
