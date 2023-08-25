@@ -326,7 +326,7 @@ wget: can't open'index.html': Permission denied
 (c)	このエラーがパーミッションに関するものであることがわかるように、もう一度試してみます。ローカルに書き込むのではなく、標準出力であるダッシュ（-）に書き込みます。
 
 ```
- ̃$ wget -O - shopping.multitenant
+/ $ wget -O - shopping.multitenant
 
 Connecting to shopping.multitenant (10.103.211.64:80)writing to stdout
 <!DOCTYPE html>
