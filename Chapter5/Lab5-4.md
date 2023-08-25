@@ -18,7 +18,6 @@ student@cp: ̃/app1$ vim simple.py
 ```
 student@cp: ̃/app1$ sudo podman images |grep simple
 
-
 10.97.177.111:5000/simpleapp latest    fd6e141c3a2e  14 hours ago   925 MB
 localhost/simpleapp          latest    fd6e141c3a2e  14 hours ago   925 MB
 ```
@@ -26,7 +25,6 @@ localhost/simpleapp          latest    fd6e141c3a2e  14 hours ago   925 MB
 **3. 再度イメージを構築します。新しいコンテナとイメージが作成されます。成功したらベリファイを行います。ローカルイメージには、異なるイメージ ID と最新の作成時刻があるはずです。**
 ```
 student@cp: ̃/app1$ sudo podman build -t simpleapp .
-
 
 STEP 1: FROM python:2
 STEP 2: ADD simple.py /
@@ -38,7 +36,6 @@ STEP 4: COMMIT simpleapp
 ```
 student@cp: ̃/app1$ sudo podman images | grep simple
 
-
 localhost/simpleapp                  latest    fd46f4115ebc  43 seconds ago  925 MB
 10.97.177.111:5000/simpleapp         latest    fd6e141c3a2e  14 hours ago    925 MB
 ```
@@ -49,7 +46,6 @@ student@cp: ̃/app1$ sudo podman tag simpleapp $repo/simpleapp:v2
 ```
 ```
 student@cp: ̃/app1$ sudo podman push $repo/simpleapp:v2
-
 
 Getting image source signatures
 Copying blob 46829331b1e4 skipped: already exists
@@ -69,7 +65,6 @@ Copying config fd46f4115e doneWriting manifest to image destinationStoring signa
 ```
 student@cp: ̃/app1$ sudo podman images |grep simple
 
-
 10.97.177.111:5000/simpleapp         v2        fd46f4115ebc  3 minutes ago  925 MB
 localhost/simpleapp                  latest    fd46f4115ebc  3 minutes ago  925 MB
 10.97.177.111:5000/simpleapp         latest    fd6e141c3a2e  14 hours ago   925 MB
@@ -78,7 +73,6 @@ localhost/simpleapp                  latest    fd46f4115ebc  3 minutes ago  925 
 **6. ワーカーノード上で動作するターミナルに接続します。バージョンを尋ねずにイメージを引きます。これは、最新のイメージを引き、次にv2を引くと予想されます。デフォルトでは新しいバージョンのイメージを引かなかったことに注意してください。文字通り、最新のタグは最新のイメージと何の関係もありません。**
 ```
 student@worker: ̃$ sudo podman pull $repo/simpleapp
-
 
 Trying to pull 10.97.177.111:5000/simpleapp:latest...
 Getting image source signatures
@@ -98,7 +92,6 @@ fd6e141c3a2e2d663f56c0fa7a4d056f73f6d1f63da6e36b19d7ef006dd8fff6
 ```
 ```
 student@worker: ̃$ sudo podman pull $repo/simpleapp:v2
-
 
 Trying to pull 10.97.177.111:5000/simpleapp:v2...
 Getting image source signatures
@@ -125,10 +118,13 @@ student@cp: ̃/app1$ kubectl edit deployment try1
 
 ![Chap5-15](/uploads/37c1e4c36ce7b580429f2663b0d3ae48/Chap5-15.png)
 
+※editでエラーになる時は行頭のインデントがずれていないか確認してください。  
+
+<br>
+
 **8. 各 Pod が再作成され、新しいバージョンのイメージが使用されていることを確認します。古い ReplicaSet のスケールダウンを示すメッセージもあれば、新しいイメージを使用したスケールアップを示すメッセージもあることに注意してください。**
 ```
 student@cp: ̃/app1$ kubectl get events
-
 
 42mNormal    ScalingReplicaSet   Deployment   Scaled up replica set try1-7fdbb5d557 to 6
 32s         Normal    ScalingReplicaSet   Deployment   Scaled up replica set try1-7fd7459fc6 to 2
@@ -147,7 +143,6 @@ student@cp: ̃/app1$ kubectl get events
 ```
 student@cp: ̃/app1$ kubectl describe pod try1-895fccfb-ttqdn |grep Image
 
-
 Image:          10.105.119.236:5000/simpleapp:v2
 Image ID:       10.97.177.111:5000/simpleapp@sha256:c3848fd3b5cdf5f241ceb4aa7e96c5c2be9f09f23eea1afe946f8507f3fcbc29
 Image:          registry.k8s.io/goproxy:0.1
@@ -157,7 +152,6 @@ Image ID:       docker.io/library/goproxy@sha256:5334c7ad43048e3538775cb09aaf184
 **10. Deployment の更新履歴を表示します。**
 ```
 student@cp: ̃/app1$ kubectl rollout history deployment try1
-
 
 deployment.apps/try
 1REVISION  CHANGE-CAUSE
@@ -174,7 +168,6 @@ student@cp: ̃/app1$ kubectl rollout history deployment try1 --revision=2 > two.
 ```
 ```
 student@cp: ̃/app1:$ diff one.out two.out
-
 
 1c1
 < deployment.apps/try1 with revision #1
@@ -194,7 +187,6 @@ student@cp: ̃/app1:$ diff one.out two.out
 ```
 student@cp: ̃/app1$ kubectl rollout undo --dry-run=client deployment/try1
 
-
 deployment.apps/try1 Pod Template:
   Labels:        app=try1
   pod-template-hash=754bf9c75b
@@ -210,7 +202,6 @@ deployment.apps/try1 Pod Template:
 ```
 student@cp: ̃/app1$ kubectl get pods
 
-
 NAME                        READY     STATUS    RESTARTS   AGE
 nginx-6b58d9cdfd-9fnl4      1/1       Running   1          5d
 registry-795c6c8b8f-hl5wf   1/1       Running   2          5d
@@ -225,14 +216,12 @@ try1-594fbb5fc7-zfmz8       2/2       Running   0          2m
 ```
 student@cp: ̃/app1$ kubectl rollout undo deployment try1 --to-revision=1
 
-
 deployment.apps/try1 rolled back
 ```
 
 **15. Pod が終了して再作成されるまで、少し時間がかかることがあります。すべての Pod が再稼働するまで、チェックを続けてください。**
 ```
 student@cp: ̃/app1$ kubectl get pods
-
 
 NAME                        READY     STATUS        RESTARTS   AGE
 nginx-6b58d9cdfd-9fnl4      1/1       Running       1          5d
