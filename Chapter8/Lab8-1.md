@@ -251,18 +251,10 @@ E0415 15:45:17.086081       1 reflector.go:205] \
 ```
 student@cp: ̃$ sudo iptables-save |grep secondapp
 
--A KUBE-NODEPORTS -p tcp 
--m comment --comment "default/secondapp:" \
--m tcp --dport 32000 -j KUBE-MARK-MASQ
--A KUBE-NODEPORTS -p tcp 
--m comment --comment "default/secondapp:" \
--m tcp --dport 32000 -j KUBE-SVC-DAASHM5XQZF5XI3E
--A KUBE-SERVICES ! -s 192.168.0.0/16 -d 10.109.26.21/32 -p tcp \
--m comment --comment "default/secondapp: \
-    cluster IP" -m tcp --dport 80 -j KUBE-MARK-MASQ
--A KUBE-SERVICES -d 10.109.26.21/32 -p tcp -m comment --comment \
-"default/secondapp: cluster IP" -m tcp \
-    --dport 80 -j KUBE-SVC-DAASHM5XQZF5XI3E
+-A KUBE-NODEPORTS -p tcp -m comment --comment "default/secondapp:" -m tcp --dport 32000 -j KUBE-MARK-MASQ
+-A KUBE-NODEPORTS -p tcp -m comment --comment "default/secondapp:" -m tcp --dport 32000 -j KUBE-SVC-DAASHM5XQZF5XI3E
+-A KUBE-SERVICES ! -s 192.168.0.0/16 -d 10.109.26.21/32 -p tcp -m comment --comment "default/secondapp: cluster IP" -m tcp --dport 80 -j KUBE-MARK-MASQ
+-A KUBE-SERVICES -d 10.109.26.21/32 -p tcp -m comment --comment "default/secondapp: cluster IP" -m tcp --dport 80 -j KUBE-SVC-DAASHM5XQZF5XI3E
 <output_omitted>
 ```
 
