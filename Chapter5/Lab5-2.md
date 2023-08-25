@@ -40,7 +40,7 @@ student@worker: ̃$ sudo apt-get -y install nfs-common nfs-kernel-server
 
 **4. テストでは、2 番目のノードから showmount を使用してエクスポートされたディレクトリを確認することができます。**
 ```
-student@worker: ̃$ showmount -e cp #<-- Edit to be first node’s name or IP
+student@worker: ̃$ showmount -e setXX-cp   #<-- 自分のcpノード名
 
 
 Export list for cp:
