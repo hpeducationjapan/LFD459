@@ -274,7 +274,7 @@ try1-7865dcb948-stb2n       2/2       Running   0          1m
 **17. コンテナにマウントされた新しいボリューム内のファイルを表示します。ConfigMap 内に作成したデータと一致するはずです。ファイルには carriage-return がないため、次のプロンプトの前に表示されます。**
 ```
 student@cp: ̃$ kubectl exec -c simpleapp -it try1-7865dcb948-stb2n \
--- /bin/bash -c'cat /etc/cars/car.trim'
+-- /bin/bash -c 'cat /etc/cars/car.trim'
 
 Shelby student@cp:
 ```
