@@ -26,6 +26,10 @@ student@cp: ̃/app2$ export PATH=$PATH:/home/student/.linkerd2/bin
 ```
 ```
 student@cp: ̃/app2$ linkerd check --pre
+
+※Worningが出るかもしれませんが、最後
+Status check results are √
+であればそのまま進めてください。
 ```
 ```
 student@cp: ̃/app2$ linkerd install --crds | kubectl apply -f -
@@ -35,12 +39,20 @@ student@cp: ̃/app2$ linkerd install | kubectl apply -f -
 ```
 ```
 student@cp: ̃/app2$ linkerd check
+
+※Worningが出るかもしれませんが、最後
+Status check results are √
+であればそのまま進めてください。
 ```
 ```
 student@cp: ̃/app2$ linkerd viz install | kubectl apply -f -
 ```
 ```
 student@cp: ̃/app2$ linkerd viz check
+
+※Worningが出るかもしれませんが、最後
+Status check results are √
+であればそのまま進めてください。
 ```
 ```
 student@cp: ̃/app2$ linkerd viz dashboard &
