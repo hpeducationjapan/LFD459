@@ -15,8 +15,12 @@ ConfigMap がデータを取り込む方法には、リテラル値から、フ�
 <br>
 
 **1. 原色の情報を含む ConfigMap を作成します。ConfigMap に取り込むための一連のファイルを作成することにします。まず、primary というディレクトリを作成し、そこに 4 つのファイルを入れます。次に、ホームディレクトリに好きな色のファイルを作成します。**
+
+※ホームにいない場合は戻っておいてください
 ```
 student@cp: ̃/app1$ cd
+```
+```
 student@cp: ̃$ mkdir primary
 student@cp: ̃$ echo c > primary/cyan
 student@cp: ̃$ echo m > primary/magenta
@@ -34,7 +38,6 @@ student@cp: ̃$ kubectl create configmap colors \
 --from-file=./favorite \
 --from-file=./primary/
 
-
 configmap/colors created
 ```
 
@@ -42,13 +45,11 @@ configmap/colors created
 ```
 student@cp: ̃$ kubectl get configmap colors
 
-
 NAME      DATA      AGE
 colors    6         11s
 ```
 ```
 student@cp: ̃$ kubectl get configmap colors -o yaml
-
 
 apiVersion: v1
 data:
@@ -81,12 +82,10 @@ student@cp: ̃$ vim $HOME/app1/simpleapp.yaml
 ```
 student@cp-lab-7xtx: ̃$ kubectl delete deployment try1
 
-
 deployment.apps "try1" deleted
 ```
 ```
 student@cp-lab-7xtx: ̃$ kubectl create -f $HOME/app1/simpleapp.yaml
-
 
 deployment.apps/try1 created
 ```
@@ -95,13 +94,11 @@ deployment.apps/try1 created
 ```
 student@cp: ̃$ kubectl get pod
 
-
 <output_omitted>
 ```
 ```
 student@cp: ̃$ kubectl exec -c simpleapp -it try1-5db9bc6f85-whxbf \
 -- /bin/bash -c'echo $ilike'
-
 
 blue
 ```
@@ -118,18 +115,15 @@ student@cp: ̃$ vim $HOME/app1/simpleapp.yaml
 ```
 student@cp: ̃$ kubectl delete deployment try1
 
-
 deployment.apps "try1" deleted
 ```
 ```
 student@cp: ̃$ kubectl create -f $HOME/app1/simpleapp.yaml
 
-
 deployment.apps/try1 created
 ```
 ```
 student@cp: ̃$ kubectl get pods
-
 
 NAME                         READY  STATUS        RESTARTS   AGE
 nginx-6b58d9cdfd-9fnl4       1/1    Running       1          23h
@@ -145,7 +139,6 @@ try1-d4fbf76fd-xtfd4         1/2    Running       0          40s
 **9. Pod のtry1 コンテナ内の設定を表示します。以下の出力は、数カ所で切り捨てられています。コンテナ名を省略して挙動を観察します。また、最初にコンテナにログインするのではなく、すべての環境変数を確認するためにコマンドを実行します。**
 ```
 student@cp: ̃$ kubectl exec -it try1-d4fbf76fd-46pkb -- /bin/bash -c'env'
-
 
 Defaulting container name to simpleapp.
 Use'kubectl describe pod/try1-d4fbf76fd-46pkb -n default'to see all of the containers in this pod.
@@ -185,14 +178,12 @@ student@cp: ̃$ vim car-map.yaml
 ```
 student@cp: ̃$ kubectl create -f car-map.yaml
 
-
 configmap/fast-car created
 ```
 
 **11. 取り込まれたデータを表示し、作成されたファイルと同じように出力されることに注意してください。**
 ```
 student@cp: ̃$ kubectl get configmap fast-car -o yaml
-
 
 apiVersion: v1
 data:
@@ -218,12 +209,10 @@ student@cp: ̃$ vim $HOME/app1/simpleapp.yaml
 ```
 student@cp: ̃$ kubectl delete deployment try1
 
-
 deployment.apps"try1" deleted
 ```
 ```
 student@cp: ̃$kubectl create -f $HOME/app1/simpleapp.yaml
-
 
 deployment.apps/try1 created
 ```
@@ -231,7 +220,6 @@ deployment.apps/try1 created
 **14. Deployment が実行されていることを確認します。コンテナ内の /tmp/healthy ファイルの作成をまだ自動化していないため、for ループを使用してファイルを作成するまで AVAILABLE カウントがゼロのままであることに注意してください。次のステップでこれを改善します。**
 ```
 student@cp: ̃$ kubectl get deployment
-
 
 NAME        READY   UP-TO-DATE   AVAILABLE   AGE
 nginx       1/1     1            1           1d
@@ -242,7 +230,6 @@ try1        0/6     6            0           39s
 **15. ここまででヘルスチェックはコマンド実行の成功を確認していました。既存のreadinessProbe のコマンドを編集して、マウントされた ConfigMap ファイルの存在を確認し、Deployment を再作成することにします。1 分後には、Deployment のそれぞれのPod に対して両方のコンテナが利用可能になるはずです。必ず、goproxy セクションではなく、simpleapp セクションを編集してください。**
 ```
 student@cp: ̃$ kubectl delete deployment try1
-
 
 deployment.apps "try1" deleted
 ```
@@ -257,14 +244,12 @@ student@cp: ̃$ vim $HOME/app1/simpleapp.yaml
 ```
 student@cp: ̃$ kubectl create -f $HOME/app1/simpleapp.yaml
 
-
 deployment.apps/try1 created
 ```
 
 **16. 約 1 分待って、Deployment と Pod を表示します。6 つのレプリカがすべて実行され、2/2 のコンテナが内部で準備完了状態にあることが報告されているはずです。**
 ```
 student@cp: ̃$ kubectl get deployment
-
 
 NAME       READY   UP-TO-DATE   AVAILABLE   AGE
 nginx      1/1     1            1           1d
@@ -273,7 +258,6 @@ try1       6/6     6            6           1m
 ```
 ```
 student@cp: ̃$ kubectl get pods
-
 
 NAME                        READY     STATUS    RESTARTS   AGE
 nginx-6b58d9cdfd-9fnl4      1/1       Running   1          1d
@@ -290,7 +274,6 @@ try1-7865dcb948-stb2n       2/2       Running   0          1m
 ```
 student@cp: ̃$ kubectl exec -c simpleapp -it try1-7865dcb948-stb2n \
 -- /bin/bash -c'cat /etc/cars/car.trim'
-
 
 Shelby student@cp:
 ```
