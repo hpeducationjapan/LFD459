@@ -8,7 +8,6 @@
 ```
 student@cp: ̃$ kubectl get svc
 
-
 NAME         TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
 kubernetes   ClusterIP   10.96.0.1        <none>        443/TCP        8d
 nginx        ClusterIP   10.108.95.67     <none>        443/TCP        8d
@@ -29,7 +28,6 @@ student@cp: ̃/app2$ cat oldservice.yaml
 ```
 student@cp: ̃/app2$ kubectl delete svc secondapp
 
-
 service "secondapp" deleted
 ```
 
@@ -45,12 +43,10 @@ student@cp: ̃/app2$ vim newservice.yaml
 ```
 student@cp: ̃/app2$ kubectl create -f newservice.yaml
 
-
 service/secondapp created
 ```
 ```
 student@cp: ̃/app2$ kubectl get svc
-
 
 NAME         TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)      AGE
 kubernetes   ClusterIP   10.96.0.1        <none>        443/TCP      8d
@@ -62,7 +58,6 @@ secondapp    ClusterIP   10.98.148.52     <none>        80/TCP       14s
 **4. アクセスできるかをテストします。デフォルトのウェルカムページが再び表示されることを確認してください。**
 ```
 student@cp: ̃/app2$ curl http://10.98.148.52
-
 
 <!DOCTYPE html>
 <html>
@@ -84,7 +79,6 @@ student@cp: ̃/app2$ kubectl create deployment newserver --image=httpd
 ```
 student@cp: ̃/app2$ curl http://10.98.148.52
 
-
 <html><body><h1>It works!</h1></body></html>
 ```
 
@@ -102,7 +96,6 @@ student@cp: ̃/app2$ vim newservice.yaml
 ```
 student@cp: ̃/app2$ kubectl delete svc secondapp ; kubectl create  -f newservice.yaml
 
-
 service "secondapp" deleted
 service/secondapp created
 ```
@@ -110,7 +103,6 @@ service/secondapp created
 **11. Service の新しい ClusterIP とポートを見つけます。**
 ```
 student@cp: ̃/app2$ kubectl get svc
-
 
 NAME         TYPE         CLUSTER-IP     EXTERNAL-IP   PORT(S)        AGE
 kubernetes   ClusterIP    10.96.0.1      <none>        443/TCP        8d
@@ -121,7 +113,6 @@ secondapp    NodePort     10.109.134.221 <none>        80:32000/TCP   4s
 **12. secondapp Service 用の新しい ClusterIP を使用して、低いポート番号をテストします。**
 ```
 student@cp: ̃/app2$ curl 10.109.134.221
-
 
 <!DOCTYPE html>
 <html>
@@ -135,12 +126,10 @@ student@cp: ̃/app2$ curl 10.109.134.221
 ```
 student@cp: ̃/app2$ curl ifconfig.io
 
-
 35.184.219.5
 ```
 ```
 user@laptop: ̃/Desktop$ curl http://35.184.219.5:32000
-
 
 <!DOCTYPE html>
 <html>
@@ -162,7 +151,6 @@ student@cp: ̃/app2$ vim newservice.yaml
 ```
 student@cp: ̃/app2$ kubectl delete svc secondapp ; kubectl create -f newservice.yaml
 
-
 service"secondapp" deleted
 service/secondapp created
 ```
@@ -170,7 +158,6 @@ service/secondapp created
 **15. クラウドプロバイダーがロードバランサーを提供するように設定されていないため、External-IP は保留（pending）状態のままです。VirtualBox で使用した場合、いくつかの問題が検出されています。**
 ```
 student@cp: ̃/app2$ kubectl get svc
-
 
 NAME         TYPE           CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
 kubernetes   ClusterIP      10.96.0.1        <none>        443/TCP        8d
@@ -182,7 +169,6 @@ secondapp    LoadBalancer   10.109.26.21     <pending>     80:32000/TCP   4s
 **16. ローカルとリモートのノードから再度テストしてください。IP アドレスとポートは、環境によって下記の例とは異なるでしょう。**
 ```
 serewic@laptop: ̃/Desktop$ curl http://35.184.219.5:32000
-
 
 <!DOCTYPE html>
 <html>
@@ -204,7 +190,6 @@ student@cp: ̃/app2$ kubectl exec -it secondapp -c busy -- sh
 ```
 / $ nslookup secondapp
 
-
 Server:         10.96.0.10
 Address:        10.96.0.10:53
 Name:        secondapp.default.svc.cluster.local
@@ -218,7 +203,6 @@ Address: 10.96.214.133
 ```
 / $ nslookup registry
 
-
 Server:         10.96.0.10
 Address:        10.96.0.10:53
 Name:        registry.default.svc.cluster.local
@@ -230,7 +214,6 @@ Address: 10.110.95.21
 ```
 / $ nslookup 10.96.0.10
 
-
 Server:         10.96.0.10
 Address:        10.96.0.10:5310.0.96.10.in-addr.arpa        name = kube-dns.kube-system.svc.cluster.local
 ```
@@ -239,7 +222,6 @@ Address:        10.96.0.10:5310.0.96.10.in-addr.arpa        name = kube-dns.kube
 
 ```
 / $ nslookup kube-dns
-
 
 Server:10.96.0.10
 Address:        10.96.0.10:53
@@ -251,8 +233,7 @@ Address:        10.96.0.10:53
 *** Can't find kube-dns.c.endless-station-188822.internal: No answer
 ```
 ```
-/$ nslookup kube-dns.kube-system.svc.cluster.local
-
+/ $ nslookup kube-dns.kube-system.svc.cluster.local
 
 Server:10.96.0.10
 Address:        10.96.0.10:53
@@ -273,18 +254,15 @@ Name:        kube-dns.kube-system.svc.cluster.localAddress: 10.96.0.10
 ```
 student@cp: ̃/app2$ kubectl create ns multitenant
 
-
 namespace/multitenant created
 ```
 ```
 student@cp: ̃/app2$ kubectl -n multitenant create deployment mainapp --image=nginx
 
-
 deployment.apps/mainappcreated
 ```
 ```
-student@cp: ̃/app2$kubectl -n multitenant expose deployment mainapp --name=shopping \--type=NodePort --port=80
-
+student@cp: ̃/app2$ kubectl -n multitenant expose deployment mainapp --name=shopping \--type=NodePort --port=80
 
 service/shopping exposed
 ```
@@ -302,7 +280,6 @@ student@cp: ̃/app2$ kubectl  exec -it secondapp -c busy -- sh
 ```
 / $ nslookup shopping
 
-
 Server:         10.96.0.10
 Address:        10.96.0.10:53
 
@@ -314,7 +291,6 @@ Address:        10.96.0.10:53
 ```
 / $ nslookup shopping.multitenant
 
-
 Server:         10.96.0.10
 Address:        10.96.0.10:53
 ** server can't find shopping.multitenant: NXDOMAIN
@@ -323,7 +299,6 @@ Address:        10.96.0.10:53
 ```
 ```
 / $ nslookup shopping.multitenant.svc.cluster.local
-
 
 Server:         10.96.0.10
 Address:        10.96.0.10:53
@@ -339,21 +314,19 @@ Name:        shopping.multitenant.svc.cluster.localAddress: 10.101.4.142
 ```
 / $ wget shopping
 
-
 wget: bad address'shopping'
 ```
 ```
 / $ wget shopping.multitenant
 
-
-Connecting to shopping.multitenant (10.101.4.142:80)wget: can't open'index.html': Permission denied
+Connecting to shopping.multitenant (10.101.4.142:80)
+wget: can't open'index.html': Permission denied
 ```
 
 (c)	このエラーがパーミッションに関するものであることがわかるように、もう一度試してみます。ローカルに書き込むのではなく、標準出力であるダッシュ（-）に書き込みます。
 
 ```
- ̃$ wget -O - shopping.multitenantV2023
-
+ ̃$ wget -O - shopping.multitenant
 
 Connecting to shopping.multitenant (10.103.211.64:80)writing to stdout
 <!DOCTYPE html>
