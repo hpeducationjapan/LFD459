@@ -12,7 +12,6 @@ student@cp/app2: ̃$ cd
 ```
 student@cp: ̃$ kubectl get pods secondapp
 
-
 NAME                        READY     STATUS      RESTARTS   AGE
 secondapp                   2/2       Running     49         2d
 ```
@@ -21,7 +20,6 @@ secondapp                   2/2       Running     49         2d
 busy とwebserver の両方が Running と出力されるはずです。webserver の Restart Count は 0、busy の Restart Count は49 であることに注意してください。この場合、Pod は 49 時間稼働しているため、このような状態になることが予想されます。**
 ```
 student@cp: ̃$ kubectl describe pod secondapp
-
 
 Name:         secondapp
 Namespace:    default
@@ -82,7 +80,6 @@ Normal  Started  34m (x50 over 2d)  kubelet, worker-wdrq  Startedcontainer
 ```
 student@cp: ̃$ kubectl logs secondapp webserver
 
-
 192.168.55.0 - - [13/Apr/2018:21:18:13 +0000] "GET / HTTP/1.1" 200612 "-" "curl/7.47.0" "-"
 192.168.55.0 - - [13/Apr/2018:21:20:35 +0000] "GET / HTTP/1.1" 200612 "-" "curl/7.53.1" "-"
 127.0.0.1 - - [13/Apr/2018:21:25:29 +0000] "GET" 400 174 "-" "-" "-"
@@ -92,8 +89,7 @@ student@cp: ̃$ kubectl logs secondapp webserver
 ```
 student@cp: ̃$ kubectl logs secondapp busy
 
-
-busystudent@cp: ̃$
+student@cp: ̃$
 ```
 
 **6. コンテナが DNS を使用し、外部と通信できることを確認します。secondapp の UID をまだ UID 2000 に制限していることを忘れないでください。これにより、一部のコマンドの実行が妨げられる可能性があります。また、アプリケーションが期待したタスクを完了できないなどのエラーも発生する可能性があります。**
@@ -105,8 +101,6 @@ student@cp: ̃$ kubectl exec  -it  secondapp -c busy -- sh
 ```
 / $ nslookup www.linuxfoundation.org
 
-
-/$ nslookup www.linuxfoundation.org
 Server:10.96.0.10
 Address:        10.96.0.10:53
 
@@ -117,8 +111,7 @@ Address: 23.185.0.2
 *** Can't find www.linuxfoundation.org: No answer
 ```
 ```
-/$ cat /etc/resolv.conf
-
+/ $ cat /etc/resolv.conf
 
 nameserver10.96.0.10
 search default.svc.cluster.local svc.cluster.local
@@ -131,14 +124,12 @@ loptions ndots:5
 ```
 / $ nc www.linux.com 25
 
-
 25ˆCpunt!
 ```
 
 **8. 問題を名前解決に絞り込むために、IP アドレスを使用してテストします。この場合、使用する IP は、Google の DNS サーバーでよく知られている IP です。次の例は、インターネットの名前解決は機能しているが、UID の問題で index.htmlファイルへのアクセスができないことを示しています。**
 ```
 / $ wget http://www.linux.com/
-
 
 Connecting to www.linux.com (151.101.45.5:80)
 Connecting to www.linux.com (151.101.45.5:443)
@@ -156,7 +147,6 @@ wget: can't open'index.html': Permission denied
 ```
 student@cp: ̃$ kubectl get svc
 
-
 NAME         TYPE           CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
 kubernetes   ClusterIP      10.96.0.1        <none>        443/TCP        10d
 nginx        ClusterIP      10.108.95.67     <none>        443/TCP        10
@@ -166,7 +156,6 @@ thirdpage    NodePort       10.109.250.78    <none>        80:31230/TCP   1h
 ```
 ```
 student@cp: ̃$ kubectl get svc secondapp -o yaml
-
 
 <output_omitted>
   clusterIP: 10.109.26.21
@@ -186,7 +175,6 @@ student@cp: ̃$ kubectl get svc secondapp -o yaml
 ```
 student@cp: ̃$ kubectl get ep
 
-
 NAME         ENDPOINTS            AGE
 kubernetes   10.128.0.3:6443      10d
 nginx        192.168.55.68:443    10d
@@ -196,7 +184,6 @@ thirdpage    192.168.241.57:80    1h
 ```
 ```
 student@cp: ̃$ kubectl get ep secondapp -o yaml
-
 
 apiVersion: v1
 kind: Endpoints
@@ -209,9 +196,8 @@ metadata:
 ```
 student@cp: ̃$ ps -elf |grep kube-proxy
 
-
-<output_omitted
->4 S root      2652  2621  0  80   0 - 186908 -     15:23 ?        00:00:03
+<output_omitted>
+4 S root      2652  2621  0  80   0 - 186908 -     15:23 ?        00:00:03
 /usr/local/bin/kube-proxy 
 --config=/var/lib/kube-proxy/config.conf --hostname-override=cp
 0 S student  31656  9707  0  80   0 -  3715 pipe_w 19:02 pts/0    00:00:00 grep --color=auto
@@ -219,7 +205,6 @@ kube-proxy
 ```
 ```
 student@cp: ̃$ journalctl -a | grep proxy
-
 
 Apr 15 15:44:43 worker-nzjr audit[742]: AVC apparmor="STATUS"
  operation="profile_load" profile="unconfined" \
@@ -243,13 +228,13 @@ student@cp: ̃$ kubectl -n kube-system get pod
 ```
 student@cp: ̃$ kubectl -n kube-system logs kube-proxy-fsdfr
 
-
 I040517:28:37.091224       1 feature_gate.go:190] feature gates: map[]
 W0405 17:28:37.100565       1 server_others.go:289] Flag proxy-mode=""
 unknown, assuming iptables proxy
 I0405 17:28:37.101846       1 server_others.go:138] Using iptables Proxier.
 I0405 17:28:37.121601       1 server_others.go:171] Tearing downinactive rules.
 <output_omitted>
+
 E0415 15:45:17.086081       1 reflector.go:205] \
   k8s.io/kubernetes/pkg/client/informers/informers_generated/
   internalversion/factory.go:85: \
@@ -265,7 +250,6 @@ E0415 15:45:17.086081       1 reflector.go:205] \
 **13. プロキシが問題の Service に対して期待されるルールを作成していることを確認します。Service に使用されている宛先ポート（この例では 32000）を確認します。**
 ```
 student@cp: ̃$ sudo iptables-save |grep secondapp
-
 
 -A KUBE-NODEPORTS -p tcp 
 -m comment --comment "default/secondapp:" \
@@ -285,7 +269,6 @@ student@cp: ̃$ sudo iptables-save |grep secondapp
 **14. iptables がターゲットにしているポートを確認することでプロキシが機能していることを確認します。もし失敗した場合は、2 つ目のターミナルを開き、リクエストを行ったときのプロキシログをそのまま表示します。**
 ```
 student@cp: ̃$ curl localhost:32000
-
 
 <!DOCTYPE html>
 <html>
