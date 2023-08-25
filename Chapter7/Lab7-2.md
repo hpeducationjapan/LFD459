@@ -10,7 +10,7 @@ Linkerd の最新バージョンは、いくつかの問題がある可能性が
 コマンドによっては、様々な Pod をスピンアップするのに時間がかかるものがあります。
 
 ```
-student@cp: ̃/app2$curl -sL run.linkerd.io/install > setup.sh
+student@cp: ̃/app2$ curl -sL run.linkerd.io/install > setup.sh
 ```
 ```
 student@cp: ̃/app2$ vim setup.sh
@@ -64,7 +64,6 @@ student@cp: ̃/app2$ kubectl edit svc web -n linkerd-viz
 ```
 student@cp: ̃/app2$ curl ifconfig.io
 
-
 104.197.159.20
 ```
 
@@ -77,7 +76,6 @@ student@cp: ̃/app2$ curl ifconfig.io
 ```
 student@cp: ̃/app2$  kubectl -n multitenant get deploy mainapp -o yaml | \linkerd inject - | kubectl apply -f -
 
-
 <output_omitted>
 ```
 
@@ -87,13 +85,11 @@ student@cp: ̃/app2$  kubectl -n multitenant get deploy mainapp -o yaml | \linke
 ```
 student@cp: ̃$ kubectl -n multitenant get svc
 
-
 NAME       TYPE       CLUSTER-IP     EXTERNAL-IP   PORT(S)        AGE
 shopping   NodePort   10.102.8.205   <none>        80:32518/TCP   4h54m
 ```
 ```
 student@cp: ̃$ curl 10.102.8.205
-
 
 <!DOCTYPE html>
 <html>
@@ -109,7 +105,6 @@ student@cp: ̃$ curl 10.102.8.205
 ```
 student@cp: ̃$ kubectl -n multitenant scale deploy mainapp --replicas=5
 
-
 deployment.apps/mainapp scaled
 ```
 ```
@@ -123,7 +118,6 @@ student@cp: ̃$ curl 10.102.8.205   #Several times
 **11. Linkerd には Ingress コントローラーが付属していませんので、トラフィックを管理するために Ingress コントローラーをインストールする必要があります。Ingress コントローラーをインストールするため、Helm チャートを活用します。ハブを検索すると、多くのチャートが利用が可能であることがわかります。**
 ```
 student@cp: ̃$ helm search hub ingress
-
 
 URL                                                       CHART VERSIONAPP VERSION               DESCRIPTION
 https://artifacthub.io/packages/helm/k8s-as-hel...        1.0.2v1.0.0                    Helm Chart representing a single Ingress Kubern...
@@ -139,12 +133,10 @@ https://artifacthub.io/packages/helm/nginx/ngin...        0.9.2
 ```
 student@cp: ̃$ helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
 
-
 "ingress-nginx" has been added to your repositories
 ```
 ```
 student@cp: ̃$ helm repo update
-
 
 Hang tight while we grab the latest from your chart repositories......
 Successfully got an update from the "ingress-nginx" chart 
@@ -161,7 +153,6 @@ student@cp: ̃$ cd ingress-nginx
 ```
 student@cp: ̃/ingress-nginx$ ls
 
-
 CHANGELOG.mdChart.yaml  OWNERS  README.md  ci  templates  values.yaml
 ```
 ```
@@ -174,7 +165,6 @@ student@cp: ̃/ingress-nginx$vim values.yaml
 **14. 次に、チャートを使ってコントローラーをインストールします。ドット (.) を使ってカレントディレクトリを検索していることに注意してください。**
 ```
 student@cp: ̃/ingress-nginx$ helm install myingress .
-
 
 NAME: myingress
 LAST DEPLOYED: Wed May 19 22:24:27 2021
@@ -195,19 +185,16 @@ An example Ingress that makes use of the controller:
 ```
 student@cp: ̃$ kubectl get ingress --all-namespaces
 
-
 No resources found
 ```
 ```
 student@cp: ̃$ kubectl --namespace default get services -o wide -w myingress-ingress-nginx-controller
-
 
 NAME                                 TYPE           CLUSTER-IP      EXTERNAL-IPPORT(S)                    AGE   SELECTOR
 myingress-ingress-nginx-controller   LoadBalancer   10.104.227.79   <pending>80:32558/TCP,443:30219/TCP   47s   app.kubernetes.io/component=controller,app.kubernetes.io/instance=myingress,app.kubernetes.io/name=ingress-nginx
 ```
 ```
 student@cp: ̃$ kubectl get pod --all-namespaces |grep nginx
-
 
 default      myingress-ingress-nginx-controller-mrqt5    1/1     Running   0      20s
 default      myingress-ingress-nginx-controller-pkdxm    1/1     Running   0      62s
@@ -228,12 +215,10 @@ student@cp: ̃$ vim ingress.yaml
 ```
 student@cp: ̃$ kubectl create -f ingress.yaml
 
-
 ingress.networking.k8s.io/ingress-test created
 ```
 ```
 student@cp: ̃$ kubectl get ingress
-
 
 NAME           CLASS    HOSTS             ADDRESS   PORTS   AGE
 ingress-test   <none>   www.example.com             80      5s
@@ -241,13 +226,11 @@ ingress-test   <none>   www.example.com             80      5s
 ```
 student@cp: ̃$ kubectl get pod -o wide |grep myingress
 
-
 myingress-ingress-nginx-controller-mrqt5   1/1     Running   0          8m9s    192.168.219.118cp   <none>           <none>
 myingress-ingress-nginx-controller-pkdxm   1/1     Running   0          8m9s    192.168.219.118cp   <none>           <none>
 ```
 ```
 student@cp: ̃/ingress-nginx$ curl 192.168.219.118
-
 
 <html>
 <head>
@@ -263,13 +246,11 @@ student@cp: ̃/ingress-nginx$ curl 192.168.219.118
 ```
 student@cp: ̃/ingress-nginx$ kubectl get svc |grep ingress
 
-
 myingress-ingress-nginx-controller             LoadBalancer   10.104.227.79    <pending>80:32558/TCP,443:30219/TCP   10m
 myingress-ingress-nginx-controller-admission   ClusterIP      10.97.132.127    <none>443/TCP                      10m
 ```
 ```
 student@cp: ̃/ingress-nginx$ curl 10.104.227.79
-
 
 <html>
 <head><title>404Not Found</title></head>
@@ -284,7 +265,6 @@ student@cp: ̃/ingress-nginx$ curl 10.104.227.79
 ```
 student@cp: ̃/ingress-nginx$ curl -H "Host: www.example.com" http://10.104.227.79
 
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -296,7 +276,6 @@ student@cp: ̃/ingress-nginx$ curl -H "Host: www.example.com" http://10.104.227.
 **20. Linkerd 用の ingress pods に Annotation を追加することができます。いくつか警告が出ますが、コマンドは動作します。**
 ```
 student@cp: ̃/ingress-nginx$ kubectl get ds myingress-ingress-nginx-controller -o yaml  | \linkerd inject --ingress - | kubectl apply -f -
-
 
 daemonset "myingress-ingress-nginx-controller" injected
 
@@ -316,7 +295,6 @@ daemonset.apps/myingress-ingress-nginx-controller configured
 ```
 student@cp: ̃/app2$ kubectl create deployment thirdpage --image=nginx
 
-
 deployment.apps "thirdpage" created
 ```
 
@@ -328,7 +306,6 @@ student@cp: ̃/app2$ kubectl label pod thirdpage-<tab> example=third
 **24. 新しいサーバーを NodePort として公開します。**
 ```
 student@cp: ̃/app2$ kubectl expose deployment thirdpage --port=80 --type=NodePort
-
 
 service/thirdpage exposed
 ```
@@ -348,7 +325,6 @@ root@thirdpage-:/# apt-get install vim -y
 ```
 ```
 root@thirdpage-:/#vim /usr/share/nginx/html/index.html
-
 
 <!DOCTYPEhtml>
 <html>
@@ -381,7 +357,6 @@ student@cp: ̃/app2$ kubectl edit ingress ingress-test
 ```
 student@cp: ̃/app2$ curl -H "Host: thirdpage.org" http://10.128.0.7/
 
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -397,13 +372,4 @@ student@cp: ̃/app2$ curl -H "Host: thirdpage.org" http://10.128.0.7/
 
 <br>
 [Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter7/Lab7-3.md)
-
-
-
-
-
-
-
-
-
 
