@@ -98,7 +98,7 @@ student@cp: ̃$ kubectl get pod
 ```
 ```
 student@cp: ̃$ kubectl exec -c simpleapp -it try1-5db9bc6f85-whxbf \
--- /bin/bash -c'echo $ilike'
+-- /bin/bash -c 'echo $ilike'
 
 blue
 ```
