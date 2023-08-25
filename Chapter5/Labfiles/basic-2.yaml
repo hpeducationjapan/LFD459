@@ -1,5 +1,3 @@
-check 
-
 apiVersion: v1
 kind: Pod
 metadata:
@@ -11,6 +9,9 @@ spec:
     - name: weblog-pv-storage
       persistentVolumeClaim:
         claimName: weblog-pv-claim
+    - name: log-config                #<-- This and two lines following
+      configMap:
+        name: fluentd-config          # Must match existing configMap
   containers:
   - name: webcont
     image: nginx
@@ -20,8 +21,12 @@ spec:
       - mountPath: "/var/log/nginx/"
         name: weblog-pv-storage       # Must match volume name above
   - name: fdlogger
-    image: fluent/fluentd
+    image: fluentd
+    env:                              #<-- This and two lines following
+    - name: FLUENTD_OPT
+      value: -c /etc/fluentd-config/fluentd.conf
     volumeMounts:                     #<-- Add three lines, same depth as image:
       - mountPath: "/var/log"
         name: weblog-pv-storage       # Must match volume name above
-
+      - name: log-config              #<-- This and next line
+        mountPath: "/etc/fluentd-config"
