@@ -204,7 +204,7 @@ student@cp: ̃$ ps -elf |grep kube-proxy
 kube-proxy
 ```
 ```
-student@cp: ̃$ journalctl -a | grep proxy
+student@cp: ̃$ sudo journalctl -a | grep proxy
 
 Apr 15 15:44:43 worker-nzjr audit[742]: AVC apparmor="STATUS"
  operation="profile_load" profile="unconfined" \
