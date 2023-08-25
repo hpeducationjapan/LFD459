@@ -25,19 +25,16 @@ student@cp: ̃/app2$ vim second.yaml
 ```
 student@cp: ̃/app2$ kubectl create -f second.yaml
 
-
 pod/secondapp created
 ```
 ```
 student@cp: ̃/app2$ kubectl get  pod secondapp
-
 
 NAME        READY     STATUS    RESTARTS   AGE
 secondapp   1/1       Running   0          21s
 ```
 ```
 student@cp: ̃/app2$ kubectl get pod secondapp -o yaml
-
 
 apiVersion: v1
 kind: Pod
@@ -60,7 +57,6 @@ student@cp: ̃/app2$ kubectl exec -it secondapp -- sh
 ```
 / $ ps aux
 
-
 PID   USER       TIME   COMMAND
 1     2000       0:00   sleep 3600
 8     2000       0:00   sh
@@ -72,7 +68,6 @@ PID   USER       TIME   COMMAND
 **[コンテナ内]**
 ```
 / $ grep Cap /proc/1/status
-
 
 CapInh:        00000000000005fb
 CapPrm:        0000000000000000
@@ -90,7 +85,6 @@ CapAmb:        0000000000000000
 ```
 student@cp: ̃/app2$ capsh --decode=00000000000005fb
 
-
 0x00000000000005fb=cap_chown,cap_dac_override,cap_fowner,cap_fsetid,cap_kill,cap_setgid,cap_setuid,cap_setpcap,cap_net_bind_service
 ```
 
@@ -99,11 +93,10 @@ Pod が完全に終了し、その後の Pod を作成できるようになる�
 ```
 student@cp: ̃/app2$ kubectl delete pod secondapp
 
-
 "secondapp" deleted
 ```
 ```
-student@cp: ̃/app2$vim second.yaml
+student@cp: ̃/app2$ vim second.yaml
 ```
 
 ![Chap6-2](/uploads/99f6f00c6106fac4dfef53fbbce1ffb7/Chap6-2.png)
@@ -114,16 +107,14 @@ student@cp: ̃/app2$vim second.yaml
 ```
 student@cp: ̃/app2$ kubectl create -f second.yaml
 
-
 pod/secondappcreated
 ```
 ```
-student@cp: ̃/app2$kubectl exec -it secondapp -- sh
+student@cp: ̃/app2$ kubectl exec -it secondapp -- sh
 ```
 **[コンテナ内]**
 ```
 /$ grep Cap /proc/1/status
-
 
 CapInh:        00000000020015fb
 CapPrm:        0000000000000000
@@ -141,7 +132,6 @@ CapAmb:        0000000000000000
 **9. 出力をもう一度デコードします。インスタンスには 16 個のカンマ区切りのケーパビリティが表示されていることに注意してください。cap_net_admin が cap_sys_time と同様に表示されています。**
 ```
 student@cp: ̃/app2$ capsh --decode=00000000020015fb
-
 
 0x00000000020015fb=cap_chown,cap_dac_override,cap_fowner,cap_fsetid,cap_kill,cap_setgid,cap_setuid,cap_setpcap,cap_net_bind_service,cap_net_admin,cap_sys_timeV2023-02-28© Copyright the Linux Foundation 2023. All rights reserved.
 ```
