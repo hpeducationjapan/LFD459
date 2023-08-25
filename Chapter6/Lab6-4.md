@@ -21,7 +21,6 @@ student@cp: ̃/app2$ vim allclosed.yaml
 ```
 student@cp: ̃/app2$ kubectl delete pod secondapp
 
-
 pod "secondapp" deleted
 ```
 ```
@@ -36,12 +35,10 @@ student@cp: ̃/app2$ vim second.yaml
 ```
 student@cp: ̃/app2$ kubectl create -f second.yaml
 
-
 pod/secondapp created
 ```
 ```
 student@cp: ̃/app2$ kubectl get pods
-
 
 NAME                       READY  STATUS            RESTARTS   AGE
 nginx-6b58d9cdfd-9fnl4     1/1    Running           1          2d
@@ -53,7 +50,6 @@ secondapp                  1/2    CrashLoopBackOff  1          13s
 **4. 障害に至るまでの出来事を詳しく見てみましょう。イメージはプルされ、コンテナは開始されました。しかし、コンテナの実行で失敗しました。**
 ```
 student@cp: ̃/app2$ kubectl get event
-
 
 <output_omitted>
 25s         Normal    Scheduled   Pod    Successfully assigned default/secondapp to cp
@@ -78,7 +74,6 @@ student@cp: ̃/app2$ kubectl logs secondapp webserver
 ```
 student@cp: ̃/app2$ kubectl delete -f second.yaml
 
-
 pod "secondapp" deleted
 ```
 ```
@@ -93,12 +88,10 @@ student@cp: ̃/app2$ vim second.yaml
 ```
 student@cp: ̃/app2$ kubectl create -f second.yaml
 
-
 pod/secondapp created
 ```
 ```
 student@cp: ̃/app2$ kubectl get pods
-
 
 NAME                        READY     STATUS      RESTARTS   AGE
 <output_omitted>
@@ -109,14 +102,12 @@ secondapp                   2/2       Running     0          5s
 ```
 student@cp: ̃/app2$ kubectl expose pod secondapp --type=NodePort --port=80
 
-
 error:couldn't retrieve selectors via --selector flag orintrospection: the pod has no labels and cannot be exposedSee'kubectl expose -h'for help and examples.
 ```
 
 **9. YAML ファイルを編集して metadata に Label を追加し、Pod 名の直後に example: second の Label を追加します。なお、delete コマンドに YAML ファイルを渡すことで、複数のリソースを一度に削除することができます。Pod を削除して再作成します。Pod がシャットダウンするのに 1 分ほどかかる場合があります。**
 ```
 student@cp: ̃/app2$ kubectl delete -f second.yaml
-
 
 pod "secondapp" deleted
 ```
@@ -130,12 +121,10 @@ student@cp: ̃/app2$ vim second.yaml
 ```
 student@cp: ̃/app2$ kubectl create -f second.yaml
 
-
 pod/secondapp created
 ```
 ```
 student@cp: ̃/app2$ kubectl get pods
-
 
 NAME                        READY     STATUS      RESTARTS   AGE
 <output_omitted>
@@ -146,14 +135,12 @@ secondapp                   2/2       Running     0          15s
 ```
 student@cp: ̃/app2$ kubectl create service nodeport secondapp --tcp=80
 
-
 service/secondapp created
 ```
 
 **11. Service の詳細を見てみましょう。セレクタがapp: secondapp に設定されていることに注目してください。また、NodePort にも注目してください。以下の例では31655 ですが、実際は異なる場合があります。**
 ```
 student@cp: ̃/app2$ kubectl get svc secondapp -o yaml
-
 
 apiVersion: v1
 kind: Service
@@ -198,7 +185,6 @@ student@cp: ̃/app2$ kubectl edit svc secondapp
 ```
 student@cp: ̃/app2$ kubectl get svc
 
-
 NAME          TYPE      CLUSTER-IP     EXTERNAL-IP    PORT(S)        AGE
 <output_omitted>
 secondapp     NodePort  10.97.96.75    <none>         80:32000/TCP   5m
@@ -207,7 +193,6 @@ secondapp     NodePort  10.97.96.75    <none>         80:32000/TCP   5m
 **15. ハイポートへのアクセスをテストします。ClusterIP:<low-port-number> のノードからテストしても、外部のhostIP:<high-port-number>からテストしても、デフォルトの nginx welcome ページが表示されるはずです。ハイポートはランダムに生成されるので、それが利用可能であることを確認してください。両方のノードが 32000 番ポートで Web サーバーを公開しているはずです。この例では、curl コマンドを使用していますが、ウェブブラウザを使用することもできます。**
 ```
 student@cp: ̃/app2$ curl http://10.97.96.75
-
 
 <!DOCTYPE html>
 <html>
@@ -218,12 +203,10 @@ student@cp: ̃/app2$ curl http://10.97.96.75
 ```
 student@cp: ̃/app2$ curl ifconfig.io
 
-
 35.184.219.5
 ```
 ```
 [user@laptop  ̃]$ curl http://35.184.219.5:32000
-
 
 <!DOCTYPE html>
 <html>
@@ -241,12 +224,10 @@ student@cp:~/app2$ kubectl exec -it -c busy secondapp -- sh
 ```
 /$ nc -vz 127.0.0.1 80
 
-
 127.0.0.1 (127.0.0.1:80) open
 ```
 ```
 /$ nc -vz www.linux.com 80
-
 
 www.linux.com (151.101.185.5:80) open
 ```
