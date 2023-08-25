@@ -110,6 +110,7 @@ student@cp: ̃$ vim $HOME/app1/simpleapp.yaml
 
 ![Chap5-2](/uploads/5a6bf0e2b2ee872431ac982b9e4cc301/Chap5-2.png)
 
+[simpleapp.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter5/Labfiles/simpleapp-2.yaml)
 
 **8. もう一度 Deployment を削除し、再作成します。Pod の再起動を確認します。**
 ```
@@ -202,7 +203,7 @@ student@cp: ̃$ vim $HOME/app1/simpleapp.yaml
 
 ![Chap5-4](/uploads/9cd25f03230cd885ebb76e8644d61539/Chap5-4.png)
 
-[simpleapp.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter5/Labfiles/simpleapp-2.yaml)
+[simpleapp.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter5/Labfiles/simpleapp-3.yaml)
 
 
 **13. Deployment を削除して再作成します。**
@@ -239,7 +240,7 @@ student@cp: ̃$ vim $HOME/app1/simpleapp.yaml
 
 ![Chap5-5](/uploads/bfc4fa9229f164cfd00725c1bc73c97d/Chap5-5.png)
 
-[simpleapp.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter5/Labfiles/simpleapp-3.yaml)
+[simpleapp.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter5/Labfiles/simpleapp-4.yaml)
 
 ```
 student@cp: ̃$ kubectl create -f $HOME/app1/simpleapp.yaml
