@@ -213,7 +213,7 @@ student@cp: ̃$ kubectl delete deployment try1
 deployment.apps"try1" deleted
 ```
 ```
-student@cp: ̃$kubectl create -f $HOME/app1/simpleapp.yaml
+student@cp: ̃$ kubectl create -f $HOME/app1/simpleapp.yaml
 
 deployment.apps/try1 created
 ```
