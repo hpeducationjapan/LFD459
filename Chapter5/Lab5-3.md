@@ -6,7 +6,6 @@
 ```
 student@cp: ̃$ cat basic.yaml
 
-
 <output_omitted>
   containers:
   - name: webcont
@@ -36,12 +35,10 @@ student@cp: ̃$ vim weblog-pv.yaml
 ```
 student@cp: ̃$ kubectl create -f weblog-pv.yaml
 
-
 persistentvolume/weblog-pv-volume created
 ```
 ```
 student@cp: ̃$ kubectl get pv weblog-pv-volume
-
 
 NAME             CAPACITY ACCESS MODES  RECLAIM POLICYSTATUS        CLAIM   STORAGECLASS   REASON   AGE
 weblog-pv-volume 100Mi    RWO           Retain  Available           manual                          21s
@@ -60,12 +57,10 @@ student@cp: ̃$ vim weblog-pvc.yaml
 ```
 student@cp: ̃$ kubectl create -f weblog-pvc.yaml
 
-
 persistentvolumeclaim/weblog-pv-claim created
 ```
 ```
 student@cp: ̃$ kubectl get pvc weblog-pv-claim
-
 
 NAME             STATUS  VOLUME           CAPACITY ACCESS MODES  STORAGECLASS   AGE
 weblog-pv-claim  Bound   weblog-pv-volume 100Mi    RWO           manual         79s
@@ -92,13 +87,12 @@ student@cp: ̃$ kubectl exec -c webcont -it basicpod -- /bin/bash
 
 **[コンテナ内]**
 ```
-root@basicpod:/#ls -l /var/log/nginx/access.log
-
+root@basicpod:/# ls -l /var/log/nginx/access.log
 
 -rw-r--r--1 root root 0 Oct 18 16:12 /var/log/nginx/access.log
 ```
 ```
-root@basicpod:/#tail -f /var/log/nginx/access.log
+root@basicpod:/# tail -f /var/log/nginx/access.log
 ```
 
 **[コンテナ内ここまで]**
@@ -110,7 +104,6 @@ root@basicpod:/#tail -f /var/log/nginx/access.log
 ```
 student@cp: ̃$ kubectl get pods -o wide
 
-
 NAME     READY STATUS   RESTARTS  AGE    IP               NODE NOMINATED NODE
 basicpod 2/2   Running  0         3m26s  192.168.213.181  cp   <none>
 ```
@@ -118,7 +111,6 @@ basicpod 2/2   Running  0         3m26s  192.168.213.181  cp   <none>
 **10. curl を使用して、Web サーバーのウェルカムページを表示します。コマンドが完了すると、ログに新しいエントリーが追加されているのがわかるはずです。GET の直後に、成功を示す200 応答が表示されます。ctrl-c と exit を使用して、ホストシェルのプロンプトに戻ることができます。**
 ```
 student@cp: ̃$ curl http://192.168.213.181
-
 
 <!DOCTYPE html>
 <html><head><title>Welcome to nginx!</title>
@@ -152,7 +144,6 @@ configmap/fluentd-config created
 ```
 student@cp: ̃$ kubectl logs basicpod webcont
 
-
 /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
 /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
 /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh10-listen-on-ipv6-by-default.sh: Getting the checksum of /etc/nginx/conf.d/default.conf
@@ -162,7 +153,6 @@ student@cp: ̃$ kubectl logs basicpod webcont
 ```
 ```
 student@cp: ̃$  kubectl logs basicpod fdlogger
-
 
 2020-09-02 19:32:59 +0000 [info]: reading config file path="/etc/fluentd-config/fluentd.conf"
 2020-09-02 19:32:59 +0000 [info]: starting fluentd-0.12.29
