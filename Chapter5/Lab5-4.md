@@ -65,7 +65,7 @@ Copying blob e571d2d3c73c skipped: already exists
 Copying config fd46f4115e doneWriting manifest to image destinationStoring signatures
 ```
 
-**5. もう一度画像を確認してください。同じイメージ ID で、v2 のタグが付いたエントリーが追加されているはずです。**
+**5. もう一度イメージを確認してください。同じイメージ ID で、v2 のタグが付いたエントリーが追加されているはずです。**
 ```
 student@cp: ̃/app1$ sudo podman images |grep simple
 
