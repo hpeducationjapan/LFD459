@@ -67,7 +67,7 @@ data:
     y
 kind: ConfigMap
 metadata:
-<output_omitted
+<output_omitted>
 ```
 
 **4. アプリケーションの YAML ファイルを更新して、ConfigMap を環境パラメータとして利用できるようにします。env: の行からkey:favorites までの 6 行を追加します。**
