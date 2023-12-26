@@ -5,7 +5,7 @@ Pod を作成しても、Kubernetes のオーケストレーション能力は�
 
 <br>
 
-**1. ここで、コンテナ化されたウェブサーバー nginx を実行します。kubectl Create を使用して、nginx ウェブサーバーを実行するシンプルな単一レプリカの Deployment を作成します。前回行ったように単一の Pod が作成されますが、他の機能と同様に実行を保証するための新しいコントローラーが追加されます。**
+**1. ここで、コンテナ化されたウェブサーバー nginx を実行します。kubectl create を使用して、nginx ウェブサーバーを実行するシンプルな単一レプリカの Deployment を作成します。前回行ったように単一の Pod が作成されますが、他の機能と同様に実行を保証するための新しいコントローラーが追加されます。**
 ```
 student@cp:˜$ kubectl create deployment firstpod --image=nginx
 
