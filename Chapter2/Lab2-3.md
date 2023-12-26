@@ -162,7 +162,7 @@ student@cp:˜$ curl http://10.96.112.50
 ```
 <br>
 
-**12. これから、この Service をクラスターの外にも公開することにします。ervice を削除し、ファイルを編集してtype 宣言を追加します。**
+**12. これから、この Service をクラスターの外にも公開することにします。service を削除し、ファイルを編集してtype 宣言を追加します。**
 ```
 student@cp:˜$ kubectl delete svc basicservice
 
