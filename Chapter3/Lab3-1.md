@@ -128,12 +128,17 @@ student@cp:˜/app1$ sudo cp -r podman-linux-amd64/usr podman-linux-amd64/etc /
 
 **9. コンテナをビルドします。以下の出力例では必要なソフトウェアがダウンロードされたので、ビルドが終了したことを表示しています。このコマンド podman build を実行するためには、sudo を使用する必要があります。ビルドプロセスが完了した後、出力されたメッセージの最後の行が成功を示しているはずです。コマンドの最後にあるドット（.）は、カレントディレクトリを示すことに注意してください。
 podman コマンドは、docker の機能をすべて置き換えるため、docker コマンドと同じ構文を受け入れるように作られています。しかし変化の激しいオープンソースプロジェクトのため、若干の違いがあるかもしれません。ビルドプロセスが完了するまでに1 分近くかかり、途中 1～2 回の休止に直面するかもしれません。docker のエイリアスとして podman が設定されていることもあります。
-docker.io バージョンの python を使用することを選択します。**
+STEP1でpythonイメージの選択が表示された場合は docker.io バージョンの python を使用することを選択します。**
 ```
 student@cp:˜/app1$ sudo podman build -t simpleapp .
 
-
+以下のようにイメージの選択が表示された場合は docker.io/library/python:3 を選択してください。
 STEP 1/3: FROM python:3
+? Please select an image:
+  ? docker.io/library/python:3
+    registry.fedoraproject.org/python:3
+    registry.access.redhat.com/python:3
+
 Resolved "python" as an alias (/etc/containers/registries.conf.d/000-shortnames.conf)
 Trying to pull docker.io/library/python:3...
 Getting image source signatures
