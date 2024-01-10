@@ -1,6 +1,9 @@
 # 課題4.5: Pod のリソースの制限と要件の設定
 
-**1. vish/stress イメージを実行する新しい Pod を作成します。YAML stress.yaml ファイルは、コースの tarball に含まれています。**
+**1. vish/stress イメージを実行する新しい Pod を作成します。YAML stress.yaml ファイルは、コースの tarball に含まれています。または以下のLinkを参照してください。**
+
+[stress.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter4/Labfiles/stress.yaml)
+
 ```
 student@cp: ̃$ vim stress.yaml
 ```
@@ -10,7 +13,7 @@ student@cp: ̃$ kubectl create -f stress.yaml
 deployment.apps/stressmeout created
 ```
 
-[stress.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter4/Labfiles/stress.yaml)
+
 
 **2. cp ノードとワーカーノードで top コマンドを実行します。1 つのワーカーノードの CPU の大部分を消費しているstress コマンドが見つかるはずです。q を使用して top を終了します。そして Deployment を削除します。**
 ```
