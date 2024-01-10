@@ -132,7 +132,7 @@ STEP1でpythonイメージの選択が表示された場合は docker.io バー�
 ```
 student@cp:˜/app1$ sudo podman build -t simpleapp .
 
-以下のようにイメージの選択が表示された場合は docker.io/library/python:3 を選択してください。
+以下のようにイメージの選択が表示された場合は docker.io/library/python:3 を選択（アンダーラインが表示されている事を確認してエンター）してください。
 STEP 1/3: FROM python:3
 ? Please select an image:
   ? docker.io/library/python:3
