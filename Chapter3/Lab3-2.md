@@ -128,6 +128,8 @@ Storing signatures
 <br>
 
 **9.ワーカーノードが cp サーバー上で動作するレジストリを使用するように設定します。ワーカーノードに接続し local-repo-setup.sh を実行します**
+<br>
+** ワーカーノードで実施 **
 ```
 student@worker:˜$ find $HOME -name local-repo-setup.sh
 student@worker:˜$ cp LFD459/SOLUTIONS/s_03/local-repo-setup.sh $HOME
