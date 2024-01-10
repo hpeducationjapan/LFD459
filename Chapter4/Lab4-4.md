@@ -68,7 +68,7 @@ student@cp: ̃$ kubectl delete deploy design2
 deployment.apps "design2" deleted
 ```
 
-**8. 名前にdesign2 が含まれる Pod をもう一度確認します。最初に Deployment を作成したときのAGE を持つ Pod が 1 つ見つかるはずです。Label が編集されると、ステータスが仕様と一致し、意図した Label で動作するレプリカが存在するように、Deployment は新しい Pod を作成します。**
+**8. 名前にdesign2 が含まれる Pod をもう一度確認します。最初に Deployment を作成したときのAGE を持つ Pod が 1 つ見つかるはずです。Label が編集されると、（Deploymentは管理対象では無いと判断して）ステータスが仕様と一致し、意図した Label で動作するレプリカ（Pod）が存在するように、Deployment は新しい Pod を作成します。**
 ```
 student@cp: ̃$ kubectl get pods | grep design2
 
