@@ -170,11 +170,9 @@ Successfully tagged localhost/simpleapp:latest
 ```
 student@cp:˜/app1$ sudo podman images
 
-REPOSITORY                          TAG     IMAGE ID     CREATED        SIZE
-localhost/simpleapp                 latest  8dd4fa975329 39 seconds ago 925 MB
-docker.io/calico/node               v3.19.0 b0744cc52c19 12 days ago    155 MB
-docker.io/calico/pod2daemon-flexvol v3.19.0 a5decf77918d 12 days ago    21.8 MB
-docker.io/calico/cni                v3.19.0 3d17cd6307a4 12 days ago    146 MB
+REPOSITORY                TAG         IMAGE ID      CREATED         SIZE
+localhost/simpleapp       latest      aaff3fba20b4  12 minutes ago  1.04 GB
+docker.io/library/python  3           fc7a60e86bae  4 weeks ago     1.04 GB
 <output_omitted>
 
 ```
