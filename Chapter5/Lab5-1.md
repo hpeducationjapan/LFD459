@@ -94,10 +94,19 @@ deployment.apps/try1 created
 ```
 student@cp: ̃$ kubectl get pod
 
-<output_omitted>
+student@set99-cp:~$ kubectl get pods
+NAME                        READY   STATUS    RESTARTS        AGE
+nginx-79ff9c85db-vxv5m      1/1     Running   2 (3h56m ago)   23h
+registry-7d7db4bd8f-zksvq   1/1     Running   2 (3h56m ago)   23h
+try1-7845d5b88-4fbmh        1/2     Running   0               94s
+try1-7845d5b88-b5pz5        1/2     Running   0               94s
+try1-7845d5b88-fjqn5        1/2     Running   0               94s
+try1-7845d5b88-n2jfz        1/2     Running   0               94s
+try1-7845d5b88-s6zgw        1/2     Running   0               94s
+try1-7845d5b88-v2g64        1/2     Running   0               94s
 ```
 ```
-student@cp: ̃$ kubectl exec -c simpleapp -it try1-5db9bc6f85-whxbf \
+student@cp: ̃$ kubectl exec -c simpleapp -it try1-7845d5b88-4fbmh \
 -- /bin/bash -c 'echo $ilike'
 
 blue
