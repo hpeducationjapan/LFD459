@@ -30,7 +30,10 @@ Export list for localhost:
 /opt/sfw *
 ```
 
-**3. 2 台目のノードからリソースをマウントしてテストします。クライアントソフトウェアをインストールすることから始めます。**
+**3. 2 台目のノード（ワーカーノード）からリソースをマウントしてテストします。クライアントソフトウェアをインストールすることから始めます。**  
+<br>
+
+**ワーカーノードで実施**
 ```
 student@worker: ̃$ sudo apt-get -y install nfs-common nfs-kernel-server
 
