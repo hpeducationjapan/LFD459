@@ -162,21 +162,18 @@ student@cp: ̃$  kubectl logs basicpod fdlogger
 2020-09-02 19:32:59 +0000 [info]: gem'fluent-mixin-plaintextformatter'version'0.2.6'
 
 <output_omitted>
-
-  <source>
-    @type tail
-    format none
-    path /var/log/access.log
-<output_omitted>
 ```
 
 **14. ここで、fluentd コンテナが configmap をボリュームとしてマウントし、config ファイル内の変数を参照するように、Pod の yaml ファイルを編集します。Pod へのボリュームの宣言、env パラメータ、fluentd コンテナへのボリュームのマウントという 3 つの領域を追加することになります。**
+<br>
+※現在のバージョンだとテキストの変更ではConfigが反映されません。Link先のマニフェストを参照して下さい。※
+
 ```
 student@cp: ̃$ vim basic.yaml
 ```
 ![Chap5-13](/uploads/33e163938c46cd54303a05483e8d355b/Chap5-13.png)
 
-[basic.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter5/Labfiles/basic-2.yaml)
+[basic.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter5/Labfiles/basic-3.yaml)
 
 **15. この時点で、Pod を削除して再作成することで、ConfigMap が新しい Pod で使用されるようになるなどの変更を行うことができます。**
 ```
