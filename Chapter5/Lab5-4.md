@@ -40,7 +40,7 @@ localhost/simpleapp                  latest    fd46f4115ebc  43 seconds ago  925
 10.97.177.111:5000/simpleapp         latest    fd6e141c3a2e  14 hours ago    925 MB
 ```
 
-**4. 更新されたイメージにタグを付け、ローカルにホストされているレジストリにプッシュします。今回は画像名の末尾にv2 というタグを使用します。**
+**4. 更新されたイメージにタグを付け、ローカルにホストされているレジストリにプッシュします。今回はイメージ名の末尾にv2 というタグを使用します。**
 ```
 student@cp: ̃/app1$ sudo podman tag simpleapp $repo/simpleapp:v2
 ```
