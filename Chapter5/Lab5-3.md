@@ -164,9 +164,10 @@ student@cp: ̃$  kubectl logs basicpod fdlogger
 <output_omitted>
 ```
 
-**14. ここで、fluentd コンテナが configmap をボリュームとしてマウントし、config ファイル内の変数を参照するように、Pod の yaml ファイルを編集します。Pod へのボリュームの宣言、env パラメータ、fluentd コンテナへのボリュームのマウントという 3 つの領域を追加することになります。**
+**14. ここで、fluentd コンテナが configmap をボリュームとしてマウントし、config ファイル内の変数を参照するように、Pod の yaml ファイルを編集します。Pod へのボリュームの宣言、env パラメータ、fluentd コンテナへのボリュームのマウントという 3 つの領域を追加することになります。**  
 <br>
-※現在のバージョンだとテキストの変更ではConfigが反映されません。Link先のマニフェストを参照して下さい。※
+<br>
+※現在のバージョンではテキストの変更ではConfigが反映されません。Link先のマニフェストを参照して下さい。※
 
 ```
 student@cp: ̃$ vim basic.yaml
