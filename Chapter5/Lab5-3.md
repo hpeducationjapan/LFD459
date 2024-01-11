@@ -95,12 +95,14 @@ root@basicpod:/# ls -l /var/log/nginx/access.log
 root@basicpod:/# tail -f /var/log/nginx/access.log
 ```
 
-**[コンテナ内ここまで]**
+**[コンテナ内ここまで。この状態で置いておきます。]**
 <br>
 <br>
-**[コントロールプレーンノードに戻る]**
 
-**9. cp ノードへの 2 つ目の接続を開きます。まだ Pod を公開する Service を設定していないため、Pod の IP を使用します。**
+**9. cp ノードへの 2 つ目の接続を開きます。まだ Pod を公開する Service を設定していないため、Pod の IP を使用します。**  
+<br>
+
+**コントロールプレーンで開いた2つ目の端末**
 ```
 student@cp: ̃$ kubectl get pods -o wide
 
