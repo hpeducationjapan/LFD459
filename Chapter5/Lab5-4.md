@@ -126,7 +126,7 @@ student@cp: ̃/app1$ kubectl edit deployment try1
 
 ![Chap5-15](/uploads/37c1e4c36ce7b580429f2663b0d3ae48/Chap5-15.png)
 
-※editでエラーになる時は行頭のインデントがずれていないか確認してください。  
+**※editでエラーになる時は行頭のインデントがずれていないか確認してください。**  
 
 <br>
 
