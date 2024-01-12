@@ -121,7 +121,7 @@ student@cp: ̃/app2$ kubectl exec -it secondapp -- sh
 CapInh: 0000000000000000
 CapPrm: 0000000000000000
 CapEff: 0000000000000000
-CapBnd: 00000000a80425fb
+CapBnd: 00000000aa0435fb
 CapAmb: 0000000000000000
 ```
 ```
@@ -133,9 +133,9 @@ CapAmb: 0000000000000000
 
 **9. 出力をもう一度デコードします。インスタンスには 16 個のカンマ区切りのケーパビリティが表示されていることに注意してください。cap_net_admin が cap_sys_time と同様に表示されています。**
 ```
-student@cp: ̃/app2$ capsh --decode=00000000a80425fb
+student@cp: ̃/app2$ capsh --decode=00000000aa0435fb
 WARNING: libcap needs an update (cap=40 should have a name).
-0x00000000a80425fb=cap_chown,cap_dac_override,cap_fowner,cap_fsetid,cap_kill,cap_setgid,cap_setuid,cap_setpcap,cap_net_bind_service,cap_net_raw,cap_sys_chroot,cap_mknod,cap_audit_write,cap_setfcap
+0x00000000aa0435fb=cap_chown,cap_dac_override,cap_fowner,cap_fsetid,cap_kill,cap_setgid,cap_setuid,cap_setpcap,cap_net_bind_service,cap_net_admin,cap_net_raw,cap_sys_chroot,cap_sys_time,cap_mknod,cap_audit_write,cap_setfcap
 ```
 
 <br>
