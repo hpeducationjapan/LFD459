@@ -271,7 +271,7 @@ student@cp: ̃/ingress-nginx$ curl 192.168.219.118
 </html>
 ```
 
-**18. イIngress コントローラーの Service を確認し、その IP アドレスにアクセスした場合 404 エラーが発生することを再度確認します。アドミッションコントローラーにはアクセスしないでください。**
+**18. イIngress コントローラーの Service （LoadBalancer Typeの方です）を確認し、その IP アドレスにアクセスした場合 404 エラーが発生することを再度確認します。アドミッションコントローラーにはアクセスしないでください。**
 ```
 student@cp: ̃/ingress-nginx$ kubectl get svc |grep ingress
 
