@@ -125,7 +125,9 @@ items:
 <output_omitted>
 ```
 
-**9. コンテナへのアクセスは、curl と ping の両方でテストし、使用する IP アドレスは、コンテナ内の IP から判明しました。ping を使うには iputils-ping などのインストールが必要な場合があります。**
+**9. コンテナへのアクセスは、curl と ping の両方でテストし、使用する IP アドレスは、コンテナのIP アドレスを使います。ping を使うには iputils-ping などのインストールが必要な場合があります。**
+<br>
+※ServiceのCluster-IPを指定するとpingは失敗します※
 ```
 student@cp: ̃/app2$ curl http://192.168.55.91
 
