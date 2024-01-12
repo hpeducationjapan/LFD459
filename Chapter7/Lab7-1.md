@@ -323,7 +323,7 @@ Connecting to shopping.multitenant (10.101.4.142:80)
 wget: can't open'index.html': Permission denied
 ```
 
-(c)	このエラーがパーミッションに関するものであることがわかるように、もう一度試してみます。ローカルに書き込むのではなく、標準出力であるダッシュ（-）に書き込みます。
+(c)	このエラーがパーミッションに関するものであることがわかるように、もう一度試してみます。ローカルに書き込むのではなく、標準出力であるダッシュ（-）に書き込みます。確認が終了したらコンテナから抜けてください。
 
 ```
 / $ wget -O - shopping.multitenant
@@ -339,6 +339,10 @@ Connecting to shopping.multitenant (10.103.211.64:80)writing to stdout
 </html>
 -                    100% |**********************************************|   6120:00:00 ETA
 written to stdout ̃
+
+```
+```
+/ $ exit
 ```
 
 <br>
