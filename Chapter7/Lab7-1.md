@@ -262,7 +262,7 @@ student@cp: ̃/app2$ kubectl -n multitenant create deployment mainapp --image=ng
 deployment.apps/mainappcreated
 ```
 ```
-student@cp: ̃/app2$ kubectl -n multitenant expose deployment mainapp --name=shopping \--type=NodePort --port=80
+student@cp: ̃/app2$ kubectl -n multitenant expose deployment mainapp --name=shopping --type=NodePort --port=80
 
 service/shopping exposed
 ```
