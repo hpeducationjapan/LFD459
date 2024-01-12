@@ -69,11 +69,11 @@ PID   USER       TIME   COMMAND
 ```
 / $ grep Cap /proc/1/status
 
-CapInh:        00000000000005fb
-CapPrm:        0000000000000000
-CapEff:        0000000000000000
-CapBnd:        00000000000005fb
-CapAmb:        0000000000000000
+CapInh: 0000000000000000
+CapPrm: 0000000000000000
+CapEff: 0000000000000000
+CapBnd: 00000000a80425fb
+CapAmb: 0000000000000000
 ```
 ```
 / $ exit
@@ -81,11 +81,13 @@ CapAmb:        0000000000000000
 
 **[コンテナ内ここまで]**
 
-**6. ケーパビリティのシェルラッパーツールである capsh コマンドを使用して、出力をデコードします。いくつかのステップで出力を表示し、比較することになります。コンマで区切られた 9 つのケーパビリティのようなものがリストアップされていることに注意してください。この数は、今後のバージョンで変更される可能性があります。**
+**6. ケーパビリティのシェルラッパーツールである capsh コマンドを使用して、出力をデコードします。いくつかのステップで出力を表示し、比較することになります。コンマで区切られた いくつかつのケーパビリティのようなものがリストアップされていることに注意してください。これらは、今後のバージョンで変更される可能性があります。また、cap_net_admin と cap_sys_timeは含まれていません。**
+<br>
+※WARNINGはここでは無視してかまいません※  
 ```
-student@cp: ̃/app2$ capsh --decode=00000000000005fb
-
-0x00000000000005fb=cap_chown,cap_dac_override,cap_fowner,cap_fsetid,cap_kill,cap_setgid,cap_setuid,cap_setpcap,cap_net_bind_service
+student@cp: ̃/app2$ capsh --decode=00000000a80425fb
+WARNING: libcap needs an update (cap=40 should have a name).
+0x00000000a80425fb=cap_chown,cap_dac_override,cap_fowner,cap_fsetid,cap_kill,cap_setgid,cap_setuid,cap_setpcap,cap_net_bind_service,cap_net_raw,cap_sys_chroot,cap_mknod,c
 ```
 
 **7. YAML ファイルを編集して、コンテナの新しいケーパビリティを追加します。ケーパビリティは、完全な root アクセスを許可することなく、特定の昇格した特権を付与することができます。ここでは、インターフェイス、ルーティング、およびその他のネットワーク設定を許可するために、NET_ADMIN を設定します。また、システムクロックの設定を可能にする SYS_TIME も設定します。カーネル機能の詳細については、以下ををご覧ください。https://github.com/torvalds/linux/blob/master/include/uapi/linux/capability.h
@@ -116,11 +118,11 @@ student@cp: ̃/app2$ kubectl exec -it secondapp -- sh
 ```
 /$ grep Cap /proc/1/status
 
-CapInh:        00000000020015fb
-CapPrm:        0000000000000000
-CapEff:        0000000000000000
-CapBnd:        00000000020015fb
-CapAmb:        0000000000000000
+CapInh: 0000000000000000
+CapPrm: 0000000000000000
+CapEff: 0000000000000000
+CapBnd: 00000000a80425fb
+CapAmb: 0000000000000000
 ```
 ```
 /$ exit
@@ -131,9 +133,9 @@ CapAmb:        0000000000000000
 
 **9. 出力をもう一度デコードします。インスタンスには 16 個のカンマ区切りのケーパビリティが表示されていることに注意してください。cap_net_admin が cap_sys_time と同様に表示されています。**
 ```
-student@cp: ̃/app2$ capsh --decode=00000000020015fb
-
-0x00000000020015fb=cap_chown,cap_dac_override,cap_fowner,cap_fsetid,cap_kill,cap_setgid,cap_setuid,cap_setpcap,cap_net_bind_service,cap_net_admin,cap_sys_timeV2023-02-28© Copyright the Linux Foundation 2023. All rights reserved.
+student@cp: ̃/app2$ capsh --decode=00000000a80425fb
+WARNING: libcap needs an update (cap=40 should have a name).
+0x00000000a80425fb=cap_chown,cap_dac_override,cap_fowner,cap_fsetid,cap_kill,cap_setgid,cap_setuid,cap_setpcap,cap_net_bind_service,cap_net_raw,cap_sys_chroot,cap_mknod,cap_audit_write,cap_setfcap
 ```
 
 <br>
