@@ -17,6 +17,7 @@ student@cp: ̃/app2$ vim setup.sh
 ```
 
 ![Chap7-4](/uploads/8c8bea5e581ada06c6e4d136f4cc2ec3/Chap7-4.png)
+
 上記のところを安定バージョンである 2.12.2 に書き換えてください。  
  <br>
  <br>
