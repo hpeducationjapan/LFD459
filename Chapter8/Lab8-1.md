@@ -16,8 +16,8 @@ NAME                        READY     STATUS      RESTARTS   AGE
 secondapp                   2/2       Running     49         2d
 ```
 
-**2. Pod をよく見てください。kubectl describe pod の出力結果の各行をチェックするように着実に作業します。問題がある場合、同じノードやボリュームで他の Pod が問題を起こしていないか？などを確認します。さらに各コンテナの状態を確認します。  
-busy とwebserver の両方が Running と出力されるはずです。webserver の Restart Count は 0、busy の Restart Count は49 であることに注意してください。この場合、Pod は 49 時間稼働しているため、このような状態になることが予想されます。**
+**2. Pod をよく見てください。kubectl describe pod の出力結果を各行をチェックします。問題がある場合、同じノードやボリュームで他の Pod が問題を起こしていないか？などを確認します。さらに各コンテナの状態を確認します。  
+busy とwebserver の両方が Running と出力されるはずです。以下の例では、webserver の Restart Count は 0、busy の Restart Count は49 であることに注意してください。この場合、Pod は 49 時間稼働しているため、このような状態になることが予想されます。**
 ```
 student@cp: ̃$ kubectl describe pod secondapp
 
