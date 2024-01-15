@@ -4,7 +4,7 @@ API は、オブジェクトが成熟し、新しい機能や設定が追加さ�
 Kubernetes で動作していた YAML は、API の廃止に伴い更新が必要になることがあります。
 
 
-**1. コースの tarball からbrokendeploy.yamlファイルを探します。Kubernetes のいくつかのリリースの前に動作した、Deploymentを作成してみてください。現在のオブジェクトが必要とするものを理解するために、コマンドラインから新しいデプロイメントを作成します。デプロイして Pod が実行できるようになるまで、壊れた Deployment の YAML を編集します。**
+**1. コースの tarball からbrokendeploy.yamlファイルを探します。以前のKubernetes バージョンでは動作した、Deploymentを作成してみてください。現在のオブジェクトが必要とする項目を理解するために、コマンドラインから新しいデプロイメントを作成してみて下さい。その後 Pod が実行できるようになるまで、壊れた Deployment の YAML を編集します。**
 ```
 student@cp: ̃$ find $HOME -name brokendeploy.yaml
 ```
