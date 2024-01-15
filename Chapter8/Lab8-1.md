@@ -197,11 +197,8 @@ metadata:
 student@cp: ̃$ ps -elf |grep kube-proxy
 
 <output_omitted>
-4 S root      2652  2621  0  80   0 - 186908 -     15:23 ?        00:00:03
-/usr/local/bin/kube-proxy 
---config=/var/lib/kube-proxy/config.conf --hostname-override=cp
-0 S student  31656  9707  0  80   0 -  3715 pipe_w 19:02 pts/0    00:00:00 grep --color=auto
-kube-proxy
+4 S root      2652  2621  0  80   0 - 186908 -     15:23 ?        00:00:03  /usr/local/bin/kube-proxy --config=/var/lib/kube-proxy/config.conf --hostname-override=cp
+0 S student  31656  9707  0  80   0 -  3715 pipe_w 19:02 pts/0    00:00:00 grep --color=auto kube-proxy
 ```
 ```
 student@cp: ̃$ sudo journalctl -a | grep proxy
