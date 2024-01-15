@@ -54,7 +54,7 @@ busy:
 
 ```
 
-**3. Pod の状態には 3 つの値があります。Pod は Initialized、Ready そして PodScheduled を報告することを確認します。**
+**3. Pod の状態には 3 つの値があります。Initialized、Ready そして PodScheduled のStatusを確認します。**
 ```
 <output_omitted>
 Conditions:
