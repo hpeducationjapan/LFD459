@@ -76,7 +76,7 @@ Normal  Created  34m (x50 over 2d)  kubelet, worker-wdrq  Createdcontainer
 Normal  Started  34m (x50 over 2d)  kubelet, worker-wdrq  Startedcontainer
 ```
 
-**5. 各コンテナのログを確認します。ログ出力からエラーに関連する部分をふるいにかける必要があるかもしれません。コンテナによっては、busy に見られるように、全く出力がない場合もあります。**
+**5. 各コンテナのログを確認します。ログ出力からエラーに関連する部分をふるいにかける必要があるかもしれません。busyコンテナのように、全く出力がない場合もあります。**
 ```
 student@cp: ̃$ kubectl logs secondapp webserver
 
