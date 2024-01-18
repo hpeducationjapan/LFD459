@@ -131,7 +131,7 @@ NAME                        READY     STATUS      RESTARTS   AGE
 secondapp                   2/2       Running     0          15s
 ```
 
-**10. 再びNodePort を公開する Service を別途作成します。kubernetes の内部でリソースを結びつけるためにLabel が不可欠です。**
+**10. 再びNodePort を公開する Service を別途作成します。この後、kubernetes の内部でリソースを結びつけるためにLabel が不可欠である事を確認していきます。**
 ```
 student@cp: ̃/app2$ kubectl create service nodeport secondapp --tcp=80
 
