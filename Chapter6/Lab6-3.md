@@ -17,9 +17,9 @@ student@cp: ̃$ kubectl get secrets --all-namespaces
 
 NAMESPACE   NAME                   TYPE                          DATA AGE
 default     lfsecret               Opaque                        1    69s
-kube-system bootstrap-token-j6r4vk bootstrap.kubernetes.io/token 7    58m
 
-<output_omitted>
+※テキストとは表示が異なります。
+
 ```
 
 **2. 各エージェントが API サーバーとやりとりするために、Secret を使用していることがわかります。ここでは、アクセス権を持つ新しい ServiceAccount を作成することにします。**
