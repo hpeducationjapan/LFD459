@@ -22,7 +22,7 @@ default     lfsecret               Opaque                        1    69s
 
 ```
 
-**2. 各エージェントが API サーバーとやりとりするために、Secret を使用していることがわかります。ここでは、アクセス権を持つ新しい ServiceAccount を作成することにします。**
+**2. 新しい ServiceAccount を作成します。**
 ```
 student@cp: ̃$ vim serviceaccount.yaml
 ```
