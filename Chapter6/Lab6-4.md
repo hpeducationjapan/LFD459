@@ -192,7 +192,7 @@ secondapp     NodePort  10.97.96.75    <none>         80:32000/TCP   5m
 
 **15. ハイポートへのアクセスをテストします。ClusterIP:<low-port-number> のノードからテストしても、外部のhostIP:<high-port-number>からテストしても、デフォルトの nginx welcome ページが表示されるはずです。ハイポートはランダムに生成されるので、それが利用可能であることを確認してください。両方のノードが 32000 番ポートで Web サーバーを公開しているはずです。この例では、curl コマンドを使用していますが、ウェブブラウザを使用することもできます。**
 ```
-student@cp: ̃/app2$ curl http://10.97.96.75
+student@cp: ̃/app2$ curl -4 http://10.97.96.75
 
 <!DOCTYPE html>
 <html>
