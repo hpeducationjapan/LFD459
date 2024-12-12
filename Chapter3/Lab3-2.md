@@ -251,13 +251,18 @@ try1-55f675ddd-4vzt7     1/1   Running 0        17s 192.168.219.100 cp ....
 
 <br>
 
-**15. workerノードでは sudo crictl ps を使用して、simpleapp のコンテナが実行されていることを確認します。podman にも ps オプションがありますが、podman を使う場合は cri-o がコンテナランタイムとしてコンテナを実行します。スケジューラは通常、ノード間で Pod 数のバランスを取ります。cp ノードにはすでにいくつかの Pod が実行されているので、新しい Pod は worker ノード上に存在する可能性があり、Pod の数は変化します。
+**15. workerノードでは sudo crictl ps を使用して、simpleapp のコンテナが実行されていることを確認します。podman にも ps オプションがありますが、podman を使う場合は cri-o がコンテナランタイムとしてコンテナを実行します。スケジューラは通常、ノード間で Pod 数のバランスを取ります。cp ノードにはすでにいくつかの Pod が実行されているので、新しい Pod は worker ノード上に存在する可能性があり、Pod の数は変化します。**
+
+**テキストに記載されている以下手順は不要です**
+
 エラーメッセージを避けるために、最初に crictl を設定する必要がある場合があります。次の例ではバックスラッシュを省略し、以下のコマンドを 1 行で入力することもできます。**
-```
-student@worker:˜$ sudo crictl config \
---set runtime-endpoint=unix:///run/containerd/containerd.sock \
---set image-endpoint=unix:///run/containerd/containerd.sock
-```
+
+student@worker:˜$ sudo crictl config \  
+--set runtime-endpoint=unix:///run/containerd/containerd.sock \  
+--set image-endpoint=unix:///run/containerd/containerd.sock  
+<br>
+
+**ここから実行してください**
 ```
 student@worker:˜$ sudo crictl ps | grep simple
 
