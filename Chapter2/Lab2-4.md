@@ -23,13 +23,15 @@ student@cp:˜$ kubectl delete pod basicpod ; kubectl create -f basic.yaml
 
 pod "basicpod" deleted
 pod/basicpod created
-
+```
+```
 student@cp:˜$ kubectl get pod
 
 NAME     READY STATUS  RESTARTS AGE
 basicpod 2/2   Running 0        2m8s
 
-
+```
+```
 student@cp:˜$ kubectl describe pod basicpod
 
 Name: basicpod
