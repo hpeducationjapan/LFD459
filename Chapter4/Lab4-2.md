@@ -118,7 +118,7 @@ NAME     COMPLETIONS   DURATION   AGE
 sleepy   5/5           26s        10m
 ```
 ```
-student@cp: ̃$kubectl delete jobs.batch sleepy
+student@cp: ̃$ kubectl delete jobs.batch sleepy
 
 job.batch "sleepy" deleted
 ```
