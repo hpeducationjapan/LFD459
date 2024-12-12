@@ -153,7 +153,7 @@ metadata:
 ....
 
 spec:
-  clusterIP: 10.97.96.7
+  clusterIP: 10.97.96.75
   5externalTrafficPolicy: Cluster
   ports:
   - nodePort: 31665
