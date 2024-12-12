@@ -80,8 +80,8 @@ cronjob.batch/sleepy created
 ```
 student@cp: ̃$ sleep 120 ; kubectl get jobs
 
-NAME                COMPLETIONS   DURATION   AGE
-sleepy-1539723240   0/1           61s        61s
+NAME              STATUS   COMPLETIONS   DURATION   AGE
+sleepy-28899476   Failed   0/1           84s        84s
 ```
 ```
 student@cp: ̃$ kubectl get cronjobs.batch
