@@ -147,8 +147,8 @@ student@cp:˜/app1$ vim simpleapp.yaml
 student@cp:˜$ kubectl delete deployment try1
 
 deployment.apps "try1" deleted
-
-
+```
+```
 student@cp:˜$ kubectl create -f simpleapp.yaml
 
 deployment.apps/try1 created
