@@ -43,8 +43,8 @@ student@cp:˜$ kubectl get pod
 
 NAME     READY STATUS  RESTARTS AGE
 basicpod 1/1   Running 0        23s
-
-
+```
+```
 student@cp:˜$ kubectl describe pod basicpod
 
 Name:       basicpod
@@ -60,7 +60,8 @@ Priority:   0
 student@cp:˜$ kubectl delete pod basicpod
 
 pod "basicpod" deleted
-
+```
+```
 student@cp:˜$ kubectl get pod
 
 No resources found in default namespace.
@@ -83,13 +84,15 @@ student@cp:˜$ vim basic.yaml
 student@cp:˜$ kubectl create -f basic.yaml
 
 pod/basicpod created
-
+```
+```
 student@cp:˜$ kubectl get pod -o wide
 
 NAME     READY STATUS  RESTARTS AGE IP          NODE NOMINATED NODE READINESS GATES
 basicpod 1/1   Running 0        9s  192.168.1.3 cp
 <none>    <none>
-
+```
+```
 student@cp:˜$ curl http://192.168.1.3
 
 <!DOCTYPE html>
@@ -131,16 +134,19 @@ student@cp:˜$ vim basic.yaml
 student@cp:˜$ kubectl create -f basic.yaml
 
 pod/basicpod created
-
+```
+```
 student@cp:˜$ kubectl create -f basicservice.yaml
 
 service/basicservice created
-
+```
+```
 student@cp:˜$ kubectl get pod
 
 NAME     READY STATUS  RESTARTS AGE
 basicpod 1/1   Running 0        110s
-
+```
+```
 student@cp:˜$ kubectl get svc
 
 NAME         TYPE      CLUSTER-IP   EXTERNAL-IP PORT(S) AGE
@@ -167,7 +173,8 @@ student@cp:˜$ curl http://10.96.112.50
 student@cp:˜$ kubectl delete svc basicservice
 
 service "basicservice" deleted
-
+```
+```
 student@cp:˜$ vim basicservice.yaml
 
 ```
@@ -182,7 +189,8 @@ student@cp:˜$ vim basicservice.yaml
 student@cp:˜$ kubectl create -f basicservice.yaml
 
 service/basicservice created
-
+```
+```
 student@cp:˜$ kubectl get svc
 
 NAME         TYPE      CLUSTER-IP     EXTERNAL-IP PORT(S)      AGE
@@ -196,7 +204,8 @@ kubernetes   ClusterIP 10.96.0.1      <none>      443/TCP      47h
 student@cp:˜$ curl ifconfig.io
 
 35.238.3.83
-
+```
+```
 local$ curl http://35.238.3.83:31514
 
 <!DOCTYPE html>
