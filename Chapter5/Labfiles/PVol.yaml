@@ -10,5 +10,5 @@ spec:
   persistentVolumeReclaimPolicy: Retain
   nfs:
     path: /opt/sfw
-    server: cp                        #<-- Edit to match cp node name or IP
+    server: k8scp                        #<-- Edit to match cp node name or IP
     readOnly: false
