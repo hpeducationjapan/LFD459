@@ -15,6 +15,7 @@ service/nginx created
 service/registry created
 deployment.apps/nginx created
 persistentvolumeclaim/nginx-claim0 created
+Warning: spec.template.spec.containers[0].ports[0]: hostIP set without hostPort: {Name: HostPort:0 ContainerPort:5000 Protocol:TCP HostIP:127.0.0.1}
 deployment.apps/registry created
 persistentvolumeclaim/registry-claim0 created
 persistentvolume/vol1 created
@@ -28,7 +29,7 @@ persistentvolume/vol2 created
 ```
 student@cp:˜/app1$ kubectl get svc | grep registry
 
-registry  ClusterIP   10.97.40.62   <none>    5000/TCP,8080/TCP   5m35s
+registry  ClusterIP   10.97.40.62   <none>    5000/TCP   5m35s
 
 ```
 
