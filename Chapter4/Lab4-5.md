@@ -32,7 +32,8 @@ student@cp: ̃$ vim stress.yaml
 **4. Deployment を再度作成して、Pod のステータスを確認します。OOMKilled ステータスが表示され、再起動の回数が増加していることが確認できるはずです。再起動の初期に Pod を参照すると、ステータスがRunning になることがあります。十分な時間待つと、CrashLoopBackOff が表示されるかもしれません。**
 ```
 student@cp: ̃$ kubectl delete deployment stressmeout
-
+```
+```
 student@cp: ̃$ kubectl create -f stress.yaml
 ```
 ```
