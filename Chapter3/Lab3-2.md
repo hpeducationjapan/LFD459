@@ -7,7 +7,8 @@
 student@cp:˜/app1$ find $HOME -name easyregistry.yaml
 
 <some_long_path>/easyregistry.yaml
-
+```
+```
 student@cp:˜/app1$ kubectl create -f <path_from_output_above>
 
 service/nginx created
@@ -75,8 +76,8 @@ Copying config 6dbb9cc540 done
 Writing manifest to image destination
 Storing signatures
 6dbb9cc54074106d46d4ccb330f2a40a682d49dda5f4844962b7dce9fe44aaec
-
-
+```
+```
 student@cp:˜/app1$ sudo podman tag alpine $repo/tagtest
 
 ```
@@ -101,7 +102,8 @@ Storing signatures
 student@cp:˜/app1$ sudo podman image rm alpine
 
 Untagged: docker.io/library/alpine:latest
-
+```
+```
 student@cp:˜/app1$ sudo podman image rm $repo/tagtest
 
 Untagged: 10.97.40.62:5000/tagtest:latest
@@ -164,7 +166,8 @@ a313e647ae05302fc54b57065c250ff58d2f580fab7b7625949651b141d9fca7
 **10. すべてのノード上で podman がそのリポジトリを使えることが確認できました。次に Kubernetes に対して新しいリポジトリに関する設定が行われていることを確認する必要があります。最も簡単な方法は すべて のノードを再起動することです。再起動に伴い接続が切れたらログインし直します。**
 ```
 student@cp:˜$ sudo reboot
-
+```
+```
 student@worker:˜$ sudo reboot
 ```
 
@@ -183,7 +186,8 @@ student@cp:˜$ curl $repo/v2/_catalog
 **12. podman tag を使って simpleapp のイメージを割り当て、ローカルレジストリにそのイメージをプッシュします。そのイメージと依存イメージは、ローカルリポジトリにプッシュする必要があります。**
 ```
 student@cp:˜/app1$ sudo podman tag simpleapp $repo/simpleapp
-
+```
+```
 student@cp:˜/app1$ sudo podman push $repo/simpleapp
 
 Getting image source signatures
@@ -220,13 +224,13 @@ student@cp:˜$ curl $repo/v2/_catalog
 student@cp:˜$ kubectl create deployment try1 --image=$repo/simpleapp
 
 deployment.apps/try1 created
-
-
+```
+```
 student@cp:˜$ kubectl scale deployment try1 --replicas=6
 
 deployment.apps/try1 scaled
-
-
+```
+```
 student@cp:˜$ kubectl get pod -o wide
 
 NAME                     READY STATUS  RESTARTS AGE IP              NODE ....
@@ -247,8 +251,8 @@ try1-55f675ddd-4vzt7     1/1   Running 0        17s 192.168.219.100 cp ....
 student@worker:˜$ sudo crictl config \
 --set runtime-endpoint=unix:///run/containerd/containerd.sock \
 --set image-endpoint=unix:///run/containerd/containerd.sock
-
-
+```
+```
 student@worker:˜$ sudo crictl ps | grep simple
 
 855750df82cd4 10.97.177.111:5000/
@@ -271,7 +275,8 @@ Running simpleapp                            0                    fe464425e41b1
 **16. cp ノードに戻ります。try1 Deployment を YAML として保存します。**
 ```
 student@cp:˜/app1$ cd $HOME/app1/
-
+```
+```
 student@cp:˜/app1$ kubectl get deployment try1 -o yaml > simpleapp.yaml
 
 ```
@@ -281,15 +286,16 @@ student@cp:˜/app1$ kubectl get deployment try1 -o yaml > simpleapp.yaml
 **17. YAML ファイルを使用してtry1 Deployment を削除し、再作成します。Deployment が期待通りの 6 つのレプリカで実行されていることを確認します。**
 ```
 student@cp:˜$ kubectl delete deployment try1
-
+```
+```
 deployment.apps "try1" deleted
-
-
+```
+```
 student@cp:˜/app1$ kubectl create -f simpleapp.yaml
 
 deployment.apps/try1 created
-
-
+```
+```
 student@cp:˜/app1$ kubectl get deployment
 
 NAME     READY UP-TO-DATE AVAILABLE AGE
