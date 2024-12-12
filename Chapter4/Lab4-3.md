@@ -98,17 +98,19 @@ sleepy-1539723240   0/1           75s        75s
 ```
 student@cp: ̃$ kubectl get jobs
 
-NAME                COMPLETIONS   DURATION   AGE
-sleepy-1539723240   0/1           2m19s      2m19s
-sleepy-1539723360   0/1           19s        19s
+NAME              STATUS    COMPLETIONS   DURATION   AGE
+sleepy-28899478   Failed    0/1           2m1s       2m1s
+sleepy-28899480   Running   0/1           1s         1s
 
-※タイミングによって2つのjobを確認できます
+※タイミングによって2つのjobを確認できますが、1つのみかもしれません。
 ```
 ```
 student@cp: ̃$ kubectl get cronjobs.batch
 
 NAME     SCHEDULE      SUSPEND   ACTIVE   LAST SCHEDULE   AGE
-sleepy   */2 * * * *   False     2        31s             2m53s
+sleepy   */2 * * * *   False     0        31s             2m53s
+
+※表示はタイミングにより異なるかもしれません。
 ```
 
 **7. CronJobを削除してクリーンアップします。**
