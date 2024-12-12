@@ -297,8 +297,7 @@ student@cp:˜/app1$ kubectl get deployment try1 -o yaml > simpleapp.yaml
 **17. YAML ファイルを使用してtry1 Deployment を削除し、再作成します。Deployment が期待通りの 6 つのレプリカで実行されていることを確認します。**
 ```
 student@cp:˜$ kubectl delete deployment try1
-```
-```
+
 deployment.apps "try1" deleted
 ```
 ```
