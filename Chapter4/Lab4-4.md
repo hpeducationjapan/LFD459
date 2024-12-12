@@ -21,8 +21,8 @@ design2    1/1         1          12m13s  nginx       nginx   app=design2
 ```
 student@cp: ̃$ kubectl get -l app=design2 pod
 
-NAMEREADY   STATUS    RESTARTS   AGE
-design2-766d48574f-5w274   1/1     Running   03m1s
+NAME                       READY   STATUS    RESTARTS   AGE
+design2-766d48574f-5w274   1/1     Running   0          3m1s
 ```
 
 **4. Deployment のセレクタを使用して、Pod の詳細を YAML 形式で表示します。今回は –selector オプションを使用します。出力される Pod の Label を探します。Deployment のものと一致するはずです。**
