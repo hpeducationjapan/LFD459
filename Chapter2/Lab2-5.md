@@ -40,8 +40,8 @@ Replicas:          1 desired | 1 updated | 1 total | 1 available....
 StrategyType:      RollingUpdate
 MinReadySeconds:   0
 <output_omitted>
-
-
+```
+```
 student@cp:˜$ kubectl describe pod firstpod<Tab>
 
 Name:              firstpod-6bb4574d94-rqk76
@@ -146,8 +146,8 @@ student@cp:˜$ kubectl delete rs firstpod-6bb4574d94-rqk76
 
 
 replicaset.apps "firstpod-6bb4574d94-rqk76" deleted
-
-
+```
+```
 student@cp:˜$ kubectl get deployment,rs,po,svc,ep
 
 NAME                     READY UP-TO-DATE AVAILABLE AGE
@@ -174,7 +174,8 @@ endpoints/basicservice <none>          21m
 student@cp:˜$ kubectl delete deployment firstpod
 
 deployment.apps "firstpod" deleted
-
+```
+```
 student@cp:˜$ kubectl get deployment,rs,po,svc,ep
 
 NAME                 TYPE      CLUSTER-IP    EXTERNAL-IP PORT(S)      AGE
