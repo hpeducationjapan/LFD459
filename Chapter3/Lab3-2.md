@@ -216,6 +216,12 @@ student@cp:˜$ curl $repo/v2/_catalog
 {"repositories":["simpleapp"]}
 
 ```
+```
+student@worker:˜$ curl $repo/v2/_catalog
+
+{"repositories":["simpleapp"]}
+
+```
 
 <br>
 
