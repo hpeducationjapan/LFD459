@@ -49,19 +49,19 @@ secondapp                  1/2    CrashLoopBackOff  1          13s
 
 **4. 障害に至るまでの出来事を詳しく見てみましょう。イメージはプルされ、コンテナは開始されました。しかし、コンテナの実行で失敗しました。**
 ```
-student@cp: ̃/app2$ kubectl get event
+student@cp: ̃/app2$ kubectl get event | grep secondapp
 
 <output_omitted>
-25s         Normal    Scheduled   Pod    Successfully assigned default/secondapp to cp
-4s          Normal    Pulling     Pod    pulling image "nginx"
-2s          Normal    Pulled      Pod    Successfully pulled image "nginx"
-2s          Normal    Created     Pod    Created container
-2s          Normal    Started     Pod    Started container
-23s         Normal    Pulling     Pod    pulling image "busybox"
-21s         Normal    Pulled      Pod    Successfully pulled image "busybox"
-21s         Normal    Created     Pod    Created container
-21s         Normal    Started     Pod    Started container
-1s          Warning   BackOff     Pod    Back-off restarting failed container
+4m35s       Normal    Pulling             pod/secondapp                Pulling image "nginx"
+5m24s       Normal    Pulled              pod/secondapp                Successfully pulled image "nginx" in 1.433s (1.433s including waiting). Image size: 72099501 bytes.
+4m34s       Normal    Created             pod/secondapp                Created container webserver
+4m34s       Normal    Started             pod/secondapp                Started container webserver
+5m24s       Normal    Pulling             pod/secondapp                Pulling image "busybox"
+5m23s       Normal    Pulled              pod/secondapp                Successfully pulled image "busybox" in 1.368s (1.368s including waiting). Image size: 2167089 bytes.
+5m23s       Normal    Created             pod/secondapp                Created container busy
+5m23s       Normal    Started             pod/secondapp                Started container busy
+5m20s       Normal    Pulled              pod/secondapp                Successfully pulled image "nginx" in 1.421s (1.421s including waiting). Image size: 72099501 bytes.
+25s         Warning   BackOff             pod/secondapp                Back-off restarting failed container webserver in pod secondapp_default(0cea7bc0-1089-495a-b355-9ba3878f1056)
 ```
 
 **5. 前の出力で言及した webserver コンテナのログを表示します。user ディレクティブとディレクトリを作成する権限がないことに関するエラーがあることに注意してください。**
