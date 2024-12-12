@@ -255,7 +255,7 @@ try1-55f675ddd-4vzt7     1/1   Running 0        17s 192.168.219.100 cp ....
 
 **テキストに記載されている以下手順は不要です**
 
-エラーメッセージを避けるために、最初に crictl を設定する必要がある場合があります。次の例ではバックスラッシュを省略し、以下のコマンドを 1 行で入力することもできます。**
+エラーメッセージを避けるために、最初に crictl を設定する必要がある場合があります。次の例ではバックスラッシュを省略し、以下のコマンドを 1 行で入力することもできます。
 
 student@worker:˜$ sudo crictl config \  
 --set runtime-endpoint=unix:///run/containerd/containerd.sock \  
