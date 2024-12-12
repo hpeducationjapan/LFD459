@@ -43,16 +43,16 @@ student@worker: ̃$ sudo apt-get -y install nfs-common nfs-kernel-server
 
 **4. テストでは、2 番目のノードから showmount を使用してエクスポートされたディレクトリを確認することができます。**
 ```
-student@worker: ̃$ showmount -e setXX-cp   #<-- 自分のcpノード名
+student@worker: ̃$ showmount -e k8scp   #<-- 自分のcpノード名
 
 
-Export list for cp:
+Export list for k8scp:
 /opt/sfw *
 ```
 
 **5. ディレクトリをマウントします。/etc/fstabを編集しない限り、永続的なマウントにはならないことに注意してください。指定するノード名は cp ノードの名前に変更してください。**
 ```
-student@worker: ̃$ sudo mount setXX-cp:/opt/sfw /mnt
+student@worker: ̃$ sudo mount k8scp:/opt/sfw /mnt
 ```
 
 **6. スクリプトで作成されたhello.txtファイルが表示できることを確認します。**
@@ -63,8 +63,10 @@ student@worker: ̃$ ls -l /mnt
 total 4-rw-r--r-- 1 root root 9 Sep 28 17:55 hello.txt
 ```
 
-**7. cp ノードに戻り、PersistentVolume の種類を持つオブジェクトの YAML ファイルを作成します。付属のサンプルファイルでは、server: パラメータを編集する必要があります。cp サーバーのホスト名と、前のステップで作成したディレクトリを使用します。  
+**7. cp ノードに戻り、PersistentVolume の種類を持つオブジェクトの YAML ファイルを作成します。付属のサンプルファイルでは、server: パラメータを編集する必要があります。k8scp エイリアス名と、前のステップで作成したディレクトリを使用します。  
 構文のみがチェックされるので、名前やディレクトリが正しくなくてもエラーにはなりませんが、間違ったリソースを使用した Podは起動しません。なお、accessModes は現在のところ実際のアクセスには影響しないので、通常は Label として使用します。**  
+<br>
+**注意）テキストではコントロールプレーンノード名を指定していますが、今回はエイリアス名を使います**
 <br>
 **コントロールプレーンノードで実施**
 
