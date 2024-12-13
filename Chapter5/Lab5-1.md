@@ -76,7 +76,7 @@ student@cp: ̃$ vim $HOME/app1/simpleapp.yaml
 ```
 ![Chap5-1](/uploads/4c8eef0db98230656a4a4192e2977b4e/Chap5-1.png)
 
-[simpleapp.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter5/Labfiles/simpleapp.yaml)
+[simpleapp.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter5/Labfiles/simpleapp.yaml)
 
 **5. Deployment を削除し、新しいパラメータで再作成します。**
 ```
@@ -119,7 +119,7 @@ student@cp: ̃$ vim $HOME/app1/simpleapp.yaml
 
 ![Chap5-2](/uploads/5a6bf0e2b2ee872431ac982b9e4cc301/Chap5-2.png)
 
-[simpleapp.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter5/Labfiles/simpleapp-2.yaml)
+[simpleapp.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter5/Labfiles/simpleapp-2.yaml)
 
 **8. もう一度 Deployment を削除し、再作成します。Pod の再起動を確認します。**
 ```
@@ -182,7 +182,7 @@ student@cp: ̃$ vim car-map.yaml
 ```
 ![Chap5-3](/uploads/ac7ba8c7fd53b4e872955b6e6d06191a/Chap5-3.png)
 
-[car-map.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter5/Labfiles/car-map.yaml)
+[car-map.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter5/Labfiles/car-map.yaml)
 
 
 ```
@@ -212,7 +212,7 @@ student@cp: ̃$ vim $HOME/app1/simpleapp.yaml
 
 ![Chap5-4](/uploads/9cd25f03230cd885ebb76e8644d61539/Chap5-4.png)
 
-[simpleapp.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter5/Labfiles/simpleapp-3.yaml)
+[simpleapp.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter5/Labfiles/simpleapp-3.yaml)
 
 
 **13. Deployment を削除して再作成します。**
@@ -249,7 +249,7 @@ student@cp: ̃$ vim $HOME/app1/simpleapp.yaml
 
 ![Chap5-5](/uploads/bfc4fa9229f164cfd00725c1bc73c97d/Chap5-5.png)
 
-[simpleapp.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter5/Labfiles/simpleapp-4.yaml)
+[simpleapp.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter5/Labfiles/simpleapp-4.yaml)
 
 ```
 student@cp: ̃$ kubectl create -f $HOME/app1/simpleapp.yaml
@@ -288,7 +288,11 @@ student@cp: ̃$ kubectl exec -c simpleapp -it try1-7865dcb948-stb2n \
 Shelby student@cp:
 ```
 <br>
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter5/Lab5-2.md)
+
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter5/Lab5-2.md)
+
+
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31)
 
 
 
