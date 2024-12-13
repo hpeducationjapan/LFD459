@@ -12,7 +12,7 @@ student@cp:˜/app1$ vim simpleapp.yaml
 
 ![chap3-3](/uploads/0ea04a8eb2d5c64b3d4cc17face2576b/chap3-3.png)
 
-[simpleapp.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter3/Labfiles/simpleapp.yaml)
+[simpleapp.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter3/Labfiles/simpleapp.yaml)
 
 <br>
 
@@ -138,7 +138,7 @@ student@cp:˜/app1$ vim simpleapp.yaml
 ```
 ![chap3-4](/uploads/c554e0394e598b8323c7b077d9184479/chap3-4.png)
 
-[simpleapp.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter3/Labfiles/simpleapp-2.yaml)
+[simpleapp.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter3/Labfiles/simpleapp-2.yaml)
 
 <br>
 
@@ -243,6 +243,9 @@ ContainersReady  True
 
 以上
 
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter3/Lab3-4.md)
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter3/Lab3-4.md)
+
+
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31)
 
 
