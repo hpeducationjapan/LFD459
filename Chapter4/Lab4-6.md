@@ -5,8 +5,12 @@
 
 ![Chap4-10](/uploads/0ffee2693e83351f20f86e9cf9ce8f49/Chap4-10.png)
 
-[init-tester.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter4/Labfiles/init-tester.yaml)
+[init-tester.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter4/Labfiles/init-tester.yaml)
 
 
 <br>
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter4/Lab4-7.md)
+
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter4/Lab4-7.md)
+
+
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31)
