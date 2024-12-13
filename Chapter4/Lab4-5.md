@@ -2,7 +2,7 @@
 
 **1. vish/stress イメージを実行する新しい Pod を作成します。YAML stress.yaml ファイルは、コースの tarball に含まれています。または以下のLinkを参照してください。**
 
-[stress.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter4/Labfiles/stress.yaml)
+[stress.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter4/Labfiles/stress.yaml)
 
 ```
 student@cp: ̃$ vim stress.yaml
@@ -27,7 +27,7 @@ student@cp: ̃$ vim stress.yaml
 ```
 ![Chap4-8](/uploads/452526bb8299ac21de457895b49ef4b1/Chap4-8.png)
 
-[stress.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter4/Labfiles/stress-2.yaml)
+[stress.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter4/Labfiles/stress-2.yaml)
 
 **4. Deployment を再度作成して、Pod のステータスを確認します。OOMKilled ステータスが表示され、再起動の回数が増加していることが確認できるはずです。再起動の初期に Pod を参照すると、ステータスがRunning になることがあります。十分な時間待つと、CrashLoopBackOff が表示されるかもしれません。**
 ```
@@ -56,7 +56,7 @@ student@cp: ̃$ vim stress.yaml
 ```
 ![Chap4-9](/uploads/571536a251dc1c5a9ae144a45e4e5a37/Chap4-9.png)
 
-[stress.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter4/Labfiles/stress-3.yaml)
+[stress.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter4/Labfiles/stress-3.yaml)
 
 **stress.yaml内のnodeSelectorの変更を忘れずに**
 ```
@@ -79,5 +79,9 @@ deployment.apps "stressmeout" deleted
 ```
 
 <br>
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter4/Lab4-6.md)
+
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter4/Lab4-6.md)
+
+
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31)
 
