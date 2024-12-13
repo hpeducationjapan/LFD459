@@ -38,7 +38,7 @@ student@cp: ̃/app2$ vim newservice.yaml
 
 ![Chap7-1](/uploads/9fad79b535ef97997a3885532697e20c/Chap7-1.png)
 
-[newservice.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter7/Labfiles/newservice.yaml)
+[newservice.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter7/Labfiles/newservice.yaml)
 
 ```
 student@cp: ̃/app2$ kubectl create -f newservice.yaml
@@ -91,7 +91,7 @@ student@cp: ̃/app2$ vim newservice.yaml
 
 ![Chap7-2](/uploads/c957ad5629968c09a5b9ddb4cff2567f/Chap7-2.png)
 
-[newservice.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter7/Labfiles/newservice-2.yaml)
+[newservice.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter7/Labfiles/newservice-2.yaml)
 
 ```
 student@cp: ̃/app2$ kubectl delete svc secondapp ; kubectl create  -f newservice.yaml
@@ -146,7 +146,7 @@ student@cp: ̃/app2$ vim newservice.yaml
 
 ![Chap7-3](/uploads/59ed4c4b238f995d4f48865537b11bc9/Chap7-3.png)
 
-[newservice.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter7/Labfiles/newservice-3.yaml)
+[newservice.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter7/Labfiles/newservice-3.yaml)
 
 ```
 student@cp: ̃/app2$ kubectl delete svc secondapp ; kubectl create -f newservice.yaml
@@ -346,7 +346,11 @@ written to stdout ̃
 ```
 
 <br>
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter7/Lab7-2.md)
+
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter7/Lab7-2.md)
+
+
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31)
 
 
 
