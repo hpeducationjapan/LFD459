@@ -78,6 +78,10 @@ design2-766d48574f-5w274  1/1    Running           0         38m
 **9. 前の手順で好きな色に編集したラベルと-lを使ってPodを削除します。コマンドの詳細は省略されています。前のステップでこれらのコマンドを把握しておいてください。**
 
 <br>
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter4/Lab4-5.md)
+
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter4/Lab4-5.md)
+
+
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31)
 
 
