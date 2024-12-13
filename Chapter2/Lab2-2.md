@@ -29,8 +29,8 @@ $ tar -xvf LFD459_V1.31.1_SOLUTIONS.tar.xz
 **4. cp kubernetes サーバーのインストールと設定を開始するためのスクリプトを確認します。find コマンドが対象とする検索ディレクトリを、tarball をダウンロードした場所と方法に応じて、あなたのホームディレクトリなどに変更する必要があるかもしれません。**
 
 ファイルを作成するのではなく、位置を特定してカレントディレクトリにコピーする場合は、find コマンドが表示されます。今後のコマンドでは表示されない可能性があるので、参考までにマークしておいてください。  
-student@cp:〜$ find $HOME -name \<YAML File\>   
-student@cp:〜$ cp LFD459/\<Some Path\>/\<YAML File\> .  
+student\@cp:〜\$ find \$HOME -name \<YAML File\>   
+student\@cp:〜\$ cp LFD459/\<Some Path\>/\<YAML File\> \.  
 
 ```
 student@cp:〜$ find $HOME -name k8scp.sh 
