@@ -12,7 +12,7 @@ student@cp: ̃/app1$ vim simple.py
 ```
 ![Chap5-14](/uploads/659c535940e676791283df8765d365f5/Chap5-14.png)
 
-[simple.py](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter5/Labfiles/simple.py)
+[simple.py](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter5/Labfiles/simple.py)
 
 **2. 現在のイメージ、タグ、どれくらい前に作成されたかを表示します。**
 ```
@@ -249,5 +249,9 @@ try1-895fccfb-z46qr         2/2       Running       031s
 ```
 
 <br>
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter5/Lab5-5.md)
+
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter5/Lab5-5.md)
+
+
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31)
 
