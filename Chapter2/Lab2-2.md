@@ -87,7 +87,7 @@ kubeadm join 10.128.0.93:6443 --token zu7icq.2o0ouw7s044yi9w9 \
 <output_omitted>
 
 NAME STATUS ROLES AGE VERSION
-cp NotReady control-plane 20s v1.27.1
+cp NotReady control-plane 20s v1.31.1
 
 Script finished. Move to the next step
 ```
@@ -106,7 +106,7 @@ student@worker:˜$ more k8sWorker.sh
 ....
 # Install the Kubernetes software, and lock the version
 sudo apt update
-sudo apt -y install kubelet=1.27.1-00 kubeadm=1.27.1-00 kubectl=1.27.1-00
+sudo apt -y install kubelet=1.31.1-11 kubeadm=1.31.1-11 kubectl=1.31.1-11
 sudo apt-mark hold kubelet kubeadm kubectl
 
 # Ensure Kubelet is running
@@ -157,8 +157,8 @@ student@cp:˜$ echo "source <(kubectl completion bash)" >> $HOME/.bashrc
 student@cp:˜$ kubectl get node
 
 NAME   STATUS ROLES         AGE   VERSION
-cp     Ready  control-plane 4m11s v1.27.1
-worker Ready  <none>        61s   v1.27.1
+cp     Ready  control-plane 4m11s v1.31.1
+worker Ready  <none>        61s   v1.31.1
 
 ```
 
@@ -224,8 +224,8 @@ Taints: <none>
 student@cp:˜$ kubectl get nodes
 
 NAME   STATUS ROLES         AGE   VERSION
-cp     Ready  control-plane 6m1s  v1.27.1
-worker Ready  <none>        5m31s v1.27.1
+cp     Ready  control-plane 6m1s  v1.31.1
+worker Ready  <none>        5m31s v1.31.1
 ```
 
 以上
