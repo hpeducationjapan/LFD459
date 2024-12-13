@@ -64,5 +64,8 @@ student@cp:~$ kubectl delete -f architecture-review1.yaml
 
 以上
 
-[Top](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/tree/main)
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/tree/main)
+
+
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31)
 
