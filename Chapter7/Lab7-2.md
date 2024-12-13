@@ -234,7 +234,7 @@ student@cp: ̃$ vim ingress.yaml
 
 ![Chap7-11](/uploads/7fbd9a44e7812897e3ca406f60acbd45/Chap7-11.png)
 
-[ingress.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter7/Labfiles/ingress.yaml)
+[ingress.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter7/Labfiles/ingress.yaml)
 
 
 **17. 作成後、Ingress が動作していることを確認します。一致するヘッダーを渡さない場合は、404 エラーが発生するはずです。**
@@ -379,7 +379,7 @@ student@cp: ̃/app2$ kubectl edit ingress ingress-test
 
 ![Chap7-13](/uploads/acd9a0f5f0a0b58fc0f90794d48246a0/Chap7-13.png)
 
-[ingress-test](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter7/Labfiles/ingress-test)
+[ingress-test](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter7/Labfiles/ingress-test)
 
 
 **27. リモートシステムと同様に、ローカルで curl を使用して 2 番目のHost: 設定をテストします。<title> がデフォルトではないページを表示することを確認してください。どちらかのノードの IP を使用します。Linkerd GUI に新しいTO ラインが表示されるはずです。矢印のついた小さな青いボックスを選択すると、トラフィックが thirdpage に流れていることがわかります。**
@@ -400,5 +400,9 @@ student@cp: ̃/app2$ curl -H "Host: thirdpage.org" http://10.104.227.79
 
 
 <br>
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter7/Lab7-3.md)
+
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter7/Lab7-3.md)
+
+
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31)
 
