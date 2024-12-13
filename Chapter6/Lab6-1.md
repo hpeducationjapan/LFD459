@@ -39,11 +39,7 @@ student@cp: ̃/app2$ kubectl get pod secondapp -o yaml
 apiVersion: v1
 kind: Pod
 metadata:
-  annotations:
-    cni.projectcalico.org/containerID: f706f1c343de8749cb687db40....
-    cni.projectcalico.org/podIP: 192.168.158.97/32
-    cni.projectcalico.org/podIPs: 192.168.158.97/32
-  creationTimestamp: "2021-05-03T21:23:12Z"
+  creationTimestamp: "2023-12-11T21:23:12Z"
   name: secondapp
 <output_omitted>
 ```
