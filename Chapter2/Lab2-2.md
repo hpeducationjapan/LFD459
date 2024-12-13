@@ -37,9 +37,9 @@ student@cp:〜$ find $HOME -name k8scp.sh
 student@cp:〜$ more LFD459/SOLUTIONS/s_02/k8scp.sh
 
 ....
-# Install the Kubernetes software, and lock the version。
+# Install the Kubernetes software, and lock the version
 sudo apt update
-sudo apt -y install kubelet=1.27.1-00 kubeadm=1.27.1-00 kubectl=1.27.1-00
+sudo apt-get -y install kubelet=1.31.1-1.1 kubeadm=1.31.1-1.1 kubectl=1.31.1-1.1
 sudo apt-mark hold kubelet kubeadm kubectl
 
 # Ensure Kubelet is running
@@ -47,6 +47,7 @@ sudo systemctl enable --now kubelet
 
 # Disable swap just in case
 sudo swapoff -a
+
 ....
 ```
 
