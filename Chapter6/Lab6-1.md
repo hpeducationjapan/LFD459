@@ -19,7 +19,7 @@ student@cp: ̃/app2$ vim second.yaml
 ```
 ![Chap6-1](/uploads/a020b0632e8ff02502cd7fe3d6684b34/Chap6-1.png)
 
-[second.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter6/Labfiles/second.yaml)
+[second.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter6/Labfiles/second.yaml)
 
 **3. secondapp の Pod を作成し、実行されていることを確認します。前回の Deployment とは異なり、このアプリケーションは Podとして実行されています。YAML の出力を見て、Deployment がどのように見えるかを比較してください。ステータスセクションにはおそらく最も大きな違いがあるでしょう。**
 ```
@@ -103,7 +103,7 @@ student@cp: ̃/app2$ vim second.yaml
 
 ![Chap6-2](/uploads/99f6f00c6106fac4dfef53fbbce1ffb7/Chap6-2.png)
 
-[second.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter6/Labfiles/second-2.yaml)
+[second.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter6/Labfiles/second-2.yaml)
 
 **8. 再度 Pod を作成します。コンテナ内でシェルを実行し、/proc/1/statusの下にある Cap の設定を確認してください。前のインスタンスと異なっているはずです。**
 ```
@@ -139,5 +139,9 @@ WARNING: libcap needs an update (cap=40 should have a name).
 ```
 
 <br>
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter6/Lab6-2.md)
+
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter6/Lab6-2.md)
+
+
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31)
 
