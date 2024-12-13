@@ -85,7 +85,7 @@ student@cp: ̃$ vim PVol.yaml
 
 ![Chap5-6](/uploads/77d05eb5b60f93b7c9af95f7acda3da1/Chap5-6.png)
 
-[PVol.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter5/Labfiles/PVol.yaml)
+[PVol.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter5/Labfiles/PVol.yaml)
 
 **8. pvvol-1 という名前の新しい 1Gi ボリュームを作成し、確認します。ステータスがAvailable と表示されていることに注意してください。先ほど、イメージレジストリ用に 2 つの永続ボリュームを作成したことを思い出してください。**
 ```
@@ -121,7 +121,7 @@ student@cp: ̃$ vim pvc.yaml
 
 ![Chap5-7](/uploads/1ede4411250821e491ab86514de1e252/Chap5-7.png)
 
-[pvc.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter5/Labfiles/pvc.yaml)
+[pvc.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter5/Labfiles/pvc.yaml)
 
 **11. 新しい pvc を作成し、ステータスがbound であることを確認します。200Mi が提案されたにもかかわらず、サイズが1Gi であることに注意してください。少なくともそのサイズのボリュームしか使用できないため、少なくとも指定したサイズのスペースがある最初のボリュームが選択されました。**
 ```
@@ -158,7 +158,7 @@ student@cp: ̃$ vim $HOME/app1/simpleapp.yaml
 
 ![Chap5-8](/uploads/aa5ebae2ab2fae35d8f1eb767343e8cc/Chap5-8.png)
 
-[simpleapp.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter5/Labfiles/simpleapp-5.yaml)
+[simpleapp.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter5/Labfiles/simpleapp-5.yaml)
 
 **14. Deployment を削除して再作成します。**
 ```
@@ -183,4 +183,8 @@ student@cp: ̃$ kubectl describe pod try1-594fbb5fc7-5k7sj
 
 
 <br>
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter5/Lab5-3.md)
+
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter5/Lab5-3.md)
+
+
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31)
