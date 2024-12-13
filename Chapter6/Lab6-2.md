@@ -16,7 +16,7 @@ student@cp: ̃/app2$ vim secret.yaml
 
 ![Chap6-3](/uploads/68e8377b4be73417188cf826cfdaad2c/Chap6-3.png)
 
-[secret.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter6/Labfiles/secret.yaml)
+[secret.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter6/Labfiles/secret.yaml)
 
 **3. 新しいオブジェクトをクラスターに取り込みます。**
 ```
@@ -32,7 +32,7 @@ student@cp: ̃/app2$ vim second.yaml
 
 ![Chap6-4](/uploads/491e17e162bf8c85082546d972c38cbe/Chap6-4.png)
 
-[second.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter6/Labfiles/second-3.yaml)
+[second.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter6/Labfiles/second-3.yaml)
 
 ```
 student@cp: ̃/app2$ kubectl delete pod secondapp
@@ -91,5 +91,9 @@ lrwxrwxrwx    1 root     root            15 May 19 16:06 password -> ..data/pass
 **[コンテナ内ここまで]**
 
 <br>
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter6/Lab6-3.md)
+
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter6/Lab6-3.md)
+
+
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31)
 
