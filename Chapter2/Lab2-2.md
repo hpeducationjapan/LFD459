@@ -16,9 +16,10 @@ student@cp:˜$
 
 **2.  wget と tar コマンドを使用して、コースの tarball をダウンロードし、cp ノードとworkerノードに展開します。wget が見つからない場合は、インストールしてください。**
 ```
-$ wget https://cm.lf.training/LFD459/LFD459_V1.27.1_SOLUTIONS.tar.xz --user=LFtraining --password=Penguin2014
+$ wget https://cm.lf.training/LFD459/LFD459_V1.31.1_SOLUTIONS.tar.xz \
+--user=LFtraining --password=Penguin2014
 
-$ tar -xvf LFD459_V1.27.1_SOLUTIONS.tar.xz
+$ tar -xvf LFD459_V1.31.1_SOLUTIONS.tar.xz
 
 ```
 コースのtarballは更新されている場合があります。
