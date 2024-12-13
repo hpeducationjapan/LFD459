@@ -14,7 +14,7 @@ student@cp: ̃/app2$ vim allclosed.yaml
 
 ![Chap6-9](/uploads/8f51ae3d5cc5fdc7341b56ccd3d28c80/Chap6-9.png)
 
-[allclosed.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter6/Labfiles/allclosed.yaml)
+[allclosed.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter6/Labfiles/allclosed.yaml)
 
 
 **2. 新しい NetworkPolicy をテストする前に、このポリシーが適用されていない状態でネットワークアクセスが機能することを確認する必要があります。secondapp をアップデートして、nginx が動作する新しいコンテナを追加し、アクセスをテストしてください。まず、以下のように、nginx イメージと webserver という名前の 2 行を追加します。Pod が終了するまでに少し時間がかかるので、Pod を削除してからファイルを編集することにします。**
@@ -29,7 +29,7 @@ student@cp: ̃/app2$ vim second.yaml
 
 ![Chap6-10](/uploads/6a0101730d80f3e37f6e38243b43f5fb/Chap6-10.png)
 
-[second.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter6/Labfiles/second-5.yaml)
+[second.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter6/Labfiles/second-5.yaml)
 
 **3. 新しい Pod を作成します。コンテナは 1 つしか起動せず、Pod は ContainerCreating から Error、CrashLoopBackOff に移行することに注意してください。次のステップでエラーのトラブルシューティングを行います。**
 ```
@@ -81,7 +81,7 @@ student@cp: ̃/app2$ vim second.yaml
 ```
 ![Chap6-12](/uploads/b5cb3ae969e87ee35afb0150ebe949fb/Chap6-12.png)
 
-[second.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter6/Labfiles/second-6.yaml)
+[second.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter6/Labfiles/second-6.yaml)
 
 
 **7. 再度 Pod を作成します。今度は両方のコンテナが実行されるはずです。入力の速さによっては、前の Pod が完全に終了するのを待つ必要があるかもしれません。**
@@ -116,7 +116,7 @@ student@cp: ̃/app2$ vim second.yaml
 ```
 ![Chap6-13](/uploads/a94fec129bd16e0e1a1351a44d899dd1/Chap6-13.png)
 
-[second.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter6/Labfiles/second-7.yaml)
+[second.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter6/Labfiles/second-7.yaml)
 
 ```
 student@cp: ̃/app2$ kubectl create -f second.yaml
@@ -239,5 +239,9 @@ www.linux.com (151.101.185.5:80) open
 
 
 <br>
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter6/Lab6-5.md)
+
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter6/Lab6-5.md)
+
+
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31)
 
