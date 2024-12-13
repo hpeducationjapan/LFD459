@@ -51,7 +51,7 @@ student@cp: ̃/app2$ vim $HOME/app2/allclosed.yaml
 
 ![Chap6-15](/uploads/8779cf3829a3a1a6a80c0ac70f20a248/Chap6-15.png)
 
-[allclosed.yam](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter6/Labfiles/%20allclosed-2.yaml)
+[allclosed.yam](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter6/Labfiles/%20allclosed-2.yaml)
 
 ```
 student@cp: ̃/app2$ kubectl replace -f $HOME/app2/allclosed.yaml
@@ -100,7 +100,7 @@ student@cp: ̃/app2$ vim $HOME/app2/allclosed.yaml
 
 ![Chap6-16](/uploads/437a3c8cb6571788d0bdeb3cdd38a3ea/Chap6-16.png)
 
-[allclosed.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter6/Labfiles/allclosed-3.yaml)
+[allclosed.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter6/Labfiles/allclosed-3.yaml)
 
 **8. ポリシーを再作成し、その構成を確認します。**
 ```
@@ -159,7 +159,7 @@ student@cp: ̃/app2$ vim $HOME/app2/allclosed.yaml
 
 ![Chap6-17](/uploads/a54c27e8e6c27a1767870daa45271525/Chap6-17.png)
 
-[allclosed.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter6/Labfiles/allclosed-4.yaml)
+[allclosed.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter6/Labfiles/allclosed-4.yaml)
 
 ```
 student@cp: ̃/app2$ kubectl replace -f $HOME/app2/allclosed.yaml
@@ -194,5 +194,9 @@ networkpolicy.networking.k8s.io "deny-default" deleted
 ```
 
 <br>
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter6/Lab6-6.md)
+
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter6/Lab6-6.md)
+
+
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31)
 
