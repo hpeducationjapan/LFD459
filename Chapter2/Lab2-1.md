@@ -25,9 +25,10 @@ kubeadm ユーティリティは現在、すべてのノードで swap をオフ
 クラスタのセットアップを支援するために、シェルスクリプトとYAMLファイルのtarballをダウンロードしてください。k8scp.shとk8sWorker.shは、kubeadmを使用してKubernetesクラスタをデプロイし、ネットワークにProject Calicoを使用するスクリプトです。ファイルが見つからない場合は、ブラウザを使って親ディレクトリを探してみてください。
 
 ```
-$ wget https://cm.lf.training/LFD459/LFD459_V1.27.1_SOLUTIONS.tar.xz --user=LFtraining --password=Penguin2014
+$ wget  wget https://cm.lf.training/LFD459/LFD459 V1.31.1 SOLUTIONS.tar.xz \
+--user=LFtraining --password=Penguin2014
 
-$ tar -xvf LFD459_V1.27.1_SOLUTIONS.tar.xz
+$ tar -xvf LFD459 V1.31.1 SOLUTIONS.tar.xz
 
 ```
 
