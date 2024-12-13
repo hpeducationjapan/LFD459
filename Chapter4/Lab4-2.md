@@ -13,7 +13,7 @@ student@cp:〜$ vim job.yaml
 ```
 ![Chap4-1](/uploads/003c510567acc883a12ac1ed9b311213/Chap4-1.png)
 
-[job.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter4/Labfiles/job.yaml)
+[job.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter4/Labfiles/job.yaml)
 
 
 **2. Job を作成し、ベリファイして詳細を表示します。この例では、Job を 3 秒後にチェックし、完了後に再度チェックすることを示しています。入力の速さによって、異なる出力が表示される場合があります。**
@@ -82,7 +82,7 @@ student@cp: ̃$ vim job.yaml
 
 ![Chap4-2](/uploads/6b855e9009760b0f61ffa04a40fdf4ff/Chap4-2.png)
 
-[job.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter4/Labfiles/job-2.yaml)
+[job.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter4/Labfiles/job-2.yaml)
 
 **6. Job を再度作成します。Job を表示すると、COMPLETIONS が 5つのうち 0 から始まっていることに注意してください。**
 ```
@@ -130,7 +130,7 @@ student@cp:〜$ vim job.yaml
 
 ![Chap4-3](/uploads/bd7512dc10bf223ff1b89b5df1081ccb/Chap4-3.png)
 
-[job.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter4/Labfiles/job-3.yaml)
+[job.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter4/Labfiles/job-3.yaml)
 
 **10. Job を再度作成します。5 つすべてが完了するまで、Pod が 2 つずつデプロイされるのが見えるはずです。**
 ```
@@ -161,7 +161,7 @@ student@cp: ̃$ vim job.yaml
 ```
 ![Chap4-4](/uploads/93e0277114268696d500e0a453db8792/Chap4-4.png)
 
-[job.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter4/Labfiles/job-4.yaml)
+[job.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter4/Labfiles/job-4.yaml)
 
 
 **12. Job を削除し、再度作成します。4 回（2回かもしれません）実行された後、それ以上完了することなくエージングが継続されるはずです。**
@@ -214,5 +214,8 @@ student@cp: ̃$ kubectl delete jobs.batch sleepy
 job.batch "sleepy" deleted
 ```
 
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter4/Lab4-3.md)
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter4/Lab4-3.md)
+
+
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31)
 
