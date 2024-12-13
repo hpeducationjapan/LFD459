@@ -48,11 +48,11 @@ secret-access-sa 0       34s
 ```
 student@cp: ̃$ kubectl get clusterroles
 
-NAME                                                      AGE
-admin                                                     1d17h
-calico-cni-plugin                                         1d17h
-calico-kube-controllers                                   1d17h
-cluster-admin                                             1d17h
+NAME                                            AGE
+admin                                           1d17h
+cilium                                          1d17h
+cilium-operator                                 1d17h
+cluster-admin                                   1d17h
 <output_omitted>
 ```
 
