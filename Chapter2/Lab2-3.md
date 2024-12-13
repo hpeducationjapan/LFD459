@@ -25,7 +25,7 @@ student@cp:˜$ vim basic.yaml
 
 ![chap2-1](/uploads/c1500b110cdc15cfeaf470691415d30f/chap2-1.png)
 
-[basic.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter2/Labfiles/basic.yaml)
+[basic.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter2/Labfiles/basic.yaml)
 <br>
 
 
@@ -75,7 +75,7 @@ student@cp:˜$ vim basic.yaml
 ```
 ![chap2-2](/uploads/209089a3f305ef6b368291a5e5d73ade/chap2-2.png)
 
-[basic.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter2/Labfiles/basic-2.yaml)
+[basic.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter2/Labfiles/basic-2.yaml)
 
 <br>
 
@@ -114,7 +114,7 @@ student@cp:˜$ vim basicservice.yaml
 ```
 ![chap2-3](/uploads/924d5b5995cfc2dc4bafeda524015f98/chap2-3.png)
 
-[basicservice.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter2/Labfiles/basicservice.yaml)
+[basicservice.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter2/Labfiles/basicservice.yaml)
 
 <br>
 
@@ -125,7 +125,7 @@ student@cp:˜$ vim basic.yaml
 ```
 ![chap2-4](/uploads/c8fb42307ef72f2ffbd59e0c81754f42/chap2-4.png)
 
-[basic.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter2/Labfiles/basic-3.yaml)
+[basic.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter2/Labfiles/basic-3.yaml)
 
 <br>
 
@@ -180,7 +180,7 @@ student@cp:˜$ vim basicservice.yaml
 ```
 ![chap2-5](/uploads/c092fe7a49f97b238ca0abdfa879e05e/chap2-5.png)
 
-[basicservice.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter2/Labfiles/basicservice-2.yaml)
+[basicservice.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter2/Labfiles/basicservice-2.yaml)
 
 <br>
 
@@ -218,7 +218,8 @@ local$ curl http://35.238.3.83:31514
 
 以上
 
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter2/Lab2-4.md)
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter2/Lab2-4.md)
 
 
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31)
 
