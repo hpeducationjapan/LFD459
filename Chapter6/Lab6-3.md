@@ -29,7 +29,7 @@ student@cp: ̃$ vim serviceaccount.yaml
 
 ![Chap6-5](/uploads/241a875027cf763871ab4fdae55446c8/Chap6-5.png)
 
-[serviceaccount.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter6/Labfiles/serviceaccount.yaml)
+[serviceaccount.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter6/Labfiles/serviceaccount.yaml)
 
 ```
 student@cp: ̃$ kubectl create -f serviceaccount.yaml
@@ -75,7 +75,7 @@ student@cp: ̃$ vim clusterrole.yaml
 
 ![Chap6-6](/uploads/572431523562af9831d51f1afbcbf6ad/Chap6-6.png)
 
-[clusterrole.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter6/Labfiles/clusterrole.yaml)
+[clusterrole.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter6/Labfiles/clusterrole.yaml)
 
 **6. 新しいClusterRole を作成し、検証します。**
 ```
@@ -101,7 +101,7 @@ student@cp: ̃$ vim rolebinding.yaml
 
 ![Chap6-7](/uploads/ad34787088a5cb2afa73367f77f0f808/Chap6-7.png)
 
-[rolebinding.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter6/Labfiles/rolebinding.yaml)
+[rolebinding.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter6/Labfiles/rolebinding.yaml)
 
 **8. 新しいRoleBinding を作成し、検証します。**
 ```
@@ -132,7 +132,7 @@ student@cp: ̃$ vim $HOME/app2/second.yaml
 
 ![Chap6-8](/uploads/9d3ba638f5933c21da243f151130af9a/Chap6-8.png)
 
-[second.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter6/Labfiles/second-4.yaml)
+[second.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter6/Labfiles/second-4.yaml)
 
 **11. secondapp Pod がまだ稼働している場合は削除し、再度作成します。serviceAccount は、もはやdefault ではありません。**
 ```
@@ -150,4 +150,8 @@ serviceAccountName: secret-access-sa
 ```
 
 <br>
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter6/Lab6-4.md)
+
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter6/Lab6-4.md)
+
+
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31)
