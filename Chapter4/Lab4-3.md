@@ -15,7 +15,7 @@ student@cp: ̃$ vim cronjob.yaml
 ```
 ![Chap4-5](/uploads/7227f2d5382deae51447b2cc6ac8b649/Chap4-5.png)
 
-[cronjob.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter4/Labfiles/cronjob.yaml)
+[cronjob.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter4/Labfiles/cronjob.yaml)
 
 **3. 新しいCronJob を作成します。Job を表示します。CronJob が実行され、新しいバッチJob が生成されるまで、2 分かかります。**
 ```
@@ -64,7 +64,7 @@ student@cp: ̃$ vim cronjob.yaml
 
 ![Chap4-6](/uploads/00d8787afb27252ffd4c579bf53e30ac/Chap4-6.png)
 
-[cronjob.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter4/Labfiles/cronjob-2.yaml)
+[cronjob.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter4/Labfiles/cronjob-2.yaml)
 
 **6. CronJob を削除して再作成します。タイマーにより、バッチJob の作成と終了に数分かかる場合があります。**
 ```
@@ -121,5 +121,8 @@ cronjob.batch "sleepy" deleted
 ```
 
 <br>
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter4/Lab4-4.md)
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter4/Lab4-4.md)
+
+
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31)
 
