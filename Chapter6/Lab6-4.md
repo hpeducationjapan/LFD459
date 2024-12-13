@@ -172,6 +172,8 @@ status:
 ```
 student@cp: ̃/app2$ curl http://10.97.96.75
 
+curl: (7) Failed to connect to 10.97.96.75 port 80 after 0 ms: Couldn't connect to server
+
 ```
 
 **13. Service を編集します。Label を secondapp と一致するように変更し、nodePort を新しいポートに設定します。このポートは、ファイアウォールを扱うチームによって特別に開放されている可能性があります。**
