@@ -13,7 +13,7 @@ student@cp:˜$ vim basic.yaml
 ```
 ![chap2-6](/uploads/f822bb8066e727c93f0e9d090dd7fff4/chap2-6.png)
 
-[basic.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter2/Labfiles/basic-4.yaml)
+[basic.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter2/Labfiles/basic-4.yaml)
 
 <br>
 
@@ -57,7 +57,8 @@ pod "basicpod" deleted
 
 以上
 
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter2/Lab2-5.md)
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter2/Lab2-5.md)
 
 
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31)
 
