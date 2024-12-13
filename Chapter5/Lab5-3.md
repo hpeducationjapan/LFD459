@@ -28,7 +28,7 @@ student@cp: ̃$ vim weblog-pv.yaml
 
 ![Chap5-9](/uploads/cf8bc7f27b943b65217a2b22880f3151/Chap5-9.png)
 
-[weblog-pv.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter5/Labfiles/weblog-pv.yaml)
+[weblog-pv.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter5/Labfiles/weblog-pv.yaml)
 
 
 **4. 新しいPV を作成し、それが存在しており、Available というステータスが表示されていることを確認します。**
@@ -51,7 +51,7 @@ student@cp: ̃$ vim weblog-pvc.yaml
 
 ![Chap5-10](/uploads/07ea0dcc4add485922f38f1ac8b60a13/Chap5-10.png)
 
-[weblog-pvc.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter5/Labfiles/weblog-pvc.yaml)
+[weblog-pvc.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter5/Labfiles/weblog-pvc.yaml)
 
 **6. PVC を作成し、以前に作成したPV に Bound として表示されることを確認します。**
 ```
@@ -72,7 +72,7 @@ student@cp: ̃$ vim basic.yaml
 ```
 ![Chap5-11](/uploads/b66e14661c5d4db7cb3285da8e8f6a1e/Chap5-11.png)
 
-[basic.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter5/Labfiles/basic.yaml)
+[basic.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter5/Labfiles/basic.yaml)
 
 **8. この時点で、再び Pod を作成することができます。シェルを作成すると、nginx のaccess.logはもはやstdoutを指すシンボリックリンクではなく、書き込み可能な長さがゼロのファイルになっていることがわかります。ログファイルの tailf を実行したままにしておきます。**
 ```
@@ -132,7 +132,7 @@ student@cp: ̃$ vim weblog-configmap.yaml
 
 ![Chap5-12](/uploads/e4b3283ba58e1daaefb2fe764506b3b2/Chap5-12.png)
 
-[weblog-configmap.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter5/Labfiles/weblog-configmap.yaml)
+[weblog-configmap.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter5/Labfiles/weblog-configmap.yaml)
 
 **12. 新しいconfigMapを作成します。**
 ```
@@ -174,7 +174,7 @@ student@cp: ̃$ vim basic.yaml
 ```
 ![Chap5-13](/uploads/33e163938c46cd54303a05483e8d355b/Chap5-13.png)
 
-[basic.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter5/Labfiles/basic-3.yaml)
+[basic.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter5/Labfiles/basic-3.yaml)
 
 **15. この時点で、Pod を削除して再作成することで、ConfigMap が新しい Pod で使用されるようになるなどの変更を行うことができます。**
 ```
@@ -248,7 +248,10 @@ student@cp: ̃$  kubectl logs basicpod fdlogger
 ```
 
 <br>
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.26/-/blob/main/Chapter5/Lab5-4.md)
+
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter5/Lab5-4.md)
+
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31)
 
 
 
