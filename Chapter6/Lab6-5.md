@@ -7,27 +7,42 @@ student@cp: ̃/app2$ kubectl create -f $HOME/app2/allclosed.yaml
 networkpolicy.networking.k8s.io/deny-defaultcreated
 ```
 
-**2. もう一度、ingress と egress のテストを使用してください。このあとの 4 つのうち 3 つは最終的にタイムアウトするはずです。まず、クラスターの外からテストを始めてみて、待ちくたびれたら中断してください。**
+**2. もう一度、ingress と egress のテストを使用してください。このあとの 4 つのうち 3 つは最終的にタイムアウトするはずです。まず、test Pod からのアクセスを確認します。必要に応じて中断してください。**
 ```
-[user@laptop  ̃]$ curl http://35.184.219.5:32000
+student@cp: ̃/app2$ kubectl exec -ti test -- sh
 
-curl:(7) Failed to connect to 35.184.219.5 port 
-32000: Connection timed out
-```
-
-**3. そして、ホストからコンテナへテストします。**
-```
-student@cp: ̃/app2$ curl http://10.97.96.75:80
-
-curl: (7) Failed to connect to 10.97.96.75 port 80: Connection timed out
+/ #
 ```
 
-**4. 次に、egress をテストします。コンテナからコンテナへは、フィルターが Pod の外側にあるため動作するはずです。次に、外部のWeb ページへの egress をテストしてください。最終的にタイムアウトするはずです。**
+**[test Pod内]**
+
+```
+/ # wget -T 1 -O - secondapp
+
+wget: bad address 'secondapp'
+```
+
+```
+/ # ping -c5 10.0.1.87
+
+PING 10.0.1.87 (10.0.1.87): 56 data bytes
+
+--- 10.0.1.87 ping statistics ---
+5 packets transmitted, 0 packets received, 100% packet loss
+```
+```
+/ # exit
+```
+
+**[test Podここまで]**
+
+
+**3. 次に、secondapp Podへ接続して egress をテストします。コンテナからコンテナへは、フィルターが Pod の外側にあるため動作するはずです。次に、外部のWeb ページへの egress をテストしてください。最終的にタイムアウトするはずです。**
 ```
 student@cp: ̃/app2$ kubectl exec -it -c busy secondapp -- sh
 ```
 
-**[コンテナ内]**
+**[secondapp Podコンテナ内]**
 ```
 /$ nc -vz 127.0.0.1 80
 
@@ -42,9 +57,9 @@ nc: bad address'www.linux.com'
 /$ exit
 ```
 
-**[コンテナ内ここまで]**
+**[secondapp Podコンテナここまで]**
 
-**5. NetworkPolicy を更新し、Egress の行をコメントアウトします。その後、ポリシーを置き換えます。**
+**4. NetworkPolicy を更新し、Egress の行をコメントアウトします。その後、ポリシーを置き換えます。**
 ```
 student@cp: ̃/app2$ vim $HOME/app2/allclosed.yaml
 ```
@@ -59,41 +74,25 @@ student@cp: ̃/app2$ kubectl replace -f $HOME/app2/allclosed.yaml
 networkpolicy.networking.k8s.io/deny-default replaced
 ```
 
-**6. 外部サイトへの egress のアクセスをテストします。ログインした状態でコンテナ内の eth0 の IP アドレスを取得します。この IPは以下の例では192.168.55.91 となっていますが、異なる場合があります。**
+**5. test Podに接続して、外部サイトへの egress のアクセスをテストします。www.linux.comへのアクセスが open になっているはずです。**
 ```
 student@cp: ̃/app2$ kubectl exec -it -c busy secondapp -- sh
 ```
-**[コンテナ内]**
+
+**[secondapp Podコンテナ内]**
 ```
 / $ nc -vz www.linux.com 80
 
 www.linux.com (151.101.185.5:80) open
 ```
-```
-/ $ ip a
 
-1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue qlen 1000
-    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
-    inet 127.0.0.1/8 scope host lo
-      valid_lft forever preferred_lft forever
-    inet6 ::1/128 scope host
-      valid_lft forever preferred_lft forever
-2: tunl0@NONE: <NOARP> mtu 1480 qdisc noop qlen 1000
-    link/ipip 0.0.0.0 brd 0.0.0.0
-4: eth0@if59: <BROADCAST,MULTICAST,UP,LOWER_UP,M-DOWN> mtu 1500 qdisc noqueue
-    link/ether 1e:c8:7d:6a:96:c3 brd ff:ff:ff:ff:ff:ff
-    inet 192.168.55.91/32 scope global eth0
-      valid_lft forever preferred_lft forever
-    inet6 fe80::1cc8:7dff:fe6a:96c3/64 scope link
-      valid_lft forever preferred_lft forever
-```
 ```
 / $ exit
 ```
 
 **[コンテナ内ここまで]**
 
-**7. ここで、nginx コンテナのみへの ingress を許可するセレクタを追加します。eth0 の範囲から IP を使用します。**
+**6. ここで、nginx コンテナへの ingress を許可するセレクタを追加します。**
 ```
 student@cp: ̃/app2$ vim $HOME/app2/allclosed.yaml
 ```
@@ -102,7 +101,7 @@ student@cp: ̃/app2$ vim $HOME/app2/allclosed.yaml
 
 [allclosed.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter6/Labfiles/allclosed-3.yaml)
 
-**8. ポリシーを再作成し、その構成を確認します。**
+**7. ポリシーを再作成し、その構成を確認します。**
 ```
 student@cp: ̃/app2$ kubectl replace -f $HOME/app2/allclosed.yaml
 
@@ -125,27 +124,68 @@ items:
 <output_omitted>
 ```
 
-**9. コンテナへのアクセスは、curl と ping の両方でテストし、使用する IP アドレスは、コンテナのIP アドレスを使います。ping を使うには iputils-ping などのインストールが必要な場合があります。**
-<br>
-※ServiceのCluster-IPを指定するとpingは失敗します※
+**8. test コンテナを使って、secondapp Podへのアクセスを確認します。**
 ```
-student@cp: ̃/app2$ kubectl run -it test --rm=true --image alpine -- ping -c5 192.168.55.91
+student@cp: ̃/app2$ kubectl exec -ti test -- sh
 
+/ #
+```
 
-If you don't see a command prompt, try pressing enter.
-64 bytes from 192.168.1.45: seq=1 ttl=63 time=0.094 ms
-64 bytes from 192.168.1.45: seq=2 ttl=63 time=0.102 ms
-64 bytes from 192.168.1.45: seq=3 ttl=63 time=0.103 ms
-64 bytes from 192.168.1.45: seq=4 ttl=63 time=0.111 ms
---- 192.168.1.45 ping statistics ---
+**[test Pod内]**
+
+```
+/ # wget -T 1 -O - secondapp
+
+Connecting to secondapp (10.102.169.4:80)
+writing to stdout
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome to nginx!</title>
+<style>
+html { color-scheme: light dark; }
+body { width: 35em; margin: 0 auto;
+font-family: Tahoma, Verdana, Arial, sans-serif; }
+</style>
+</head>
+<body>
+<h1>Welcome to nginx!</h1>
+<p>If you see this page, the nginx web server is successfully installed and
+working. Further configuration is required.</p>
+
+<p>For online documentation and support please refer to
+<a href="http://nginx.org/">nginx.org</a>.<br/>
+Commercial support is available at
+<a href="http://nginx.com/">nginx.com</a>.</p>
+
+<p><em>Thank you for using nginx.</em></p>
+</body>
+</html>
+-                    100% |**********************************************************************************************|   615  0:00:00 ETA
+written to stdout
+```
+
+```
+/ # ping -c5 10.0.1.87
+
+PING 10.0.1.87 (10.0.1.87): 56 data bytes
+64 bytes from 10.0.1.87: seq=0 ttl=63 time=0.149 ms
+64 bytes from 10.0.1.87: seq=1 ttl=63 time=0.068 ms
+64 bytes from 10.0.1.87: seq=2 ttl=63 time=0.073 ms
+64 bytes from 10.0.1.87: seq=3 ttl=63 time=0.070 ms
+64 bytes from 10.0.1.87: seq=4 ttl=63 time=0.094 ms
+
+--- 10.0.1.87 ping statistics ---
 5 packets transmitted, 5 packets received, 0% packet loss
-round-trip min/avg/max = 0.094/0.216/0.672 ms
-Session ended, resume using 'kubectl attach test -c test -i -t' command when the pod is running
-pod "test" deleted
-
+round-trip min/avg/max = 0.068/0.090/0.149 ms
+```
+```
+/ # exit
 ```
 
-**10. ポート80 の TCP トラフィックのイングレスのみを許可するようにポリシーを更新し、テストしてください。curlはうまくいくはずですがPingは失敗するはずです。ports の項目は、数行上の from の項目と同じ並びにします。**
+**[test Podここまで]**
+
+**9. ポート80 の TCP トラフィックのイングレスのみを許可するようにポリシーを更新し、テストしてください。wget はうまくいくはずですが ping は失敗するはずです。ports の項目は、数行上の from の項目と同じ並びにします。**
 ```
 student@cp: ̃/app2$ vim $HOME/app2/allclosed.yaml
 ```
@@ -159,27 +199,63 @@ student@cp: ̃/app2$ kubectl replace -f $HOME/app2/allclosed.yaml
 
 networkpolicy.networking.k8s.io/deny-default replaced
 ```
-```
-student@cp: ̃/app2$ curl http://192.168.55.91
 
+```
+student@cp: ̃/app2$ kubectl exec -ti test -- sh
+
+/ #
+```
+
+**[test Pod内]**
+
+```
+/ # wget -T 1 -O - secondapp
+
+Connecting to secondapp (10.102.169.4:80)
+writing to stdout
 <!DOCTYPE html>
 <html>
 <head>
 <title>Welcome to nginx!</title>
-<output_omitted>
+<style>
+html { color-scheme: light dark; }
+body { width: 35em; margin: 0 auto;
+font-family: Tahoma, Verdana, Arial, sans-serif; }
+</style>
+</head>
+<body>
+<h1>Welcome to nginx!</h1>
+<p>If you see this page, the nginx web server is successfully installed and
+working. Further configuration is required.</p>
+
+<p>For online documentation and support please refer to
+<a href="http://nginx.org/">nginx.org</a>.<br/>
+Commercial support is available at
+<a href="http://nginx.com/">nginx.com</a>.</p>
+
+<p><em>Thank you for using nginx.</em></p>
+</body>
+</html>
+-                    100% |**********************************************************************************************|   615  0:00:00 ETA
+written to stdout
 ```
 
-**11. 5 回の Ping はすべて失敗し、受信はゼロになるはずです。**
 ```
-student@cp: ̃/app2$ ping -c5 192.168.55.91
+/ # ping -c5 10.0.1.87
 
-PING 192.168.55.91 (192.168.55.91) 56(84) bytes of data.
+PING 10.0.1.87 (10.0.1.87): 56 data bytes
 
---- 192.168.55.91 ping statistics ---
-5 packets transmitted, 0 received, 100% packet loss, time 4098m
+--- 10.0.1.87 ping statistics ---
+5 packets transmitted, 0 packets received, 100% packet loss
+```
+```
+/ # exit
 ```
 
-**12. レジストリや他の Pod にアクセスしたい場合に備えて、default-deny ポリシーを削除しておくとよいでしょう。**
+**[test Podここまで]**
+
+
+**10. レジストリや他の Pod にアクセスしたい場合に備えて、default-deny ポリシーを削除しておきましょう。**
 ```
 student@cp: ̃/app2$ kubectl delete networkpolicies deny-default
 
