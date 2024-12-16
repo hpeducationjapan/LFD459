@@ -97,7 +97,7 @@ www.linux.com (151.101.185.5:80) open
 student@cp: ̃/app2$ vim $HOME/app2/allclosed.yaml
 ```
 
-![Chap6-16](/uploads/437a3c8cb6571788d0bdeb3cdd38a3ea/Chap6-16.png)
+![Chap6-18](/uploads/9d0cdd2aff44617ff2bdebaf1f9e629a/Chap6-18.png)
 
 [allclosed.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter6/Labfiles/allclosed-3.yaml)
 
