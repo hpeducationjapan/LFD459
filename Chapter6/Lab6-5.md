@@ -190,7 +190,7 @@ round-trip min/avg/max = 0.068/0.090/0.149 ms
 student@cp: ̃/app2$ vim $HOME/app2/allclosed.yaml
 ```
 
-![Chap6-17](/uploads/a54c27e8e6c27a1767870daa45271525/Chap6-17.png)
+![Chap6-19](/uploads/3e36edcae50c7ccf6ed93700b08acab0/Chap6-19.png)
 
 [allclosed.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter6/Labfiles/allclosed-4.yaml)
 
