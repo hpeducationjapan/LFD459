@@ -176,7 +176,7 @@ curl: (7) Failed to connect to 10.97.96.75 port 80 after 0 ms: Couldn't connect 
 
 ```
 
-**13. Service を編集します。Label を secondapp と一致するように変更し、nodePort を新しいポートに設定します。このポートは、ファイアウォールを扱うチームによって特別に開放されている可能性があります。**
+**13. Service を編集します。Label を secondapp と一致するように変更し、nodePort を新しいポートに設定します。**
 ```
 student@cp: ̃/app2$ kubectl edit svc secondapp
 ```
@@ -192,37 +192,85 @@ NAME          TYPE      CLUSTER-IP     EXTERNAL-IP    PORT(S)        AGE
 secondapp     NodePort  10.97.96.75    <none>         80:32000/TCP   5m
 ```
 
-**15. ハイポートへのアクセスをテストします。ClusterIP:<low-port-number> のノードからテストしても、外部のhostIP:<high-port-number>からテストしても、デフォルトの nginx welcome ページが表示されるはずです。ハイポートはランダムに生成されるので、それが利用可能であることを確認してください。両方のノードが 32000 番ポートで Web サーバーを公開しているはずです。この例では、curl コマンドを使用していますが、ウェブブラウザを使用することもできます。**
+**15. Network Policyを適用する前に準備とテストをしておきます。secondapp Pod のIPアドレスを確認しましょう。**
 ```
-student@cp: ̃/app2$ curl http://10.97.96.75
+student@set1-cp:~/app2$ kubectl get pod -o wide
+NAME        READY   STATUS    RESTARTS   AGE   IP          NODE          NOMINATED NODE   READINESS GATES
+secondapp   2/2     Running   0          39m   10.0.1.87   set1-worker   <none>           <none>
+```
 
+**16. テスト用のPodを1つ作成します。イメージはalpineを使いましょう**
+```
+student@cp: ̃/app2$ kubectl run test --image alpine -- sleep 3600
+
+pod/test created
+```
+<br>
+
+**15. テストPod からsecondapp Pod へのアクセスをテストします。curl コマンドが使えないので wget を使います。また ping でも確認しましょう。wget はサービス名、ping は Pod のIPアドレスを使います。**
+```
+student@cp: ̃/app2$ kubectl exec test -- sh
+
+/ #
+```
+**[testコンテナ内]**
+
+<br>
+
+```
+/ # wget -T 1 -O - secondapp
+Connecting to secondapp (10.102.169.4:80)
+writing to stdout
 <!DOCTYPE html>
 <html>
 <head>
 <title>Welcome to nginx!</title>
-<output_omitted>
-```
-```
-student@cp: ̃/app2$ curl -4 ifconfig.io
+<style>
+html { color-scheme: light dark; }
+body { width: 35em; margin: 0 auto;
+font-family: Tahoma, Verdana, Arial, sans-serif; }
+</style>
+</head>
+<body>
+<h1>Welcome to nginx!</h1>
+<p>If you see this page, the nginx web server is successfully installed and
+working. Further configuration is required.</p>
 
-35.184.219.5
-```
-```
-[user@laptop  ̃]$ curl http://35.184.219.5:32000
+<p>For online documentation and support please refer to
+<a href="http://nginx.org/">nginx.org</a>.<br/>
+Commercial support is available at
+<a href="http://nginx.com/">nginx.com</a>.</p>
 
-<!DOCTYPE html>
-<html>
-<head>
-<title>Welcome to nginx!</title>
-<output_omitted>
+<p><em>Thank you for using nginx.</em></p>
+</body>
+</html>
+-                    100% |**********************************************************************************************|   615  0:00:00 ETA
+written to stdout
+```
+```
+/ # ping -c5 10.0.1.87
+PING 10.0.1.87 (10.0.1.87): 56 data bytes
+64 bytes from 10.0.1.87: seq=0 ttl=63 time=0.084 ms
+64 bytes from 10.0.1.87: seq=1 ttl=63 time=0.084 ms
+64 bytes from 10.0.1.87: seq=2 ttl=63 time=0.071 ms
+^C
+--- 10.0.1.87 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 0.071/0.079/0.084 ms
+
+```
+```
+/ # exit
 ```
 
-**16. ここで、コンテナから外界への egress をテストします。netcat コマンドを使って、ポート 80 で動作している Web サーバーへのアクセスを確認することにします。まず、nginx へのローカルアクセスをテストし、次にリモートサーバーをテストします。**
+**[testコンテナここまで]**
+
+**16. 次にsecondapp Pod内コンテナから外への egress アクセスをテストします。netcat コマンドを使って、ポート 80 で動作している Web サーバーへのアクセスを確認することにします。まず、nginx へのローカルアクセスをテストし、次にwww.linux.comを使ってリモートサーバーをテストします。**
 ```
 student@cp:~/app2$ kubectl exec -it -c busy secondapp -- sh
 ```
 
-**[コンテナ内]**
+**[secondapp コンテナ内]**
 ```
 /$ nc -vz 127.0.0.1 80
 
@@ -237,7 +285,7 @@ www.linux.com (151.101.185.5:80) open
 /$ exit
 ```
 
-**[コンテナ内ここまで]**
+**[secondapp コンテナここまで]**
 
 
 <br>
