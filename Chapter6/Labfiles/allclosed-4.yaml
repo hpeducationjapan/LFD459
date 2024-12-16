@@ -6,11 +6,9 @@ spec:
   podSelector: {}
   policyTypes:
   - Ingress
-  ingress:     #<-- Add this and following three lines
+  ingress:
   - from:
-    - ipBlock:
-        cidr: 192.168.0.0/16
-    ports:                     #<-- Add this and two following lines
+    - podSelector: {}
+    ports:
     - port: 80
       protocol: TCP
-#  - Egress    #<-- Comment out this line
