@@ -129,27 +129,20 @@ items:
 <br>
 ※ServiceのCluster-IPを指定するとpingは失敗します※
 ```
-student@cp: ̃/app2$ curl http://192.168.55.91
+student@cp: ̃/app2$ kubectl run -it test --rm=true --image alpine -- ping -c5 192.168.55.91
 
-<!DOCTYPEhtml>
-<html>
-<head>
-<title>Welcome to nginx!</title>
-<output_omitted>
-```
-```
-student@cp: ̃/app2$ping -c5 192.168.55.91
 
-PING 192.168.55.91 (192.168.55.91) 56(84) bytes of data.
-64 bytes from 192.168.55.91: icmp_seq=1 ttl=63 time=1.11 ms
-64 bytes from 192.168.55.91: icmp_seq=2 ttl=63 time=0.352 ms
-64 bytes from 192.168.55.91: icmp_seq=3 ttl=63 time=0.350 ms
-64 bytes from 192.168.55.91: icmp_seq=4 ttl=63 time=0.359 ms
-64 bytes from 192.168.55.91: icmp_seq=5 ttl=63 time=0.295 ms
+If you don't see a command prompt, try pressing enter.
+64 bytes from 192.168.1.45: seq=1 ttl=63 time=0.094 ms
+64 bytes from 192.168.1.45: seq=2 ttl=63 time=0.102 ms
+64 bytes from 192.168.1.45: seq=3 ttl=63 time=0.103 ms
+64 bytes from 192.168.1.45: seq=4 ttl=63 time=0.111 ms
+--- 192.168.1.45 ping statistics ---
+5 packets transmitted, 5 packets received, 0% packet loss
+round-trip min/avg/max = 0.094/0.216/0.672 ms
+Session ended, resume using 'kubectl attach test -c test -i -t' command when the pod is running
+pod "test" deleted
 
---- 192.168.55.91 ping statistics ---
-5 packets transmitted, 5 received, 0% packet loss, time 4054ms
-rtt min/avg/max/mdev = 0.295/0.495/1.119/0.312 ms
 ```
 
 **10. ポート80 の TCP トラフィックのイングレスのみを許可するようにポリシーを更新し、テストしてください。curlはうまくいくはずですがPingは失敗するはずです。ports の項目は、数行上の from の項目と同じ並びにします。**
