@@ -78,7 +78,7 @@ student@cp: ̃/app2$ kubectl edit svc web -n linkerd-viz
 
 **4. ローカルブラウザーでパブリック IP にアクセスするテストを行ってください。IP は、以下に示すものとは異なるでしょう。**
 ```
-student@cp: ̃/app2$ curl ifconfig.io
+student@cp: ̃/app2$ curl -4 ifconfig.io
 
 104.197.159.20
 ```
