@@ -73,7 +73,7 @@ student@cp: ̃/app2$ kubectl create deployment newserver --image=httpd
 
 **6. newserver Label を確認します。**
 
-**7. kubectl edit を使用して、newserver の Label をセレクタとして使用するように Service を変更します。**
+**7. kubectl edit を使用して、newserver の Label をセレクタとして使用するように secondapp Service を変更します。**
 
 **8. Service が新しいコンテンツを表示し、デフォルトの nginx ページが表示されないことをテストします**
 ```
