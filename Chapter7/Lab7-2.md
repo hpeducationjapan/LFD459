@@ -234,8 +234,7 @@ default      nginx-b68dd9f75-h6ww7                       1/1     Running   0    
 ```
 student@cp: ̃$ vim ingress.yaml
 ```
-
-![Chap7-11](/uploads/7fbd9a44e7812897e3ca406f60acbd45/Chap7-11.png)
+![Chap7-16](/uploads/e5b22829765c56d511eb79269f4678fa/Chap7-16.png)
 
 [ingress.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter7/Labfiles/ingress.yaml)
 
