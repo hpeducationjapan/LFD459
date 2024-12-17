@@ -94,7 +94,7 @@ student@cp: ̃/app2$ curl -4 ifconfig.io
 
 **6. Linkerd が Deployment などのオブジェクトに注意を払うようにするためには、そのオブジェクトに Annotation を追加する必要があります。linkerd inject コマンドはこの Annotation 追加を行います。YAML を生成し、それを linkerd にパイプし、再度kubectl にパイプします。オブジェクトの作成方法についてエラーが出るかもしれませんが、正常に処理されます。バックスラッシュを省略すれば、コマンドは 1 行で実行できます。**
 ```
-student@cp: ̃/app2$  kubectl -n multitenant get deploy mainapp -o yaml | \linkerd inject - | kubectl apply -f -
+student@cp: ̃/app2$  kubectl -n multitenant get deploy mainapp -o yaml | linkerd inject - | kubectl apply -f -
 
 <output_omitted>
 ```
