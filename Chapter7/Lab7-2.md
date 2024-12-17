@@ -256,7 +256,7 @@ ingress-test   <none>   www.example.com             80      5s
 student@cp: ̃$ kubectl get pod -o wide |grep myingress
 
 myingress-ingress-nginx-controller-mrqt5   1/1     Running   0          8m9s    192.168.219.118  cp   <none>           <none>
-myingress-ingress-nginx-controller-pkdxm   1/1     Running   0          8m9s    192.168.219.118  cp   <none>           <none>
+myingress-ingress-nginx-controller-pkdxm   1/1     Running   0          8m9s    192.168.219.119  cp   <none>           <none>
 ```
 ```
 student@cp: ̃/ingress-nginx$ curl 192.168.219.118
