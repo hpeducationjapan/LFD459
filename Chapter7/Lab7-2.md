@@ -17,7 +17,7 @@ student@cp: ̃/app2$ vim setup.sh
 ```
 ![Chap7-15](/uploads/7d39095bd807fd6973da3204878020fd/Chap7-15.png)
 
-上記のところを安定バージョンである 2.14.9 に書き換えてください。  
+5行目付近のLINKERD2_VERSION=${LINKERD2_VERSION:以降を上記のように -stable-2.14.9 に書き換えてください。  
  <br>
  <br>
 
@@ -72,6 +72,8 @@ student@cp: ̃/app2$ kubectl -n linkerd-viz edit deploy web
 **3. ここで、http の nodePort と type を NodePort になるように編集します。**
 ```
 student@cp: ̃/app2$ kubectl edit svc web -n linkerd-viz
+
+32行目付近と43行目付近です。
 ```
 
 ![Chap7-6](/uploads/04b9d539841f7e6a783be672c4776100/Chap7-6.png)
