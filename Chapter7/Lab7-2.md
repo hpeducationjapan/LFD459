@@ -304,7 +304,7 @@ student@cp: ̃/ingress-nginx$ curl -H "Host: www.example.com" http://10.104.227.
 
 **20. Linkerd 用の ingress pods に Annotation を追加することができます。いくつか警告が出ますが、コマンドは動作します。**
 ```
-student@cp: ̃/ingress-nginx$ kubectl get ds myingress-ingress-nginx-controller -o yaml  | \linkerd inject --ingress - | kubectl apply -f -
+student@cp: ̃/ingress-nginx$ kubectl get ds myingress-ingress-nginx-controller -o yaml  | linkerd inject --ingress - | kubectl apply -f -
 
 daemonset "myingress-ingress-nginx-controller" injected
 
