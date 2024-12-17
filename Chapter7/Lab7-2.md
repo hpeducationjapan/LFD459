@@ -318,6 +318,8 @@ daemonset.apps/myingress-ingress-nginx-controller configured
 
 **21. Top ページに移動し、Namespace を default に変更します。更に Resource を daemonset/myingress-ingress-nginx-controllerに変更します。start に押して、さらに多くのトラフィックを Ingress コントローラーに渡します。GUI でトラフィックメトリクスを表示します。次のステップで追加された別のページを見ることができるように、top を実行させてください。**
 
+Top→NamespaceをDefault→Resourceをdaemonset/myingress-ingress-nginx-controllerにしてSTART  
+
 ![Chap7-12](/uploads/0b1e9519709f7efc1e278c33395e2b6f/Chap7-12.png)
 
 **22. この時点で、さらに多くのウェブサーバーを追加していくことになります。もう 1 つ設定し、それを何度でも繰り返すことができます。まずは、別の nginx サーバーをデプロイすることから始めます。Label を付けて、ポート80 を公開します。**
