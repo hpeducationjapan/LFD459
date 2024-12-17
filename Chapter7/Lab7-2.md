@@ -193,19 +193,21 @@ student@cp: ̃/ingress-nginx$ vim values.yaml
 ```
 student@cp: ̃/ingress-nginx$ helm install myingress .
 
+
 NAME: myingress
-LAST DEPLOYED: Wed May 19 22:24:27 2021
+LAST DEPLOYED: Wed May 19 22:24:27 2024
 NAMESPACE: default
 STATUS: deployed
 REVISION: 1
 TEST SUITE: None
-NOTES:The ingress-nginx controller has been installed.
+NOTES:
+The ingress-nginx controller has been installed.
 It may take a few minutes for the LoadBalancer IP to be available.
 You can watch the status by running
 'kubectl --namespace default get services -o wide -w myingress-ingress-nginx-controller'
-
 An example Ingress that makes use of the controller:
 <output_omitted>
+
 ```
 
 **15. 現在、Ingress コントローラーが稼働していますが、ルールはまだありません。存在するリソースを表示します。-w オプションを使用して、Ingress コントローラー Service が表示されるのを確認します。利用可能になったら、ctrl-c で終了し、次のコマンドに進みます。**
