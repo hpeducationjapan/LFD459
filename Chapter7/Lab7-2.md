@@ -316,7 +316,7 @@ missing annotation will be patched automatically.
 daemonset.apps/myingress-ingress-nginx-controller configured
 ```
 
-**21. Top ページに移動し、Namespace を default に変更します。更に Resource を daemonset/myingress-ingress-nginx-controllerに変更します。start に押して、さらに多くのトラフィックを Ingress コントローラーに渡します。GUI でトラフィックメトリクスを表示します。次のステップで追加された別のページを見ることができるように、top を実行させてください。**
+**21. Top ページに移動し、Namespace を default に変更します。更に Resource を daemonset/myingress-ingress-nginx-controllerに変更します。start を押して、さらに多くのトラフィックを Ingress コントローラーに渡します。GUI でトラフィックメトリクスを表示します。次のステップで追加された別のページを見ることができるように、Stop を押してください。**
 
 Top→NamespaceをDefault→Resourceをdaemonset/myingress-ingress-nginx-controllerにしてSTART  
 
