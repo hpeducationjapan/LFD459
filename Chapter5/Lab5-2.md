@@ -41,12 +41,12 @@ student@worker: ̃$ sudo apt-get -y install nfs-common nfs-kernel-server
 <output_omitted>
 ```
 
-**4. テストでは、2 番目のノードから showmount を使用してエクスポートされたディレクトリを確認することができます。cpノードのエイリアス名 k8scp を使います。(/etc/hostsを参照してください)**
+**4. テストでは、2 番目のノードから showmount を使用してエクスポートされたディレクトリを確認することができます。**
 ```
-student@worker: ̃$ showmount -e k8scp   #<-- cpノードのエイリアス
+student@worker: ̃$ showmount -e setX-cp   #<-- cpノード
 
 
-Export list for k8scp:
+Export list for setX-cp:
 /opt/sfw *
 ```
 
