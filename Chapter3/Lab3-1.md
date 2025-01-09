@@ -123,6 +123,16 @@ student@cp:˜/app1$ tar -xf podman-linux-amd64.tar.gz
 
 student@cp:˜/app1$ sudo cp -r podman-linux-amd64/usr podman-linux-amd64/etc /
 ```
+```
+※workerノードで実施
+
+student@worker:˜$ curl -fsSL -o podman-linux-amd64.tar.gz \
+https://github.com/mgoltzsche/podman-static/releases/latest/download/podman-linux-amd64.tar.gz
+
+student@worker:˜$ tar -xf podman-linux-amd64.tar.gz
+
+student@worker:˜$ sudo cp -r podman-linux-amd64/usr podman-linux-amd64/etc /
+```
 
 <br>
 
