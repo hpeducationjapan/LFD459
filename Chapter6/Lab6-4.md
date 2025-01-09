@@ -207,9 +207,9 @@ pod/test created
 ```
 <br>
 
-**15. テストPod からsecondapp Pod へのアクセスをテストします。curl コマンドが使えないので wget を使います。また ping でも確認しましょう。wget はサービス名、ping は Pod のIPアドレスを使います。**
+**17. テストPod からsecondapp Pod へのアクセスをテストします。curl コマンドが使えないので wget を使います。また ping でも確認しましょう。wget はサービス名、ping は Pod のIPアドレスを使います。**
 ```
-student@cp: ̃/app2$ kubectl exec test -- sh
+student@cp: ̃/app2$ kubectl exec -it test -- sh
 
 / #
 ```
@@ -265,7 +265,7 @@ round-trip min/avg/max = 0.071/0.079/0.084 ms
 
 **[testコンテナここまで]**
 
-**16. 次にsecondapp Pod内コンテナから外への egress アクセスをテストします。netcat コマンドを使って、ポート 80 で動作している Web サーバーへのアクセスを確認することにします。まず、nginx へのローカルアクセスをテストし、次にwww.linux.comを使ってリモートサーバーをテストします。**
+**18. 次にsecondapp Pod内コンテナから外への egress アクセスをテストします。netcat コマンドを使って、ポート 80 で動作している Web サーバーへのアクセスを確認することにします。まず、nginx へのローカルアクセスをテストし、次にwww.linux.comを使ってリモートサーバーをテストします。**
 ```
 student@cp:~/app2$ kubectl exec -it -c busy secondapp -- sh
 ```
