@@ -44,31 +44,58 @@ spec:
 
 **3. この新しく宣言されたリソースが存在するかどうかを表示します。**
 ```
-student@cp: ̃$ kubectl get IPPool
+student@cp: ̃$ kubectl get ciliumnodes
 
+NAME          CILIUMINTERNALIP   INTERNALIP        AGE
+set0-cp       10.0.1.92          160.251.214.232   5h2m
+set0-worker   10.0.0.105         160.251.206.46    5h2m
+```
+```
+student@cp: ̃$ kubectl get cn
 
-NAME                  AGE
-default-ipv4-ippool   11h
+NAME          CILIUMINTERNALIP   INTERNALIP        AGE
+set0-cp       10.0.1.92          160.251.214.232   5h2m
+set0-worker   10.0.0.105         160.251.206.46    5h2m
 ```
 
-**4. リソースの詳細なビューを表示します。IP 情報は、クラスターが使用しているエフェメラル Pod の IP と一致する必要があることに注意してください。**
+**4. リソースの詳細なビューを表示します。**
 ```
-student@cp: ̃$ kubectl get IPPool -o yaml
+student@cp: ̃$ kubectl get ciliumnodes -o yaml
 
-
-....
-    uid: 0640c9e5-25f0-40f8-9c36-1d9be26a2516
+・・・・
+    name: set0-cp
+    ownerReferences:
+    - apiVersion: v1
+      kind: Node
+      name: set0-cp
+      uid: 7d319fe8-87d6-401e-ad9d-7c976403a630
+    resourceVersion: "13497"
+    uid: eb589028-a167-4a92-b348-5a162047fd46
   spec:
-    blockSize: 26
-    cidr: 192.168.0.0/16
-    ipipMode: Always
-    natOutgoing: true
-    nodeSelector: all()
-    vxlanMode: Never
-kind: List
-metadata:
-....
-
+    addresses:
+    - ip: 160.251.214.232
+      type: InternalIP
+    - ip: 10.0.1.92
+      type: CiliumInternalIP
+    alibaba-cloud: {}
+    azure: {}
+    bootid: 621c42e5-3dd5-44cb-a0c4-b9ade1878a38
+    encryption: {}
+    eni: {}
+    health:
+      ipv4: 10.0.1.230
+    ingress: {}
+    ipam:
+      podCIDRs:
+      - 10.0.1.0/24
+      pools: {}
+  status:
+    alibaba-cloud: {}
+    azure: {}
+    eni: {}
+    ipam:
+      operator-status: {}
+・・・・
 ```
 
 [Next](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter4/Lab4-8.md)
