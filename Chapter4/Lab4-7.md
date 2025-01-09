@@ -6,24 +6,18 @@
 student@cp: ̃$ kubectl get crd
 
 
-AMECREATED                                            AT
-bgpconfigurations.crd.projectcalico.org               2021-10-13T04:57:12Z
-bgppeers.crd.projectcalico.org                        2021-10-13T04:57:12Z
-blockaffinities.crd.projectcalico.org                 2021-10-13T04:57:12Z
-clusterinformations.crd.projectcalico.org             2021-10-13T04:57:12Z
-felixconfigurations.crd.projectcalico.org             2021-10-13T04:57:12Z
-globalnetworkpolicies.crd.projectcalico.org           2021-10-13T04:57:13Z
-globalnetworksets.crd.projectcalico.org               2021-10-13T04:57:13Z
-hostendpoints.crd.projectcalico.org                   2021-10-13T04:57:13Z
-ipamblocks.crd.projectcalico.org                      2021-10-13T04:57:13Z
-ipamconfigs.crd.projectcalico.org                     2021-10-13T04:57:13Z
-ipamhandles.crd.projectcalico.org                     2021-10-13T04:57:13Z
-ippools.crd.projectcalico.org                         2021-10-13T04:57:13Z
-kubecontrollersconfigurations.crd.projectcalico.org   2021-10-13T04:57:14Z
-networkpolicies.crd.projectcalico.org                 2021-10-13T04:57:14Z
-networksets.crd.projectcalico.org                     2021-10-13T04:57:14Z
-serviceprofiles.linkerd.io                            2021-10-13T05:00:28Z
-trafficsplits.split.smi-spec.io                       2021-10-13T05:00:28Z
+NAME                                         CREATED AT
+ciliumcidrgroups.cilium.io                   2025-01-06T01:47:55Z
+ciliumclusterwidenetworkpolicies.cilium.io   2025-01-06T01:47:56Z
+ciliumendpoints.cilium.io                    2025-01-06T01:47:55Z
+ciliumexternalworkloads.cilium.io            2025-01-06T01:47:55Z
+ciliumidentities.cilium.io                   2025-01-06T01:47:55Z
+ciliuml2announcementpolicies.cilium.io       2025-01-06T01:47:55Z
+ciliumloadbalancerippools.cilium.io          2025-01-06T01:47:55Z
+ciliumnetworkpolicies.cilium.io              2025-01-06T01:47:56Z
+ciliumnodeconfigs.cilium.io                  2025-01-06T01:47:55Z
+ciliumnodes.cilium.io                        2025-01-06T01:47:56Z
+ciliumpodippools.cilium.io                   2025-01-06T01:47:55Z
 ```
 
 **2. IPPools CRD を詳しく見てみます。**
