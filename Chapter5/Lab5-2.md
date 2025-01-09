@@ -52,7 +52,7 @@ Export list for setX-cp:
 
 **5. ディレクトリをマウントします。/etc/fstabを編集しない限り、永続的なマウントにはならないことに注意してください。指定するノード名は cp ノードの名前に変更してください。**
 ```
-student@worker: ̃$ sudo mount k8scp:/opt/sfw /mnt
+student@worker: ̃$ sudo mount setX-cp:/opt/sfw /mnt
 ```
 
 **6. スクリプトで作成されたhello.txtファイルが表示できることを確認します。**
