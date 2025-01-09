@@ -20,24 +20,26 @@ ciliumnodes.cilium.io                        2025-01-06T01:47:56Z
 ciliumpodippools.cilium.io                   2025-01-06T01:47:55Z
 ```
 
-**2. IPPools CRD を詳しく見てみます。**
+**2. ciliumnodes.cilium.io CRD を詳しく見てみます。**
 ```
-student@cp: ̃$ kubectl get crd ippools.crd.projectcalico.org -o yaml
+student@cp: ̃$ kubectl get crd ciliumnodes.cilium.io -o yaml
 
-
-....
+・・・・
 spec:
   conversion:
     strategy: None
-  group: crd.projectcalico.org
+  group: cilium.io
   names:
-    kind: IPPoollist
-    plural: ippools
-    singular: ippool
-  scope: Cluster
-  versions:
-  - name: v1
-....
+    categories:
+    - cilium
+    kind: CiliumNode
+    listKind: CiliumNodeList
+    plural: ciliumnodes
+    shortNames:
+    - cn
+    - ciliumn
+    singular: ciliumnode
+・・・・
 ```
 
 **3. この新しく宣言されたリソースが存在するかどうかを表示します。**
