@@ -140,7 +140,7 @@ endpoints/kubernetes   10.128.0.3:6443 21m
 
 <br>
 
-**9. ReplicaSet を削除し、リソースを再度表示します。ReplicaSet とそれが制御する Pod の年齢が 1 分未満になったことに注意してください。Deployment オペレーターは、既存のものを削除したときに新しいReplicaSet オペレーターを作成しています。新しいReplicaSet は、希望する仕様が現在のステータスと一致しない場合に、別の Pod を作成します。**
+**9. ReplicaSet を削除し、リソースを再度表示します。ReplicaSet とそれが制御する Pod のAGEが 1 分未満になったことに注意してください。Deployment オペレーターは、既存のものを削除したときに新しいReplicaSet オペレーターを作成しています。新しいReplicaSet は、希望する仕様が現在のステータスと一致しない場合に、別の Pod を作成します。**
 ```
 student@cp:˜$ kubectl delete rs firstpod-6bb4574d94-rqk76
 
