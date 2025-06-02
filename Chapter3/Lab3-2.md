@@ -248,6 +248,7 @@ try1-55f675ddd-2nrsj     1/1   Running 0        17s 192.168.95.26   worker ....
 try1-55f675ddd-4vzt7     1/1   Running 0        17s 192.168.219.100 cp ....
 <output_omitted>
 
+※すべてRunningになるまで数分かかる場合があります。
 ```
 
 <br>
