@@ -90,7 +90,7 @@ etcd-v141-r24p          1/1   Running 0        23m
 
 <br>
 
-**6. 今度は、存在しない Namespace の Pod の参照を試みてください。エラーが表示されないことでしょう。**
+**6. 今度は、存在しない Namespace の Pod の参照を試みてください。エラーが表示されます。**
 ```
 student@cp:˜$ kubectl get pod -n fakenamespace
 
