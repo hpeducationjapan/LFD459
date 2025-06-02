@@ -100,7 +100,8 @@ student@cp:˜$ curl http://192.168.1.3
 <head>
 <title>Welcome to nginx!</title>
 <output_omitted>
-
+```
+```
 student@cp:˜$ kubectl delete pod basicpod
 
 pod "basicpod" deleted
