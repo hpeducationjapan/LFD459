@@ -65,7 +65,7 @@ TeraTermやPuTTYなどSSHクライアントとなるアプリケーションを�
 
 
 SSH接続にあたり、お送りした以下のファイルを使用します。  
-・[秘密鍵ファイル](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter2/Labfiles/key1.zip) 
+・[秘密鍵ファイル](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter2/Labfiles/key1.zip)   
 　　-「key1.pem」  
 　　-「key1.ppk」  
 
