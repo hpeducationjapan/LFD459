@@ -65,7 +65,7 @@ TeraTermやPuTTYなどSSHクライアントとなるアプリケーションを�
 
 
 SSH接続にあたり、お送りした以下のファイルを使用します。  
-・「秘密鍵ファイル」  
+・[秘密鍵ファイル](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter2/Labfiles/key1.zip) 
 　　-「key1.pem」  
 　　-「key1.ppk」  
 
@@ -82,7 +82,7 @@ sudo -i でrootユーザーになりかわるときにも、
 <TeraTermの場合>  
 
 TeraTermを実行  
-  ホスト:各受講者ごとのグローバルIPアドレスを指定（下記）  
+  ホスト:各受講者ごとのグローバルIPアドレスを指定  
 　サービス  
 　 ●SSH  
   [OK]  
@@ -100,7 +100,7 @@ TeraTermを実行
 PuTTYを実行  
  左側Category:  
   Session  
-   Host Name:各受講者ごとのグローバルIPアドレスを指定（下記）  
+   Host Name:各受講者ごとのグローバルIPアドレスを指定  
 　 Port:22  
 
  左側Category:  
