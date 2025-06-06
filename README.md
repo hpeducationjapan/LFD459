@@ -59,55 +59,55 @@
 
 ## 演習環境への接続
 
-演習環境は、Cloud VMインスタンスにSSH接続してご利用頂きます。
-TeraTermやPuTTYなどSSHクライアントとなるアプリケーションをご用意ください。
-接続先のIPアドレスは講師よりお伝えします。
+演習環境は、Cloud VMインスタンスにSSH接続してご利用頂きます。  
+TeraTermやPuTTYなどSSHクライアントとなるアプリケーションをご用意ください。  
+接続先のIPアドレスは講師よりお伝えします。  
 
 
-SSH接続にあたり、お送りした以下のファイルを使用します。
-・「秘密鍵ファイル」
-　　-「key1.pem」
-　　-「key1.ppk」
+SSH接続にあたり、お送りした以下のファイルを使用します。  
+・「秘密鍵ファイル」  
+　　-「key1.pem」  
+　　-「key1.ppk」  
 
-2台のLinuxサーバー(setX-cpとsetX-worker）にTeraTermやPuTTYなどでSSH接続を行ってください。
+2台のLinuxサーバー(setX-cpとsetX-worker）にTeraTermやPuTTYなどでSSH接続を行ってください。  
 
-＜補足＞
-SSH接続時、
-studentユーザーで、鍵を使用した認証を行いますが、
-studentユーザーのパスワードは「password」です。
-sudo -i でrootユーザーになりかわるときにも、
-「password」を入力します。
+＜補足＞  
+SSH接続時、  
+studentユーザーで、鍵を使用した認証を行いますが、  
+studentユーザーのパスワードは「password」です。  
+sudo -i でrootユーザーになりかわるときにも、  
+「password」を入力します。  
 
------------------
-<TeraTermの場合>
------------------
-TeraTermを実行
-  ホスト:各受講者ごとのグローバルIPアドレスを指定（下記）
-　サービス
-　 ●SSH
-  [OK]
-  セキュリティ警告 [続行]
 
-　指定されたユーザー名と取得した秘密鍵ファイルを用いてログイン
-　ユーザ名：student
-  ●RSA/DSA/ECDSA/ED25519鍵を使う
-　[秘密鍵] 入手した「key1.pem」を指定
-　[OK]
+<TeraTermの場合>  
 
------------------
-<PuTTYの場合>
------------------
-PuTTYを実行
- 左側Category:
-  Session
-   Host Name:各受講者ごとのグローバルIPアドレスを指定（下記）
-　 Port:22
+TeraTermを実行  
+  ホスト:各受講者ごとのグローバルIPアドレスを指定（下記）  
+　サービス  
+　 ●SSH  
+  [OK]  
+  セキュリティ警告 [続行]  
 
- 左側Category:
-  Connection
-　 SSH
-    Auth
-      Private key file for authentication:
-       [Browse] 入手した「key1.ppk」を指定
-　[Open]
-  login as: student
+　指定されたユーザー名と取得した秘密鍵ファイルを用いてログイン  
+　ユーザ名：student  
+  ●RSA/DSA/ECDSA/ED25519鍵を使う  
+　[秘密鍵] 入手した「key1.pem」を指定  
+　[OK]  
+
+
+<PuTTYの場合>  
+
+PuTTYを実行  
+ 左側Category:  
+  Session  
+   Host Name:各受講者ごとのグローバルIPアドレスを指定（下記）  
+　 Port:22  
+
+ 左側Category:  
+  Connection  
+　 SSH  
+    Auth  
+      Private key file for authentication:  
+       [Browse] 入手した「key1.ppk」を指定  
+　[Open]  
+  login as: student  
