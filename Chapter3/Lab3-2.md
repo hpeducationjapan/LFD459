@@ -141,16 +141,6 @@ student@worker:˜$ chmod +x $HOME/local-repo-setup.sh
 student@worker:˜$ . local-repo-setup.sh     # dot <space> scriptname to set correct variables
 student@worker:˜$ sudo podman pull $repo/tagtest     # if needed export repo=10.97.40.62:5000
 
-. local-repo-setup.sh
-Configuring local repo, Please standby
-[[registry]]
-location = "10.97.40.62:5000"
-insecure = true
-[plugins."io.containerd.grpc.v1.cri".registry.mirrors."*"]
-endpoint = ["http://10.97.40.62:5000"]
-
-Local Repo configured, follow the next steps
-
 Trying to pull 10.97.40.62:5000/tagtest:latest...
 Getting image source signatures
 Getting image source signatures
