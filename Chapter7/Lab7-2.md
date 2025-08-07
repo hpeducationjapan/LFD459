@@ -373,7 +373,7 @@ root@thirdpage-:/$exit
 <br>
 
 **26. thirdpage Service を指すように、Ingress ルールを編集します。既存のhost 節をコピーして、host とname 部分を編集するのが
-最も簡単かもしれません。**  
+最も簡単かもしれません。(Linkのサンプル全体をそのまま使わず、必要な部分のみを変更して下さい）**  
 
 ```
 student@cp: ̃/app2$ kubectl edit ingress ingress-test
