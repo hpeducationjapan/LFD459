@@ -85,6 +85,8 @@ student@cp: ̃$ vim PVol.yaml
 ![Chap5-6](/uploads/77d05eb5b60f93b7c9af95f7acda3da1/Chap5-6.png)
 
 [PVol.yaml](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter5/Labfiles/PVol.yaml)
+<br>
+※server名の変更を忘れないでください。
 
 **8. pvvol-1 という名前の新しい 1Gi ボリュームを作成し、確認します。ステータスがAvailable と表示されていることに注意してください。先ほど、イメージレジストリ用に 2 つの永続ボリュームを作成したことを思い出してください。演習環境では、名前はテキストと異なります。**
 ```
