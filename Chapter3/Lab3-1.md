@@ -62,7 +62,7 @@ student@cp:˜/app1$ vim simple.py
 
 ![chap3-1](/uploads/72a50c191ab8d498cc783ce79ef9692e/chap3-1.png)
 
-[simple.py](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter3/Labfiles/simple.py)
+[simple.py](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter3/Labfiles/simple.txt)
 
 <br>
 
