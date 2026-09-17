@@ -12,7 +12,10 @@ student@cp: ̃/app1$ vim simple.py
 ```
 ![Chap5-14](/uploads/659c535940e676791283df8765d365f5/Chap5-14.png)
 
-[simple.py](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter5/Labfiles/simple.py)
+[simple.py](https://gitlab.com/hpe-education-japan/kubernetes-for-application-developers-1.31/-/blob/main/Chapter5/Labfiles/simple.txt)
+<br>
+テキストが開きますがそのまま使って下さい。  
+<br>
 
 **2. 現在のイメージ、タグ、どれくらい前に作成されたかを表示します。**
 ```
