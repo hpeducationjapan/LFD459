@@ -277,7 +277,7 @@ Running simpleapp                            0                    fe464425e41b1
 
 **16. cp ノードに戻ります。try1 Deployment を YAML として保存します。**
 ```
-student@cp:˜/app1$ cd $HOME/app1/
+student@cp:˜$ cd $HOME/app1/
 ```
 ```
 student@cp:˜/app1$ kubectl get deployment try1 -o yaml > simpleapp.yaml
