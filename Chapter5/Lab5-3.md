@@ -125,7 +125,7 @@ student@cp: ̃$ curl http://192.168.213.181
 ```
 
 **11. webcont コンテナが PV に書き込んでいることがわかったので、そのディレクトリをソースとして使用するようにロガーを設定します。より柔軟にするために、ConfigMap を使って fluentd を設定します。  
-Fluentd にはデータの入出力のためのオプションがたくさんあります。ここでは、webcont コンテナのファイルから読み込み、fdlogger コンテナの標準出力に書き込むことにします。データの設定の詳細は、こちらの fluentd のドキュメントに記載されています。https://docs.fluentd.org/v1.0/categories/config-file**
+Fluentd にはデータの入出力のためのオプションがたくさんあります。ここでは、webcont コンテナのファイルから読み込み、fdlogger コンテナの標準出力に書き込むことにします。データの設定の詳細は、こちらの fluentd のドキュメントに記載されています。https://docs.fluentd.org/configuration/config-file**
 ```
 student@cp: ̃$ vim weblog-configmap.yaml
 ```
